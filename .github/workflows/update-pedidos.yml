@@ -20,20 +20,20 @@ jobs:
         with:
           ref: main
 
-      - name: Fetch and filter pedidos.json
-        env:
-          # Reemplaza esta URL por la URL directa del JSON generado por Power Automate
-          # (si el JSON queda en un repositorio/fuente privada, puedes usar un Secret de GitHub)
-          SOURCE_JSON_URL: ${{ vars.PEDIDOS_SOURCE_URL || 'https://drive.google.com/file/d/1YdfBQMY4NSnTH1-kLsWSthZd_rO-NYRk/view?usp=sharing' }}
+      - name: Fetch and filter pedidos.json from Google Drive
         run: |
           set -euo pipefail
 
-          if [[ "$SOURCE_JSON_URL" == *"REEMPLAZA-CON-TU-URL-DE-ORIGEN"* ]]; then
-            echo "ERROR: Debes configurar PEDIDOS_SOURCE_URL (variable o secreto en GitHub o en el workflow)."
+          DRIVE_FILE_ID="1YdfBQMY4NSnTH1-kLsWSthZd_rO-NYRk"
+          DOWNLOAD_URL="https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}&t=$(date +%s)"
+
+          HTTP_CODE=$(curl -sS -L -H "Cache-Control: no-cache" -w "%{http_code}" "$DOWNLOAD_URL" -o /tmp/raw_pedidos.json)
+          echo "HTTP status desde Google Drive: $HTTP_CODE"
+
+          if [[ "$HTTP_CODE" -lt 200 || "$HTTP_CODE" -ge 300 || ! -s /tmp/raw_pedidos.json ]]; then
+            echo "ERROR: No se pudo descargar el contenido desde Google Drive (HTTP $HTTP_CODE)."
             exit 1
           fi
-
-          curl -fsSL -H "Cache-Control: no-cache" "${SOURCE_JSON_URL}?t=$(date +%s)" -o /tmp/raw_pedidos.json
 
           python3 - <<'PY'
           import json
@@ -57,7 +57,6 @@ jobs:
           def extract_state(row):
               if not isinstance(row, dict):
                   return ""
-              # Busca la columna de estado sin importar mayúsculas/minúsculas o acentos
               for key, val in row.items():
                   norm_key = normalize_text(key)
                   if norm_key in {"ESTADO", "STATUS", "ESTADO PEDIDO", "ESTADO DEL PEDIDO"}:
@@ -65,7 +64,18 @@ jobs:
               return ""
 
           with open("/tmp/raw_pedidos.json", "r", encoding="utf-8-sig") as f:
-              raw_data = json.load(f)
+              content = f.read().strip()
+
+          if not content:
+              raise ValueError("El archivo descargado está vacío.")
+
+          if content.startswith("<!DOCTYPE html") or content.startswith("<html"):
+              raise ValueError(
+                  "Google Drive devolvió una página HTML en lugar del JSON crudo. "
+                  "Revisa que el archivo esté compartido y contenga un JSON directo."
+              )
+
+          raw_data = json.loads(content)
 
           if isinstance(raw_data, list):
               items = raw_data
@@ -88,7 +98,6 @@ jobs:
               estado = extract_state(row)
               if estado in ALLOWED_STATES:
                   cleaned_row = dict(row)
-                  # Normaliza el estado si existe clave Estado/estado
                   for key in list(cleaned_row.keys()):
                       if normalize_text(key) in {"ESTADO", "STATUS", "ESTADO PEDIDO", "ESTADO DEL PEDIDO"}:
                           cleaned_row[key] = estado
