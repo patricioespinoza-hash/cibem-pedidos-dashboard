@@ -1,0 +1,117 @@
+name: Sync Pedidos Dashboard
+
+on:
+  schedule:
+    # Ejecuta cada 15 minutos (en UTC). Ajusta el cron si deseas otra frecuencia.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    # Permite ejecutarlo manualmente desde la pestaña Actions en GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pedidos:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch and filter pedidos.json
+        env:
+          # Reemplaza esta URL por la URL directa del JSON generado por Power Automate
+          # (si el JSON queda en un repositorio/fuente privada, puedes usar un Secret de GitHub)
+          SOURCE_JSON_URL: ${{ vars.PEDIDOS_SOURCE_URL || 'https://uccl0-my.sharepoint.com/personal/vet_cibem_uc_cl/_layouts/15/download.aspx?UniqueId=181a07b6cbf1477291fcf870752c30c3&e=dEKbUw' }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$SOURCE_JSON_URL" == *"REEMPLAZA-CON-TU-URL-DE-ORIGEN"* ]]; then
+            echo "ERROR: Debes configurar PEDIDOS_SOURCE_URL (variable o secreto en GitHub o en el workflow)."
+            exit 1
+          fi
+
+          curl -fsSL -H "Cache-Control: no-cache" "${SOURCE_JSON_URL}?t=$(date +%s)" -o /tmp/raw_pedidos.json
+
+          python3 - <<'PY'
+          import json
+          import unicodedata
+
+          ALLOWED_STATES = {
+              "RESERVAR EN SALA",
+              "RESERVADO",
+              "CRUZA REALIZADA",
+              "PROGRAMAR CRUZA",
+          }
+
+          def normalize_text(value):
+              if value is None:
+                  return ""
+              text = str(value).strip().upper()
+              text = unicodedata.normalize("NFKD", text)
+              text = "".join(ch for ch in text if not unicodedata.combining(ch))
+              return " ".join(text.split())
+
+          def extract_state(row):
+              if not isinstance(row, dict):
+                  return ""
+              # Busca la columna de estado sin importar mayúsculas/minúsculas o acentos
+              for key, val in row.items():
+                  norm_key = normalize_text(key)
+                  if norm_key in {"ESTADO", "STATUS", "ESTADO PEDIDO", "ESTADO DEL PEDIDO"}:
+                      return normalize_text(val)
+              return ""
+
+          with open("/tmp/raw_pedidos.json", "r", encoding="utf-8-sig") as f:
+              raw_data = json.load(f)
+
+          if isinstance(raw_data, list):
+              items = raw_data
+          elif isinstance(raw_data, dict):
+              if isinstance(raw_data.get("value"), list):
+                  items = raw_data["value"]
+              elif isinstance(raw_data.get("pedidos"), list):
+                  items = raw_data["pedidos"]
+              elif isinstance(raw_data.get("data"), list):
+                  items = raw_data["data"]
+              else:
+                  items = []
+          else:
+              items = []
+
+          filtered = []
+          for row in items:
+              if not isinstance(row, dict):
+                  continue
+              estado = extract_state(row)
+              if estado in ALLOWED_STATES:
+                  cleaned_row = dict(row)
+                  # Normaliza el estado si existe clave Estado/estado
+                  for key in list(cleaned_row.keys()):
+                      if normalize_text(key) in {"ESTADO", "STATUS", "ESTADO PEDIDO", "ESTADO DEL PEDIDO"}:
+                          cleaned_row[key] = estado
+                  filtered.append(cleaned_row)
+
+          with open("pedidos.json", "w", encoding="utf-8") as out:
+              json.dump(filtered, out, ensure_ascii=False, indent=2)
+              out.write("\n")
+
+          print(f"Total filas leídas: {len(items)} | Pedidos filtrados: {len(filtered)}")
+          PY
+
+      - name: Commit and push if pedidos.json changed
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- pedidos.json; then
+            echo "Sin cambios en pedidos.json. No se realiza commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pedidos.json
+          git commit -m "chore: sync pedidos.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push origin main
