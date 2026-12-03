@@ -24,7 +24,7 @@ jobs:
         env:
           # Reemplaza esta URL por la URL directa del JSON generado por Power Automate
           # (si el JSON queda en un repositorio/fuente privada, puedes usar un Secret de GitHub)
-          SOURCE_JSON_URL: ${{ vars.PEDIDOS_SOURCE_URL || 'https://uccl0-my.sharepoint.com/my?id=%2Fpersonal%2Fvet%5Fcibem%5Fuc%5Fcl%2FDocuments%2FControl%20CIBEM%2FGu%C3%ADas%20de%20Despacho%2D%20Facturacion%20%2D%20Cotizaciones%20CIBEM%2Fpedidos%2Ejson&parent=%2Fpersonal%2Fvet%5Fcibem%5Fuc%5Fcl%2FDocuments%2FControl%20CIBEM%2FGu%C3%ADas%20de%20Despacho%2D%20Facturacion%20%2D%20Cotizaciones%20CIBEM' }}
+          SOURCE_JSON_URL: ${{ vars.PEDIDOS_SOURCE_URL || 'https://drive.google.com/file/d/1YdfBQMY4NSnTH1-kLsWSthZd_rO-NYRk/view?usp=sharing' }}
         run: |
           set -euo pipefail
 
