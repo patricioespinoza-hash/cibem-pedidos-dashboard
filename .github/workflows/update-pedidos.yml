@@ -2,10 +2,8 @@ name: Sync Pedidos Dashboard
 
 on:
   schedule:
-    # Ejecuta cada 15 minutos (en UTC). Ajusta el cron si deseas otra frecuencia.
     - cron: "*/15 * * * *"
   workflow_dispatch:
-    # Permite ejecutarlo manualmente desde la pestaña Actions en GitHub
 
 permissions:
   contents: write
@@ -20,20 +18,40 @@ jobs:
         with:
           ref: main
 
-      - name: Fetch and filter pedidos.json from Google Drive
+      - name: Find and download pedidos.json by name from Google Drive
+        env:
+          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: |
           set -euo pipefail
 
-          DRIVE_FILE_ID="1YdfBQMY4NSnTH1-kLsWSthZd_rO-NYRk"
-          DOWNLOAD_URL="https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}&t=$(date +%s)"
-
-          HTTP_CODE=$(curl -sS -L -H "Cache-Control: no-cache" -w "%{http_code}" "$DOWNLOAD_URL" -o /tmp/raw_pedidos.json)
-          echo "HTTP status desde Google Drive: $HTTP_CODE"
-
-          if [[ "$HTTP_CODE" -lt 200 || "$HTTP_CODE" -ge 300 || ! -s /tmp/raw_pedidos.json ]]; then
-            echo "ERROR: No se pudo descargar el contenido desde Google Drive (HTTP $HTTP_CODE)."
+          if [[ -z "${GDRIVE_API_KEY:-}" || -z "${GDRIVE_FOLDER_ID:-}" ]]; then
+            echo "ERROR: Debes configurar los secretos GDRIVE_API_KEY y GDRIVE_FOLDER_ID en GitHub."
             exit 1
           fi
+
+          QUERY="name = 'pedidos.json' and '${GDRIVE_FOLDER_ID}' in parents and trashed = false"
+          ENCODED_QUERY=$(python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1]))' "$QUERY")
+
+          SEARCH_URL="https://www.googleapis.com/drive/v3/files?q=${ENCODED_QUERY}&orderBy=modifiedTime%20desc&pageSize=1&fields=files(id,name,modifiedTime)&key=${GDRIVE_API_KEY}"
+          curl -fsSL -H "Cache-Control: no-cache" "$SEARCH_URL" -o /tmp/drive_search.json
+
+          FILE_ID=$(python3 -c '
+          import json
+          with open("/tmp/drive_search.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          files = data.get("files", [])
+          print(files[0]["id"] if files else "")
+          ')
+
+          if [[ -z "$FILE_ID" ]]; then
+            echo "ERROR: No se encontró ningún archivo llamado pedidos.json en la carpeta ${GDRIVE_FOLDER_ID}."
+            exit 1
+          fi
+
+          echo "Archivo encontrado en Drive. ID actual: ${FILE_ID}"
+          DOWNLOAD_URL="https://www.googleapis.com/drive/v3/files/${FILE_ID}?alt=media&key=${GDRIVE_API_KEY}&t=$(date +%s)"
+          curl -fsSL -H "Cache-Control: no-cache" "$DOWNLOAD_URL" -o /tmp/raw_pedidos.json
 
           python3 - <<'PY'
           import json
@@ -67,13 +85,10 @@ jobs:
               content = f.read().strip()
 
           if not content:
-              raise ValueError("El archivo descargado está vacío.")
+              raise ValueError("El archivo pedidos.json descargado desde Drive está vacío.")
 
           if content.startswith("<!DOCTYPE html") or content.startswith("<html"):
-              raise ValueError(
-                  "Google Drive devolvió una página HTML en lugar del JSON crudo. "
-                  "Revisa que el archivo esté compartido y contenga un JSON directo."
-              )
+              raise ValueError("Google Drive devolvió HTML en vez de JSON. Revisa los permisos del archivo/carpeta.")
 
           raw_data = json.loads(content)
 
