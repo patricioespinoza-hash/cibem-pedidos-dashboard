@@ -691,6 +691,14 @@
           </div>
 
           <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs space-y-1.5 text-slate-600">
+            <div class="flex justify-between gap-2">
+              <span class="font-medium shrink-0">Validación Repo / Pages:</span>
+              <span id="adminRepoConsistency" class="font-semibold text-emerald-700 text-right">—</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="font-medium shrink-0">Endpoint JSON vivo:</span>
+              <span id="adminEffectiveEndpoint" class="font-mono text-[11px] text-slate-800 break-all text-right">—</span>
+            </div>
             <div class="flex justify-between">
               <span class="font-medium">Estado origen:</span>
               <span id="adminOriginMode" class="font-semibold text-slate-800">—</span>
@@ -704,6 +712,17 @@
               <span id="adminLastSync" class="font-semibold text-slate-800">—</span>
             </div>
           </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <span id="adminConnCheckResult" class="text-xs text-slate-500">Verifica alcance HTTP y estructura JSON antes/después de publicar.</span>
+            <button
+              id="btnAdminTestEndpoint"
+              type="button"
+              class="px-3 py-1.5 rounded-xl border border-teal-300 bg-teal-50 text-teal-900 text-xs font-semibold hover:bg-teal-100 transition cursor-pointer shrink-0"
+            >
+              Probar JSON
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -716,7 +735,7 @@
      * =========================================================================
      */
     const DEFAULT_DATA_URL = 'https://patricioespinoza-hash.github.io/cibem-pedidos-dashboard/pedidos.json';
-    const ADMIN_ACCESS_PASSWORD = 'cibem-admin-2026';
+    const ADMIN_ACCESS_PASSWORD = 'cibem2026';
 
     // Estados activos monitoreados por KPIs y filtros
     const MONITORED_STATES = [
@@ -1230,6 +1249,8 @@
       const modeEl = document.getElementById('adminOriginMode');
       const countEl = document.getElementById('adminLoadedCount');
       const lastSyncEl = document.getElementById('adminLastSync');
+      const consistencyEl = document.getElementById('adminRepoConsistency');
+      const endpointEl = document.getElementById('adminEffectiveEndpoint');
 
       const timeStr = state.lastSyncAt
         ? `${formatDateDDMMYYYY(state.lastSyncAt)} ${String(state.lastSyncAt.getHours()).padStart(2, '0')}:${String(state.lastSyncAt.getMinutes()).padStart(2, '0')}`
@@ -1241,6 +1262,58 @@
       if (modeEl) modeEl.textContent = state.sourceMode;
       if (countEl) countEl.textContent = String(state.orders.length);
       if (lastSyncEl) lastSyncEl.textContent = timeStr;
+
+      const currentUrl = (document.getElementById('dataSourceUrlInput')?.value || state.dataUrl || DEFAULT_DATA_URL).trim();
+      const expectedPagesUrl = 'https://patricioespinoza-hash.github.io/cibem-pedidos-dashboard/pedidos.json';
+
+      if (consistencyEl) {
+        if (currentUrl === expectedPagesUrl) {
+          consistencyEl.textContent = 'Coincide con patricioespinoza-hash/cibem-pedidos-dashboard';
+          consistencyEl.className = 'font-semibold text-emerald-700 text-right';
+        } else {
+          consistencyEl.textContent = 'URL personalizada (verificar origen)';
+          consistencyEl.className = 'font-semibold text-amber-700 text-right';
+        }
+      }
+
+      if (endpointEl) {
+        const sep = currentUrl.includes('?') ? '&' : '?';
+        endpointEl.textContent = `${currentUrl}${sep}t=<timestamp> (cache: no-store)`;
+      }
+    }
+
+    async function testJsonEndpointReachability() {
+      const urlInput = document.getElementById('dataSourceUrlInput');
+      const statusEl = document.getElementById('adminConnCheckResult');
+      const targetUrl = (urlInput?.value || state.dataUrl || DEFAULT_DATA_URL).trim();
+
+      if (!statusEl) return;
+      statusEl.textContent = 'Probando conexión...';
+      statusEl.className = 'text-xs font-medium text-sky-700';
+
+      try {
+        const sep = targetUrl.includes('?') ? '&' : '?';
+        const probeUrl = `${targetUrl}${sep}t=${Date.now()}`;
+        const res = await fetch(probeUrl, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const jsonData = await res.json();
+        const totalItems = Array.isArray(jsonData)
+          ? jsonData.length
+          : Array.isArray(jsonData?.pedidos)
+          ? jsonData.pedidos.length
+          : Array.isArray(jsonData?.data)
+          ? jsonData.data.length
+          : 0;
+
+        statusEl.textContent = `Conexión OK (HTTP ${res.status}) · ${totalItems} registros detectados en JSON.`;
+        statusEl.className = 'text-xs font-semibold text-emerald-700';
+      } catch (err) {
+        statusEl.textContent = `Error al consultar JSON: ${err.message}`;
+        statusEl.className = 'text-xs font-semibold text-rose-600';
+      }
+      updateFooterAndAdminStats();
     }
 
     /**
@@ -2098,6 +2171,14 @@
       document.getElementById('btnAdminLoadSample')?.addEventListener('click', () => {
         closeAdminModal();
         useFallbackOrders('Se cargaron los datos de respaldo locales para pruebas.');
+      });
+
+      document.getElementById('btnAdminTestEndpoint')?.addEventListener('click', () => {
+        testJsonEndpointReachability();
+      });
+
+      document.getElementById('dataSourceUrlInput')?.addEventListener('input', () => {
+        updateFooterAndAdminStats();
       });
 
       // Cerrar modales con Escape
