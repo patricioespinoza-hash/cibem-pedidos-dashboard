@@ -532,23 +532,27 @@
   </footer>
 
   <!-- Modal Detalle de Pedido -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
-      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-        <div>
-          <span id="detailCodeBadge" class="text-xs font-mono font-semibold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-md">PED-000</span>
-          <h3 id="detailModalTitle" class="text-base font-bold text-slate-900 mt-1">Detalle del Pedido</h3>
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden min-w-0 my-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3 shrink-0 min-w-0">
+        <div class="min-w-0 flex-1">
+          <p id="detailModalTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-snug break-words" style="overflow-wrap: anywhere;">
+            Nombre del investigador
+          </p>
+          <p id="detailNeSubtitle" class="text-xs font-mono font-semibold text-slate-500 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+            NE-0000
+          </p>
         </div>
-        <button type="button" id="btnCloseDetailModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition" aria-label="Cerrar detalle">
+        <button type="button" id="btnCloseDetailModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition shrink-0" aria-label="Cerrar detalle">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div id="detailModalBody" class="p-5 space-y-3 text-sm">
+      <div id="detailModalBody" class="p-4 sm:p-5 space-y-3.5 text-sm flex-1 overflow-y-auto table-scroll min-w-0">
         <!-- Contenido dinámico -->
       </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
         <button type="button" id="btnCloseDetailFooter" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white transition">
           Cerrar
         </button>
@@ -627,10 +631,13 @@
       {
         id: "sample-1",
         codigo: "PED-2026-101",
+        investigador: "Dra. Carolina Muñoz",
+        neNumero: "NE-1201",
+        cotCodigo: "COT-8841",
         fechaRetiro: "18-12-2026",
         fechaRetiroSort: "2026-12-18",
         especificacion: "Ratón · C57BL/6J (SPF · Barrera 01)",
-        sexo: "Machos",
+        sexo: "Macho/Hembra/Cualquiera",
         peso: "22-25 g",
         edadEstadio: "7 semanas",
         cantidad: "20",
@@ -640,16 +647,24 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Coordinar asignación de rack en sala limpia.",
-        extraFields: { Investigador: "Dra. Carolina Muñoz", Sala: "Sala Barrera 01" },
+        softmose: {
+          requerimientoId: "REQ-5011",
+          nombreRequerimiento: "Solicitud de animales SPF sala limpia",
+          contenidoRequerimiento: "20 ratones C57BL/6J para ensayo conductual en sala barrera 01."
+        },
+        extraFields: { Sala: "Sala Barrera 01" },
         isFallbackSample: true
       },
       {
         id: "sample-2",
         codigo: "PED-2026-102",
+        investigador: "Dr. Matías Lagos",
+        neNumero: "NE-1202",
+        cotCodigo: "COT-8842",
         fechaRetiro: "19-12-2026",
         fechaRetiroSort: "2026-12-19",
         especificacion: "Ratón · BALB/cAnN (Sala 03)",
-        sexo: "Hembras",
+        sexo: "Hembra",
         peso: "19-21 g",
         edadEstadio: "8 semanas",
         cantidad: "16",
@@ -659,16 +674,24 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Cupo confirmado con unidad veterinaria.",
-        extraFields: { Investigador: "Dr. Matías Lagos", Sala: "Sala 03" },
+        softmose: {
+          requerimientoId: "REQ-5012",
+          nombreRequerimiento: "Reserva BALB/cAnN hembras",
+          contenidoRequerimiento: "16 hembras BALB/cAnN confirmadas para retiro en sala 03."
+        },
+        extraFields: { Sala: "Sala 03" },
         isFallbackSample: true
       },
       {
         id: "sample-3",
         codigo: "PED-2026-103",
+        investigador: "Dra. Francisca Jorquera",
+        neNumero: "NE-1203",
+        cotCodigo: "COT-8845",
         fechaRetiro: "22-12-2026",
         fechaRetiroSort: "2026-12-22",
         especificacion: "Ratón · Tg(Thy1-YFP) · Preñez activa",
-        sexo: "Hembras",
+        sexo: "Hembra",
         peso: "24-27 g",
         edadEstadio: "Gestación día 10",
         cantidad: "12",
@@ -678,16 +701,24 @@
         fechaCruzaSort: "2026-12-12",
         isCruzaProgramada: false,
         observaciones: "Tapón vaginal verificado; control de bienestar en curso.",
-        extraFields: { Investigador: "Dra. Francisca Jorquera", Sala: "Sala Cruzas A" },
+        softmose: {
+          requerimientoId: "REQ-5018",
+          nombreRequerimiento: "Cruza Tg(Thy1-YFP) preñez",
+          contenidoRequerimiento: "12 hembras cruzadas el 12-12-2026 con seguimiento de gestación."
+        },
+        extraFields: { Sala: "Sala Cruzas A" },
         isFallbackSample: true
       },
       {
         id: "sample-4",
         codigo: "PED-2026-104",
+        investigador: "Dr. Rodrigo Sepúlveda",
+        neNumero: "NE-1204",
+        cotCodigo: "COT-8849",
         fechaRetiro: "29-12-2026",
         fechaRetiroSort: "2026-12-29",
         especificacion: "Ratón · NOD.Cg-Prkdcscid · Preñez programada",
-        sexo: "Hembras / Machos",
+        sexo: "Macho/Hembra/Cualquiera",
         peso: "21-24 g",
         edadEstadio: "9 semanas · Pre-cruza",
         cantidad: "10",
@@ -697,16 +728,24 @@
         fechaCruzaSort: "2026-12-17",
         isCruzaProgramada: true,
         observaciones: "Preparar jaulas de cruza y confirmar emparejamiento.",
-        extraFields: { Investigador: "Dr. Rodrigo Sepúlveda", Sala: "Sala SPF 02" },
+        softmose: {
+          requerimientoId: "REQ-5021",
+          nombreRequerimiento: "Programación cruza cepa inmunodeficiente",
+          contenidoRequerimiento: "Programar cruza para 17-12-2026 en sala SPF 02."
+        },
+        extraFields: { Sala: "Sala SPF 02" },
         isFallbackSample: true
       },
       {
         id: "sample-5",
         codigo: "PED-2026-105",
+        investigador: "Dra. Daniela Aravena",
+        neNumero: "NE-1205",
+        cotCodigo: "COT-8852",
         fechaRetiro: "21-12-2026",
         fechaRetiroSort: "2026-12-21",
         especificacion: "Rata · Sprague Dawley (Sala Ratas 01)",
-        sexo: "Machos",
+        sexo: "Macho",
         peso: "230-250 g",
         edadEstadio: "Adulto joven · 8 sem",
         cantidad: "8",
@@ -716,16 +755,24 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Requiere verificación de espacio en sala de ratas.",
-        extraFields: { Investigador: "Dra. Daniela Aravena", Sala: "Sala Ratas 01" },
+        softmose: {
+          requerimientoId: "REQ-5025",
+          nombreRequerimiento: "Solicitud Sprague Dawley machos",
+          contenidoRequerimiento: "8 ratas Sprague Dawley machos de 230-250 g."
+        },
+        extraFields: { Sala: "Sala Ratas 01" },
         isFallbackSample: true
       },
       {
         id: "sample-6",
         codigo: "PED-2026-106",
+        investigador: "Dra. Constanza Valdivia",
+        neNumero: "NE-1206",
+        cotCodigo: "COT-8856",
         fechaRetiro: "04-01-2027",
         fechaRetiroSort: "2027-01-04",
         especificacion: "Ratón · Rag1-/- · Preñez programada",
-        sexo: "Hembras",
+        sexo: "Hembra",
         peso: "20-23 g",
         edadEstadio: "8 semanas · Estadio folicular",
         cantidad: "14",
@@ -735,7 +782,12 @@
         fechaCruzaSort: "2026-12-19",
         isCruzaProgramada: true,
         observaciones: "Programar cruza según disponibilidad de sala limpia.",
-        extraFields: { Investigador: "Dra. Constanza Valdivia", Sala: "Sala Cruzas B" },
+        softmose: {
+          requerimientoId: "REQ-5029",
+          nombreRequerimiento: "Preñez programada Rag1-/-",
+          contenidoRequerimiento: "14 hembras Rag1-/- para cruza programada el 19-12-2026."
+        },
+        extraFields: { Sala: "Sala Cruzas B" },
         isFallbackSample: true
       }
     ];
@@ -942,6 +994,9 @@
       const knownAliasKeys = new Set([
         "estado", "status", "estado_pedido", "estado_del_pedido", "situacion", "fase",
         "codigo", "código", "id", "n_pedido", "nro_pedido", "folio", "pedido", "numero_pedido",
+        "investigador", "nombre_investigador", "investigador_principal", "solicitante", "responsable", "usuario", "pi",
+        "ne", "n_ne", "nro_ne", "numero_ne", "ne_numero", "codigo_ne",
+        "cot", "cotizacion", "cotización", "n_cot", "nro_cot", "codigo_cot",
         "fecha_retiro", "fecha_de_retiro", "retiro", "fecharetiro", "fecha_entrega", "entrega",
         "especificacion", "especificación", "cepa", "especie", "linea", "línea", "cepa_linea", "cepa_o_linea", "strain", "tipo_animal", "animal",
         "sexo", "sex",
@@ -949,7 +1004,10 @@
         "edad_o_estadio", "edad_estadio", "edad_y_estadio", "edad", "estadio", "age", "stage",
         "cantidad", "qty", "unidades", "n", "numero", "número", "total", "animales", "n_animales", "cantidad_animales",
         "fecha_cruza", "fecha_de_cruza", "cruza", "fechacruza", "fecha_programada", "cruza_fecha", "fecha_prenez", "fecha_de_prenez",
-        "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs"
+        "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs",
+        "requerimiento_id", "id_requerimiento", "requerimiento", "req_id", "softmose_id",
+        "nombre_requerimiento", "nombre_del_requerimiento", "titulo_requerimiento", "asunto_requerimiento",
+        "contenido_requerimiento", "contenido_del_requerimiento", "detalle_requerimiento", "descripcion_requerimiento", "descripción_requerimiento"
       ]);
 
       rawRows.forEach((row, index) => {
@@ -983,6 +1041,37 @@
           "pedido",
           "numero_pedido"
         ], `PED-${String(index + 1).padStart(3, "0")}`);
+
+        const investigador = pickField(row, [
+          "investigador",
+          "nombre_investigador",
+          "investigador_principal",
+          "solicitante",
+          "responsable",
+          "usuario",
+          "pi"
+        ], "Investigador no especificado");
+
+        const rawNe = pickField(row, [
+          "ne_numero",
+          "ne",
+          "n_ne",
+          "nro_ne",
+          "numero_ne",
+          "codigo_ne"
+        ], "");
+        const neNormalized = rawNe
+          ? (/^ne[\s_-]*/i.test(rawNe) ? rawNe.replace(/^ne[\s_-]*/i, "NE-") : `NE-${rawNe}`)
+          : (codigo ? `NE-${String(codigo).replace(/^PED-/i, "")}` : `NE-${String(index + 1).padStart(4, "0")}`);
+
+        const cotCodigo = pickField(row, [
+          "cot",
+          "cotizacion",
+          "cotización",
+          "n_cot",
+          "nro_cot",
+          "codigo_cot"
+        ], "-");
 
         const rawFechaRetiro = pickField(row, [
           "fecha_retiro",
@@ -1066,6 +1155,29 @@
           "obs"
         ], "");
 
+        const requerimientoId = pickField(row, [
+          "requerimiento_id",
+          "id_requerimiento",
+          "requerimiento",
+          "req_id",
+          "softmose_id"
+        ], "-");
+
+        const nombreRequerimiento = pickField(row, [
+          "nombre_requerimiento",
+          "nombre_del_requerimiento",
+          "titulo_requerimiento",
+          "asunto_requerimiento"
+        ], "-");
+
+        const contenidoRequerimiento = pickField(row, [
+          "contenido_requerimiento",
+          "contenido_del_requerimiento",
+          "detalle_requerimiento",
+          "descripcion_requerimiento",
+          "descripción_requerimiento"
+        ], "-");
+
         const extraFields = {};
         Object.keys(row).forEach((origKey) => {
           const canon = canonicalizeKey(origKey);
@@ -1080,6 +1192,9 @@
         validOrders.push({
           id: `gh-${codigo}-${index}`,
           codigo,
+          investigador,
+          neNumero: neNormalized,
+          cotCodigo,
           fechaRetiro: retiroFormatted.formatted,
           fechaRetiroSort: retiroFormatted.isoSort,
           especificacion,
@@ -1093,6 +1208,11 @@
           fechaCruzaSort: cruzaFormatted.isoSort,
           isCruzaProgramada,
           observaciones,
+          softmose: {
+            requerimientoId,
+            nombreRequerimiento,
+            contenidoRequerimiento
+          },
           extraFields,
           isFallbackSample
         });
@@ -1105,6 +1225,9 @@
       return JSON.stringify(
         orders.map((o) => [
           o.codigo,
+          o.investigador,
+          o.neNumero,
+          o.cotCodigo,
           o.fechaRetiro,
           o.especificacion,
           o.sexo,
@@ -1113,7 +1236,10 @@
           o.cantidad,
           o.estado,
           o.fechaCruza,
-          o.observaciones
+          o.observaciones,
+          o.softmose?.requerimientoId,
+          o.softmose?.nombreRequerimiento,
+          o.softmose?.contenidoRequerimiento
         ])
       );
     }
@@ -1152,6 +1278,9 @@
         const searchable = normalizeText(
           [
             order.codigo,
+            order.investigador,
+            order.neNumero,
+            order.cotCodigo,
             order.fechaRetiro,
             order.especificacion,
             order.sexo,
@@ -1160,7 +1289,10 @@
             order.cantidad,
             order.estado,
             order.fechaCruza,
-            order.observaciones
+            order.observaciones,
+            order.softmose?.requerimientoId,
+            order.softmose?.nombreRequerimiento,
+            order.softmose?.contenidoRequerimiento
           ].join(" ")
         ).toLowerCase();
 
@@ -1367,65 +1499,95 @@
         cardsContainer.innerHTML = filtered
           .map((order) => {
             const hasCruza = order.fechaCruza && order.fechaCruza !== "-";
-            const cruzaHighlight = order.isCruzaProgramada
-              ? `<div class="mt-3 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between text-xs">
-                   <span class="font-semibold text-indigo-900">Preñez programada · Cruza</span>
-                   <span class="font-mono font-bold text-indigo-950">${escapeHtml(order.fechaCruza)}</span>
-                 </div>`
-              : hasCruza
-                ? `<div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                     <span class="font-medium text-slate-600">Fecha de cruza</span>
-                     <span class="font-mono font-semibold text-slate-800">${escapeHtml(order.fechaCruza)}</span>
-                   </div>`
-                : "";
+            const cruzaToneClass = order.isCruzaProgramada
+              ? "bg-indigo-50/80 border-indigo-200 text-indigo-950"
+              : "bg-slate-50 border-slate-200 text-slate-800";
 
             return `
-              <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-2.5">
+              <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3.5 min-w-0">
+                <div class="min-w-0">
+                  <!-- Fila superior: ESTADO a la izquierda | Fecha retiro: dd-mm-yyyy a la derecha -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
                       ${escapeHtml(order.estado)}
                     </span>
-                    <span class="text-xs font-mono font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
-                      Retiro: ${escapeHtml(order.fechaRetiro)}
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-teal-900 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg font-mono">
+                      <span>Fecha retiro:</span>
+                      <span>${escapeHtml(order.fechaRetiro)}</span>
                     </span>
                   </div>
 
-                  <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(order.especificacion)}</h3>
-                  <p class="text-[11px] font-mono text-slate-400 mt-0.5">${escapeHtml(order.codigo)}</p>
+                  <!-- Encabezado de tarjeta: Nombre del investigador + NE-numero separados por línea divisoria -->
+                  <div class="pb-3 border-b border-slate-200 min-w-0">
+                    <h3 class="text-base font-bold text-slate-900 leading-snug break-words" style="overflow-wrap: anywhere;">
+                      ${escapeHtml(order.investigador)}
+                    </h3>
+                    <p class="text-xs font-mono font-semibold text-slate-500 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+                      ${escapeHtml(order.neNumero)}
+                    </p>
+                  </div>
 
-                  <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-xs">
-                    <div>
-                      <dt class="text-slate-400">Cantidad</dt>
-                      <dd class="font-bold text-slate-900 text-sm">${escapeHtml(order.cantidad)}</dd>
+                  <!-- Bloque destacado: Cantidad + Especificación -->
+                  <div class="mt-3 p-3 rounded-xl bg-teal-50/60 border border-teal-100 min-w-0">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 block">
+                      Cantidad + Especificación
+                    </span>
+                    <p class="text-sm font-bold text-slate-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+                      ${escapeHtml(order.cantidad)} · ${escapeHtml(order.especificacion)}
+                    </p>
+                  </div>
+
+                  <!-- Grilla de 2 columnas: Fila 1 Cantidad | Sexo ; Fila 2 Edad | Peso -->
+                  <dl class="mt-3.5 grid grid-cols-2 gap-3 text-xs min-w-0">
+                    <div class="min-w-0">
+                      <dt class="text-slate-400 font-medium">Cantidad</dt>
+                      <dd class="text-sm font-bold text-slate-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+                        ${escapeHtml(order.cantidad)}
+                      </dd>
                     </div>
-                    <div>
-                      <dt class="text-slate-400">Sexo</dt>
-                      <dd class="font-semibold text-slate-800">${escapeHtml(order.sexo)}</dd>
+                    <div class="min-w-0">
+                      <dt class="text-slate-400 font-medium">Sexo</dt>
+                      <dd class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+                        ${escapeHtml(order.sexo)}
+                      </dd>
                     </div>
-                    <div>
-                      <dt class="text-slate-400">Peso</dt>
-                      <dd class="font-semibold text-slate-800">${escapeHtml(order.peso)}</dd>
+                    <div class="min-w-0">
+                      <dt class="text-slate-400 font-medium">Edad</dt>
+                      <dd class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+                        ${escapeHtml(order.edadEstadio)}
+                      </dd>
                     </div>
-                    <div>
-                      <dt class="text-slate-400">Edad / Estadio</dt>
-                      <dd class="font-semibold text-slate-800">${escapeHtml(order.edadEstadio)}</dd>
+                    <div class="min-w-0">
+                      <dt class="text-slate-400 font-medium">Peso</dt>
+                      <dd class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+                        ${escapeHtml(order.peso)}
+                      </dd>
                     </div>
                   </dl>
 
-                  ${cruzaHighlight}
+                  <!-- Bloque de Fecha Cruza en dd-mm-yyyy -->
+                  <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${cruzaToneClass}">
+                    <span class="text-xs font-semibold">Fecha Cruza</span>
+                    <span class="text-xs font-mono font-bold">
+                      ${hasCruza ? escapeHtml(order.fechaCruza) : "-"}
+                    </span>
+                  </div>
                 </div>
 
-                <div class="pt-2.5 flex items-center justify-between border-t border-slate-100">
-                  <span class="text-[11px] text-slate-400 truncate max-w-[190px]">
-                    ${escapeHtml(order.observaciones || "Sin observaciones")}
-                  </span>
+                <!-- Pie de tarjeta: Observaciones a la izquierda y botón DETALLES a la derecha -->
+                <div class="pt-3 border-t border-slate-200 flex items-end justify-between gap-3 min-w-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Observaciones</span>
+                    <p class="text-xs text-slate-600 mt-0.5 line-clamp-2 break-words" style="overflow-wrap: anywhere;">
+                      ${escapeHtml(order.observaciones || "Sin observaciones")}
+                    </p>
+                  </div>
                   <button
                     type="button"
                     data-detail-id="${escapeHtml(order.id)}"
-                    class="btn-open-detail px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 hover:bg-teal-700 text-teal-800 hover:text-white transition"
+                    class="btn-open-detail shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold tracking-wide uppercase bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition"
                   >
-                    Detalle
+                    DETALLES
                   </button>
                 </div>
               </article>
@@ -1709,22 +1871,23 @@
       const order = state.orders.find((o) => o.id === orderId);
       if (!order) return;
 
-      document.getElementById("detailCodeBadge").textContent = order.codigo;
-      document.getElementById("detailModalTitle").textContent = order.especificacion;
+      document.getElementById("detailModalTitle").textContent = order.investigador || "Investigador no especificado";
+      document.getElementById("detailNeSubtitle").textContent = order.neNumero || order.codigo;
 
+      const softmose = order.softmose || {};
       const extraEntries = Object.entries(order.extraFields || {});
       const extraBlock =
         extraEntries.length > 0
           ? `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Datos adicionales del registro</span>
-              <dl class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Campos adicionales</span>
+              <dl class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs min-w-0">
                 ${extraEntries
                   .map(
                     ([k, v]) => `
-                  <div>
+                  <div class="min-w-0">
                     <dt class="text-slate-400">${escapeHtml(k)}</dt>
-                    <dd class="font-medium text-slate-800">${escapeHtml(v)}</dd>
+                    <dd class="font-medium text-slate-800 break-words" style="overflow-wrap: anywhere;">${escapeHtml(v)}</dd>
                   </div>
                 `
                   )
@@ -1736,47 +1899,104 @@
 
       const body = document.getElementById("detailModalBody");
       body.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
-            ${escapeHtml(order.estado)}
-          </span>
-          ${
-            order.isFallbackSample
-              ? `<span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-medium">Muestra temporal</span>`
-              : `<span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-medium">GitHub pedidos.json</span>`
-          }
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Fecha de retiro</span>
-            <p class="font-mono font-bold text-slate-900 mt-0.5">${escapeHtml(order.fechaRetiro)}</p>
+        <!-- Fila de 3 botones / insignias compactas: ESTADO, COT y NE -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 min-w-0">
+          <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center text-center min-w-0 ${getStatusBadgeClasses(order.estado)}">
+            <span class="truncate" title="${escapeHtml(order.estado)}">${escapeHtml(order.estado)}</span>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Cantidad</span>
-            <p class="font-bold text-slate-900 mt-0.5">${escapeHtml(order.cantidad)}</p>
+          <div class="px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-950 text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-w-0">
+            <span class="text-teal-700 font-sans font-bold shrink-0">COT</span>
+            <span class="truncate" title="${escapeHtml(order.cotCodigo || "-")}">${escapeHtml(order.cotCodigo || "-")}</span>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Sexo</span>
-            <p class="font-semibold text-slate-800 mt-0.5">${escapeHtml(order.sexo)}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Peso</span>
-            <p class="font-semibold text-slate-800 mt-0.5">${escapeHtml(order.peso)}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Edad o estadio</span>
-            <p class="font-semibold text-slate-800 mt-0.5">${escapeHtml(order.edadEstadio)}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Fecha de cruza</span>
-            <p class="font-mono font-semibold text-slate-800 mt-0.5">${escapeHtml(order.fechaCruza)}</p>
+          <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-w-0">
+            <span class="text-slate-500 font-sans font-bold shrink-0">NE</span>
+            <span class="truncate" title="${escapeHtml(order.neNumero || "-")}">${escapeHtml(order.neNumero || "-")}</span>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Observaciones</span>
-          <p class="text-slate-700 mt-1 whitespace-pre-line">${escapeHtml(order.observaciones || "Sin observaciones registradas.")}</p>
+        <!-- Bloque de Especificación destacado -->
+        <div class="p-3.5 rounded-xl bg-slate-100/90 border border-slate-200 min-w-0">
+          <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Especificación</span>
+          <p class="text-sm font-bold text-slate-900 mt-1 break-words" style="overflow-wrap: anywhere;">
+            ${escapeHtml(order.especificacion)}
+          </p>
+        </div>
+
+        <!-- Grilla de 2 columnas: Fila 1 Cantidad | Sexo ; Fila 2 Edad | Peso -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Cantidad</span>
+            <p class="text-sm font-bold text-slate-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.cantidad)}
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Sexo</span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.sexo)}
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Edad</span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.edadEstadio)}
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Peso</span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.peso)}
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque horizontal con Fecha retiro y Fecha cruza (dd-mm-yyyy) -->
+        <div class="p-3.5 rounded-xl bg-slate-100/90 border border-slate-200 grid grid-cols-2 gap-3 min-w-0">
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Fecha retiro</span>
+            <p class="font-mono text-xs sm:text-sm font-bold text-slate-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.fechaRetiro)}
+            </p>
+          </div>
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Fecha cruza</span>
+            <p class="font-mono text-xs sm:text-sm font-bold text-slate-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.fechaCruza)}
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque de Observaciones -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Observaciones</span>
+          <p class="text-xs sm:text-sm text-slate-700 mt-1 break-words" style="overflow-wrap: anywhere;">
+            ${escapeHtml(order.observaciones || "Sin observaciones registradas.")}
+          </p>
+        </div>
+
+        <!-- Bloque final Datos Softmose.Net -->
+        <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200 space-y-2.5 min-w-0">
+          <span class="text-xs font-bold text-slate-800 block">Datos Softmose.Net</span>
+          <div class="space-y-2 text-xs min-w-0">
+            <div class="min-w-0">
+              <span class="text-slate-500 font-medium">Requerimiento ID: </span>
+              <span class="font-mono font-semibold text-slate-900 break-words" style="overflow-wrap: anywhere;">
+                ${escapeHtml(softmose.requerimientoId || "-")}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-500 font-medium">Nombre Requerimiento: </span>
+              <span class="font-semibold text-slate-900 break-words" style="overflow-wrap: anywhere;">
+                ${escapeHtml(softmose.nombreRequerimiento || "-")}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-500 font-medium">Contenido Requerimiento: </span>
+              <span class="font-medium text-slate-800 break-words" style="overflow-wrap: anywhere;">
+                ${escapeHtml(softmose.contenidoRequerimiento || "-")}
+              </span>
+            </div>
+          </div>
         </div>
 
         ${extraBlock}
