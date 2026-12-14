@@ -1176,13 +1176,23 @@
         "cantidad", "qty", "unidades", "n", "numero", "número", "total", "animales", "n_animales", "cantidad_animales",
         "fecha_cruza", "fecha_de_cruza", "cruza", "fechacruza", "fecha_programada", "cruza_fecha", "fecha_prenez", "fecha_de_prenez",
         "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs",
-        "id_requerimiento", "requerimiento_id", "id_sm", "id_softmouse", "id_softmose", "requerimiento", "req_id",
+        "id_requerimiento", "n_requerimiento", "n_requerimiento", "nro_requerimiento", "numero_requerimiento", "requerimiento_id", "id_sm", "id_softmouse", "id_softmose", "requerimiento", "req_id",
         "comentario_sm", "comentarios_sm", "comentario_softmouse", "comentario_softmose", "obs_sm", "observacion_sm", "observaciones_sm",
-        "req_sm_redactado", "requerimiento_sm_redactado", "req_redactado", "requerimiento_redactado", "texto_sm", "detalle_sm", "contenido_sm", "descripcion_sm",
+        "req_sm_redactado", "req_sm_redactado", "requerimiento_sm_redactado", "req_redactado", "requerimiento_redactado", "texto_sm", "detalle_sm", "contenido_sm", "descripcion_sm",
         "nombre_requerimiento", "nombre_del_requerimiento", "titulo_requerimiento", "asunto_requerimiento",
         "contenido_requerimiento", "contenido_del_requerimiento", "detalle_requerimiento", "descripcion_requerimiento", "descripción_requerimiento",
         "nombre_nota_de_entrega", "nombre_nota_entrega", "nota_de_entrega", "nota_entrega"
       ]);
+
+      // Limpia el ID numérico de cliente que antecede al nombre (ej. "1042 - Dra. Ana Pérez" -> "Dra. Ana Pérez")
+      function sanitizeInvestigatorName(rawName) {
+        const cleaned = String(rawName || "").trim();
+        if (!cleaned) return "Investigador no especificado";
+        const withoutPrefix = cleaned
+          .replace(/^\s*#?\d+\s*(?:[-–—:|/]+|\s+(?=(?:dr\.?|dra\.?|prof\.?|profa\.?|mg\.?|lic\.?|bq\.?|tm\.?|mv\.?|vet\.?|[A-ZÁÉÍÓÚÑ])))\s*/i, "")
+          .trim();
+        return withoutPrefix || cleaned;
+      }
 
       rawRows.forEach((row, index) => {
         if (!row || typeof row !== "object") return;
@@ -1216,7 +1226,7 @@
           "numero_pedido"
         ], `PED-${String(index + 1).padStart(3, "0")}`);
 
-        const investigador = pickField(row, [
+        const rawInvestigador = pickField(row, [
           "investigador",
           "nombre_investigador",
           "investigador_principal",
@@ -1225,6 +1235,7 @@
           "usuario",
           "pi"
         ], "Investigador no especificado");
+        const investigador = sanitizeInvestigatorName(rawInvestigador);
 
         const rawNe = pickField(row, [
           "ne_numero",
@@ -1368,6 +1379,10 @@
         ], "");
 
         const idRequerimiento = pickField(row, [
+          "n_requerimiento",
+          "n_requerimiento",
+          "nro_requerimiento",
+          "numero_requerimiento",
           "id_requerimiento",
           "requerimiento_id",
           "id_sm",
@@ -1391,6 +1406,7 @@
 
         const reqSmRedactado = pickField(row, [
           "req_sm_redactado",
+          "req_sm_redactado",
           "requerimiento_sm_redactado",
           "req_redactado",
           "requerimiento_redactado",
@@ -1401,17 +1417,6 @@
           "contenido_requerimiento",
           "nombre_requerimiento"
         ], "-");
-
-        const extraFields = {};
-        Object.keys(row).forEach((origKey) => {
-          const canon = canonicalizeKey(origKey);
-          if (!knownAliasKeys.has(canon)) {
-            const val = row[origKey];
-            if (val !== undefined && val !== null && String(val).trim() !== "") {
-              extraFields[origKey] = String(val).trim();
-            }
-          }
-        });
 
         validOrders.push({
           id: `gh-${codigo}-${index}`,
@@ -1442,7 +1447,6 @@
             comentarioSm,
             reqSmRedactado
           },
-          extraFields,
           isFallbackSample
         });
       });
@@ -2138,28 +2142,6 @@
       document.getElementById("detailNeSubtitle").textContent = order.neNumero || order.codigo;
 
       const softmouse = order.softmouse || {};
-      const extraEntries = Object.entries(order.extraFields || {});
-      const extraBlock =
-        extraEntries.length > 0
-          ? `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Campos adicionales</span>
-              <dl class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs min-w-0">
-                ${extraEntries
-                  .map(
-                    ([k, v]) => `
-                  <div class="min-w-0">
-                    <dt class="text-slate-400">${escapeHtml(k)}</dt>
-                    <dd class="font-medium text-slate-800 break-words" style="overflow-wrap: anywhere;">${escapeHtml(v)}</dd>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </dl>
-            </div>
-          `
-          : "";
-
       const body = document.getElementById("detailModalBody");
       body.innerHTML = `
         <!-- Fila de 3 botones / insignias compactas: ESTADO, COT y NE -->
@@ -2283,8 +2265,6 @@
             </div>
           </div>
         </div>
-
-        ${extraBlock}
       `;
 
       const modal = document.getElementById("detailModal");
