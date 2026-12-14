@@ -45,7 +45,7 @@
       color: #0f172a;
     }
 
-    /* Scrollbar sutil en tablas */
+    /* Scrollbar sutil en tablas y contenedores */
     .table-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -97,7 +97,7 @@
           </div>
         </div>
 
-        <!-- Acciones rápidas: solo vista operativa limpia para operarios + acceso Admin -->
+        <!-- Acciones rápidas: vista operativa limpia para operarios + acceso Admin -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <button
             type="button"
@@ -169,7 +169,7 @@
 
       <div class="p-5 space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- URL fija de GitHub Pages (solo lectura o restauración a la fuente única) -->
+          <!-- URL fija de GitHub Pages -->
           <div class="lg:col-span-7 space-y-2">
             <label for="adminJsonUrlInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
               URL única de datos (GitHub Pages <code class="text-teal-800">pedidos.json</code>)
@@ -259,7 +259,6 @@
 
     <!-- Tarjetas KPI de estados monitoreados -->
     <section aria-label="Indicadores clave de pedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <!-- Total Activos -->
       <button
         type="button"
         data-filter-status="ALL"
@@ -276,7 +275,6 @@
         <p class="text-[11px] text-slate-400 mt-1">Clic para ver todos los activos</p>
       </button>
 
-      <!-- RESERVAR EN SALA -->
       <button
         type="button"
         data-filter-status="RESERVAR EN SALA"
@@ -293,7 +291,6 @@
         <p class="text-[11px] text-slate-400 mt-1">Pendiente asignación de sala</p>
       </button>
 
-      <!-- RESERVADO -->
       <button
         type="button"
         data-filter-status="RESERVADO"
@@ -310,7 +307,6 @@
         <p class="text-[11px] text-slate-400 mt-1">Cupo / sala reservada</p>
       </button>
 
-      <!-- CRUZA REALIZADA -->
       <button
         type="button"
         data-filter-status="CRUZA REALIZADA"
@@ -327,7 +323,6 @@
         <p class="text-[11px] text-slate-400 mt-1">Cruza ejecutada en bioterio</p>
       </button>
 
-      <!-- PROGRAMAR CRUZA -->
       <button
         type="button"
         data-filter-status="PROGRAMAR CRUZA"
@@ -399,6 +394,63 @@
               Calendario
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Filtros mensuales por Fecha de Retiro y Fecha de Cruza -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div>
+          <label for="filterRetiroMonth" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Mes de Fecha de Retiro
+          </label>
+          <select
+            id="filterRetiroMonth"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+          >
+            <option value="ALL">Todos los meses de retiro</option>
+            <option value="01">Enero</option>
+            <option value="02">Febrero</option>
+            <option value="03">Marzo</option>
+            <option value="04">Abril</option>
+            <option value="05">Mayo</option>
+            <option value="06">Junio</option>
+            <option value="07">Julio</option>
+            <option value="08">Agosto</option>
+            <option value="09">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterCruzaMonth" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Mes de Fecha de Cruza
+          </label>
+          <select
+            id="filterCruzaMonth"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600"
+          >
+            <option value="ALL">Todos los meses de cruza</option>
+            <option value="01">Enero</option>
+            <option value="02">Febrero</option>
+            <option value="03">Marzo</option>
+            <option value="04">Abril</option>
+            <option value="05">Mayo</option>
+            <option value="06">Junio</option>
+            <option value="07">Julio</option>
+            <option value="08">Agosto</option>
+            <option value="09">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 flex items-end">
+          <p class="text-xs text-slate-500 py-2">
+            Filtra por mes calendario (<code class="text-slate-700">01</code>–<code class="text-slate-700">12</code>) para retiros o cruzas programadas/realizadas.
+          </p>
         </div>
       </div>
 
@@ -531,24 +583,49 @@
       <!-- Tarjetas renderizadas vía JS -->
     </section>
 
-    <!-- Vista Calendario de Cruzas, Preñeces Calculadas y Retiros -->
+    <!-- Vista Calendario de Cruzas, Control Gestación (10,11,12), Efecto Whitten (-3d Ratón) y Control Nacimiento (21,22,23) -->
     <section id="calendarViewContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h2 id="calendarMonthTitle" class="text-base sm:text-lg font-bold text-slate-900 capitalize">
+            <h2 id="calendarTitle" class="text-base sm:text-lg font-bold text-slate-900 capitalize">
               Mes Año
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              Fechas calculadas automáticamente desde el JSON: cruzas, gestación/preñez estimada, retiros y emisión.
+              Control gestación días 10, 11 y 12 (efecto Whitten -3 días en Ratón) · Control nacimiento días 21, 22 y 23 en preñez programada · Retiros y cruzas.
             </p>
           </div>
 
-          <!-- Navegación mensual -->
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Selector de sub-vista MES / SEMANA / DÍA -->
+            <div class="inline-flex rounded-xl bg-slate-200/70 p-1 border border-slate-300/70" role="group" aria-label="Modo de calendario">
+              <button
+                type="button"
+                data-cal-scope="MONTH"
+                class="cal-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition"
+              >
+                Mes
+              </button>
+              <button
+                type="button"
+                data-cal-scope="WEEK"
+                class="cal-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+              >
+                Semana
+              </button>
+              <button
+                type="button"
+                data-cal-scope="DAY"
+                class="cal-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+              >
+                Día
+              </button>
+            </div>
+
+            <!-- Navegación -->
             <button
               type="button"
-              id="btnCalPrevMonth"
+              id="btnCalPrev"
               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
             >
               <span>←</span>
@@ -563,7 +640,7 @@
             </button>
             <button
               type="button"
-              id="btnCalNextMonth"
+              id="btnCalNext"
               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
             >
               <span>Siguiente</span>
@@ -572,7 +649,7 @@
           </div>
         </div>
 
-        <!-- Filtro por tipo de evento calculado / registrado + leyenda -->
+        <!-- Filtro por tipo de evento + leyenda -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar eventos de calendario">
             <span class="text-xs font-medium text-slate-500 mr-1">Eventos:</span>
@@ -592,10 +669,17 @@
             </button>
             <button
               type="button"
-              data-cal-type="CALCULADA"
+              data-cal-type="GESTACION"
               class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100 transition"
             >
-              Preñez / Hito calc.
+              Control gestación (10-12)
+            </button>
+            <button
+              type="button"
+              data-cal-type="NACIMIENTO"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition"
+            >
+              Control nacimiento (21-23)
             </button>
             <button
               type="button"
@@ -604,13 +688,6 @@
             >
               Retiro
             </button>
-            <button
-              type="button"
-              data-cal-type="EMISION"
-              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition"
-            >
-              Emisión
-            </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
@@ -618,46 +695,33 @@
               <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Cruza
             </span>
             <span class="inline-flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>Calculada (preñez/gestación)
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>Gestación 10-12 (Whitten -3d Ratón)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Nacimiento 21-23
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Retiro
             </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>Emisión
-            </span>
           </div>
         </div>
       </div>
 
-      <!-- Cabecera días de la semana -->
-      <div class="table-scroll overflow-x-auto">
-        <div class="min-w-[760px]">
-          <div class="grid grid-cols-7 bg-slate-100 border-b border-slate-200 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            <div class="py-2.5">Lun</div>
-            <div class="py-2.5">Mar</div>
-            <div class="py-2.5">Mié</div>
-            <div class="py-2.5">Jue</div>
-            <div class="py-2.5">Vie</div>
-            <div class="py-2.5">Sáb</div>
-            <div class="py-2.5">Dom</div>
-          </div>
-          <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200 bg-white">
-            <!-- Celdas mensuales renderizadas vía JS -->
-          </div>
-        </div>
+      <!-- Cuerpo del calendario (Mes / Semana / Día) -->
+      <div id="calendarBodyWrapper" class="p-4 sm:p-5">
+        <!-- Renderizado dinámicamente según scope MONTH / WEEK / DAY -->
       </div>
 
-      <!-- Resumen inferior de cálculos automáticos del mes -->
+      <!-- Resumen inferior de controles calculados en el periodo visible -->
       <div class="p-4 sm:p-5 bg-slate-50 border-t border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Hitos y fechas calculadas de preñeces / cruzas en el mes
+            Controles de gestación (10, 11, 12), efecto Whitten (-3d Ratón) y nacimiento (21, 22, 23)
           </h3>
-          <span id="calendarMonthStats" class="text-xs text-slate-500 font-medium">—</span>
+          <span id="calendarPeriodStats" class="text-xs text-slate-500 font-medium">—</span>
         </div>
         <div id="calendarCalculatedSummary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-          <!-- Tarjetas resumen de cálculos renderizadas vía JS -->
+          <!-- Tarjetas resumen renderizadas vía JS -->
         </div>
       </div>
     </section>
@@ -671,7 +735,7 @@
       </div>
       <h3 class="text-base font-semibold text-slate-800">No se encontraron pedidos con los criterios actuales</h3>
       <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-        Revisa el filtro de estado o el término de búsqueda para ver los pedidos activos en los 4 estados monitoreados.
+        Revisa el filtro de estado, los meses de retiro/cruza o el término de búsqueda para ver los pedidos activos.
       </p>
       <button
         type="button"
@@ -771,16 +835,15 @@
     const GITHUB_PEDIDOS_JSON_URL =
       "https://patricioespinoza-hash.github.io/cibem-pedidos-dashboard/pedidos.json";
 
-    // Clave configurable para acceder al panel de administración
     const ADMIN_ACCESS_PASSWORD = "cibem2026";
 
     const STORAGE_KEYS = {
       pollInterval: "cibem_admin_poll_interval_v1",
       viewMode: "cibem_operator_view_mode_v1",
-      calendarTypeFilter: "cibem_calendar_type_filter_v1"
+      calendarTypeFilter: "cibem_calendar_type_filter_v1",
+      calendarScope: "cibem_calendar_scope_v1"
     };
 
-    // Estados permitidos y visibles en el tablero operativo
     const ALLOWED_STATUSES = [
       "RESERVAR EN SALA",
       "RESERVADO",
@@ -788,7 +851,6 @@
       "PROGRAMAR CRUZA"
     ];
 
-    // Datos de muestra realistas solo si la red/fetch falla temporalmente en preview o sin conexión
     const FALLBACK_SAMPLE_ORDERS = [
       {
         id: "sample-1",
@@ -819,7 +881,6 @@
           comentarioSm: "Prioridad operativa sala limpia barrera 01.",
           reqSmRedactado: "20 ratones C57BL/6J de 7 semanas para ensayo conductual."
         },
-        extraFields: { Sala: "Sala Barrera 01" },
         isFallbackSample: true
       },
       {
@@ -851,7 +912,6 @@
           comentarioSm: "Cupo reservado en sala 03 sin observaciones de transporte.",
           reqSmRedactado: "16 hembras BALB/cAnN de 8 semanas (19-21 g)."
         },
-        extraFields: { Sala: "Sala 03" },
         isFallbackSample: true
       },
       {
@@ -860,8 +920,8 @@
         investigador: "Dra. Francisca Jorquera",
         neNumero: "NE-1203",
         cotCodigo: "COT-8845",
-        fechaRetiro: "22-12-2026",
-        fechaRetiroSort: "2026-12-22",
+        fechaRetiro: "04-01-2027",
+        fechaRetiroSort: "2027-01-04",
         fechaEmision: "12-12-2026",
         fechaEmisionSort: "2026-12-12",
         horaEmision: "11:40",
@@ -870,7 +930,7 @@
         especificacion: "Ratón · Tg(Thy1-YFP) · Preñez activa",
         sexo: "Hembra",
         peso: "24-27 g",
-        edadEstadio: "Gestación día 10",
+        edadEstadio: "8 semanas",
         cantidad: "12",
         cantidadNum: 12,
         estado: "CRUZA REALIZADA",
@@ -881,9 +941,8 @@
         softmouse: {
           idRequerimiento: "SM-5018",
           comentarioSm: "Cruza realizada con registro de tapón vaginal.",
-          reqSmRedactado: "12 hembras Tg(Thy1-YFP) en gestación día 10."
+          reqSmRedactado: "12 hembras Tg(Thy1-YFP) en gestación."
         },
-        extraFields: { Sala: "Sala Cruzas A" },
         isFallbackSample: true
       },
       {
@@ -892,8 +951,8 @@
         investigador: "Dr. Rodrigo Sepúlveda",
         neNumero: "NE-1204",
         cotCodigo: "COT-8849",
-        fechaRetiro: "29-12-2026",
-        fechaRetiroSort: "2026-12-29",
+        fechaRetiro: "08-01-2027",
+        fechaRetiroSort: "2027-01-08",
         fechaEmision: "14-12-2026",
         fechaEmisionSort: "2026-12-14",
         horaEmision: "09:25",
@@ -902,7 +961,7 @@
         especificacion: "Ratón · NOD.Cg-Prkdcscid · Preñez programada",
         sexo: "Macho/Hembra/Cualquiera",
         peso: "21-24 g",
-        edadEstadio: "9 semanas · Pre-cruza",
+        edadEstadio: "9 semanas",
         cantidad: "10",
         cantidadNum: 10,
         estado: "PROGRAMAR CRUZA",
@@ -915,7 +974,6 @@
           comentarioSm: "Coordinar fecha de cruza 17-12-2026 en sala SPF 02.",
           reqSmRedactado: "10 ejemplares NOD.Cg-Prkdcscid para preñez programada."
         },
-        extraFields: { Sala: "Sala SPF 02" },
         isFallbackSample: true
       },
       {
@@ -934,7 +992,7 @@
         especificacion: "Rata · Sprague Dawley (Sala Ratas 01)",
         sexo: "Macho",
         peso: "230-250 g",
-        edadEstadio: "Adulto joven · 8 sem",
+        edadEstadio: "8 semanas",
         cantidad: "8",
         cantidadNum: 8,
         estado: "RESERVAR EN SALA",
@@ -947,7 +1005,6 @@
           comentarioSm: "Revisar disponibilidad de rack en sala ratas 01.",
           reqSmRedactado: "8 ratas Sprague Dawley machos (230-250 g, 8 semanas)."
         },
-        extraFields: { Sala: "Sala Ratas 01" },
         isFallbackSample: true
       },
       {
@@ -956,8 +1013,8 @@
         investigador: "Dra. Constanza Valdivia",
         neNumero: "NE-1206",
         cotCodigo: "COT-8856",
-        fechaRetiro: "04-01-2027",
-        fechaRetiroSort: "2027-01-04",
+        fechaRetiro: "10-01-2027",
+        fechaRetiroSort: "2027-01-10",
         fechaEmision: "14-12-2026",
         fechaEmisionSort: "2026-12-14",
         horaEmision: "10:15",
@@ -966,7 +1023,7 @@
         especificacion: "Ratón · Rag1-/- · Preñez programada",
         sexo: "Hembra",
         peso: "20-23 g",
-        edadEstadio: "8 semanas · Estadio folicular",
+        edadEstadio: "8 semanas",
         cantidad: "14",
         cantidadNum: 14,
         estado: "PROGRAMAR CRUZA",
@@ -979,7 +1036,6 @@
           comentarioSm: "Cruza programada para el 19-12-2026 en sala cruzas B.",
           reqSmRedactado: "14 hembras Rag1-/- de 8 semanas para preñez programada."
         },
-        extraFields: { Sala: "Sala Cruzas B" },
         isFallbackSample: true
       }
     ];
@@ -997,7 +1053,7 @@
       try {
         window.localStorage.setItem(key, String(value));
       } catch (_err) {
-        // Ignorar si localStorage no está disponible en el contexto embebido
+        // Ignorar si localStorage no está disponible
       }
     }
 
@@ -1008,20 +1064,25 @@
     const normalizedPollSeconds = Number.isFinite(initialPollSeconds) ? initialPollSeconds : 900;
     const initialViewMode = loadSavedPreference(STORAGE_KEYS.viewMode, "table");
     const initialCalType = loadSavedPreference(STORAGE_KEYS.calendarTypeFilter, "ALL");
+    const initialCalScope = loadSavedPreference(STORAGE_KEYS.calendarScope, "MONTH");
     const nowInit = new Date();
 
     const state = {
-      orders: FALLBACK_SAMPLE_ORDERS.map((o) => ({ ...o })),
-      rawReceivedCount: FALLBACK_SAMPLE_ORDERS.length,
+      orders: [],
+      rawReceivedCount: 0,
       ignoredCount: 0,
       selectedStatus: "ALL",
+      selectedRetiroMonth: "ALL",
+      selectedCruzaMonth: "ALL",
       searchQuery: "",
       sortKey: null,
       sortDirection: "asc",
       viewMode: ["table", "cards", "calendar"].includes(initialViewMode) ? initialViewMode : "table",
+      calendarScope: ["MONTH", "WEEK", "DAY"].includes(initialCalScope) ? initialCalScope : "MONTH",
       calendarYear: nowInit.getFullYear(),
       calendarMonth: nowInit.getMonth(), // 0-11
-      calendarEventType: ["ALL", "CRUZA", "CALCULADA", "RETIRO", "EMISION"].includes(initialCalType)
+      calendarAnchorIso: `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, "0")}-${String(nowInit.getDate()).padStart(2, "0")}`,
+      calendarEventType: ["ALL", "CRUZA", "GESTACION", "NACIMIENTO", "RETIRO"].includes(initialCalType)
         ? initialCalType
         : "ALL",
       isAdminAuthenticated: false,
@@ -1037,7 +1098,7 @@
     };
 
     // =========================================================================
-    // HELPERS DE FECHA (FORMATO OBLIGATORIO dd-mm-yyyy) Y NORMALIZACIÓN
+    // HELPERS DE FECHA, CÁLCULOS BIOLÓGICOS Y NORMALIZACIÓN
     // =========================================================================
 
     function normalizeText(value) {
@@ -1084,8 +1145,27 @@
     }
 
     /**
-     * Calcula automáticamente fechas derivadas para preñeces programadas / cruzas / retiros
-     * a partir de los datos disponibles del JSON del pedido.
+     * Detecta si la especie del pedido corresponde a Ratón (Mus musculus / cepas murinas comunes)
+     * para aplicar el Efecto Whitten (-3 días) en los controles de gestación.
+     */
+    function isMouseSpecies(contextText) {
+      const text = normalizeText(contextText).toLowerCase();
+      if (!text) return false;
+      // Si explícitamente indica Rata/Rattus y no Ratón, no aplicar efecto Whitten de ratón
+      const mentionsRat = /\brata\b|\bratas\b|\brattus\b|\bsprague\b|\bwistar\b/.test(text);
+      const mentionsMouse =
+        /\braton\b|\bratones\b|\bmus\b|\bc57\b|\bbalb\b|\bnod\b|\brag1\b|\bthy1\b|\bcd1\b|\bicr\b|\bswiss\b/.test(text);
+      if (mentionsMouse) return true;
+      if (mentionsRat) return false;
+      return false;
+    }
+
+    /**
+     * Calcula automáticamente:
+     * - Días de control de gestación: 10, 11 y 12 desde fechaCruza
+     * - Efecto Whitten: -3 días sobre los controles de gestación (10, 11, 12) cuando es Ratón
+     * - Días de control de nacimiento: 21, 22 y 23 desde fechaCruza en preñeces programadas
+     * (NO calcula término de estadio/gestación).
      */
     function computeDerivedOrderDates({
       estado,
@@ -1099,78 +1179,77 @@
     }) {
       const combinedContext = normalizeText(
         [especificacion, edadEstadio, observaciones, comentarioSm, reqSmRedactado].join(" ")
-      ).toLowerCase();
+      );
+      const lowerContext = combinedContext.toLowerCase();
 
-      const isPrenez =
-        estado === "PROGRAMAR CRUZA" ||
+      const isPrenezProgramada =
+        estado === "PROGRAMAR CRUZA" || lowerContext.includes("prenez programada");
+
+      const isCruzaOrPrenez =
+        isPrenezProgramada ||
         estado === "CRUZA REALIZADA" ||
-        combinedContext.includes("prenez") ||
-        combinedContext.includes("gestacion") ||
-        combinedContext.includes("cruza");
+        lowerContext.includes("prenez") ||
+        lowerContext.includes("gestacion") ||
+        lowerContext.includes("cruza");
 
-      // Detectar día de gestación explícito en el texto (ej. "gestación día 10", "GD14", "día 12")
-      let explicitGestationDay = null;
-      const gdMatch = combinedContext.match(/(?:gestacion|prenez|gd|dia)\s*(?:n[o°]?\s*)?(\d{1,2})\b/i);
-      if (gdMatch) {
-        const num = Number(gdMatch[1]);
-        if (num >= 1 && num <= 28) {
-          explicitGestationDay = num;
-        }
+      const applyWhittenEffect = isMouseSpecies(combinedContext);
+      const whittenOffsetDays = applyWhittenEffect ? -3 : 0;
+
+      const gestationControlDays = [10, 11, 12];
+      const birthControlDays = [21, 22, 23];
+
+      const gestationControls = [];
+      const birthControls = [];
+
+      if (cruzaIso && isCruzaOrPrenez) {
+        gestationControlDays.forEach((dayNum) => {
+          const ctrlIso = addDaysToIsoDate(cruzaIso, dayNum + whittenOffsetDays);
+          if (ctrlIso) {
+            gestationControls.push({
+              dayNumber: dayNum,
+              whittenApplied: applyWhittenEffect,
+              isoDate: ctrlIso,
+              formattedDate: isoToDDMMYYYY(ctrlIso),
+              label: applyWhittenEffect
+                ? `Control gest. día ${dayNum} (Whitten -3d)`
+                : `Control gest. día ${dayNum}`
+            });
+          }
+        });
       }
 
-      // Duración de gestación de referencia según especie (ratón ~19-21 días -> 20d; rata ~21-22 días -> 21d)
-      const isRat = /\brata\b|\brattus\b|\bsprague\b|\bwistar\b/.test(combinedContext);
-      const fullTermDays = isRat ? 21 : 20;
-
-      let calculatedGestationIso = "";
-      let calculatedGestationLabel = "";
-      let calculatedTermIso = "";
-      let calculatedTermLabel = "";
-
-      if (cruzaIso) {
-        if (explicitGestationDay !== null) {
-          calculatedGestationIso = addDaysToIsoDate(cruzaIso, explicitGestationDay);
-          calculatedGestationLabel = `Día ${explicitGestationDay} gestación`;
-        } else if (isPrenez) {
-          const midDay = Math.round(fullTermDays / 2);
-          calculatedGestationIso = addDaysToIsoDate(cruzaIso, midDay);
-          calculatedGestationLabel = `Control ~día ${midDay} gestación`;
-        }
-
-        if (isPrenez) {
-          calculatedTermIso = addDaysToIsoDate(cruzaIso, fullTermDays);
-          calculatedTermLabel = `Término est. (+${fullTermDays}d)`;
-        }
-      } else if (retiroIso && isPrenez && explicitGestationDay !== null) {
-        // Si no hay fecha de cruza explícita pero sí fecha de retiro y día de gestación
-        const estimatedCruzaIso = addDaysToIsoDate(retiroIso, -explicitGestationDay);
-        calculatedGestationIso = estimatedCruzaIso;
-        calculatedGestationLabel = `Cruza est. (-${explicitGestationDay}d retiro)`;
+      if (cruzaIso && isPrenezProgramada) {
+        birthControlDays.forEach((dayNum) => {
+          const birthIso = addDaysToIsoDate(cruzaIso, dayNum);
+          if (birthIso) {
+            birthControls.push({
+              dayNumber: dayNum,
+              isoDate: birthIso,
+              formattedDate: isoToDDMMYYYY(birthIso),
+              label: `Control nacimiento día ${dayNum}`
+            });
+          }
+        });
       }
 
-      // Si hay fecha de cruza y fecha de retiro, calcular días transcurridos entre ambas
       let daysCruzaToRetiro = null;
       if (cruzaIso && retiroIso) {
         daysCruzaToRetiro = diffDaysIso(cruzaIso, retiroIso);
       }
 
       return {
-        isPrenez,
-        explicitGestationDay,
-        fullTermDays,
-        daysCruzaToRetiro,
-        calculatedGestationIso,
-        calculatedGestationFormatted: calculatedGestationIso ? isoToDDMMYYYY(calculatedGestationIso) : "-",
-        calculatedGestationLabel,
-        calculatedTermIso,
-        calculatedTermFormatted: calculatedTermIso ? isoToDDMMYYYY(calculatedTermIso) : "-",
-        calculatedTermLabel
+        isPrenezProgramada,
+        isCruzaOrPrenez,
+        applyWhittenEffect,
+        whittenOffsetDays,
+        gestationControls,
+        birthControls,
+        daysCruzaToRetiro
       };
     }
 
     /**
-     * Formatea cualquier fecha válida (ISO, yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy o Date/timestamp)
-     * estrictamente como "dd-mm-yyyy". Si no hay fecha válida o no aplica, devuelve { formatted: "-", isoSort: "" }.
+     * Formatea cualquier fecha válida estrictamente como "dd-mm-yyyy".
      */
     function formatDateToDDMMYYYY(rawValue) {
       if (rawValue === null || rawValue === undefined) {
@@ -1178,7 +1257,7 @@
       }
 
       const str = String(rawValue).trim();
-      if (!str || str === "-" || str === "—" || str.toLowerCase() === "n/a" || str.toLowerCase() === "na" || str.toLowerCase() === "sin fecha") {
+      if (!str || str === "-" || str === "—" || ["n/a", "na", "sin fecha"].includes(str.toLowerCase())) {
         return { formatted: "-", isoSort: "" };
       }
 
@@ -1186,7 +1265,6 @@
       let month = null;
       let day = null;
 
-      // 1. Coincidencia yyyy-mm-dd o yyyy/mm/dd o ISO con hora (ej. 2026-12-18T00:00:00Z)
       const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s].*)?$/);
       if (isoMatch) {
         year = Number(isoMatch[1]);
@@ -1194,7 +1272,6 @@
         day = Number(isoMatch[3]);
       }
 
-      // 2. Coincidencia dd-mm-yyyy o dd/mm/yyyy (con hora opcional)
       if (!year) {
         const dmyMatch = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+.*)?$/);
         if (dmyMatch) {
@@ -1204,7 +1281,6 @@
         }
       }
 
-      // 3. Intento nativo Date para otros formatos válidos
       if (!year) {
         const parsedDate = new Date(str);
         if (!Number.isNaN(parsedDate.getTime())) {
@@ -1218,7 +1294,6 @@
         return { formatted: "-", isoSort: "" };
       }
 
-      // Validar fecha real en calendario (ej. evitar 31-02-2026)
       const checkDate = new Date(Date.UTC(year, month - 1, day));
       if (
         checkDate.getUTCFullYear() !== year ||
@@ -1239,9 +1314,7 @@
     }
 
     /**
-     * Formatea una hora a formato 24 horas ("HH:MM" o "HH:MM:SS" si trae segundos distintos de 00).
-     * Soporta cadenas tipo "15:17", "3:17 PM", "15:17:30", ISO timestamps ("2026-12-14T15:17:00-03:00")
-     * o fracciones de día de Excel (0..1).
+     * Formatea hora a formato 24 horas ("HH:MM" o "HH:MM:SS").
      */
     function formatTimeTo24H(rawValue, fallbackDateString = "") {
       const candidate =
@@ -1252,7 +1325,6 @@
       const extractFromText = (txt) => {
         if (!txt || txt === "-" || txt === "—") return null;
 
-        // ISO timestamp con parte de hora explícita (ej. 2026-12-14T15:17:00Z o 2026-12-14T15:17:00-03:00)
         const isoTimeMatch = txt.match(/^\d{4}[-/]\d{1,2}[-/]\d{1,2}[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/i);
         if (isoTimeMatch) {
           const hh = Number(isoTimeMatch[1]);
@@ -1263,7 +1335,6 @@
           }
         }
 
-        // Hora explícita 12h/24h (ej. "15:17", "09:05:10", "3:17 PM", "15.17 hrs")
         const timeMatch = txt.match(/(\d{1,2})[:.](\d{2})(?::(\d{2}))?\s*(AM|PM|A\.M\.|P\.M\.)?/i);
         if (timeMatch) {
           let hh = Number(timeMatch[1]);
@@ -1284,7 +1355,6 @@
           }
         }
 
-        // Fracción decimal de día de Excel (ej. 0.6368 -> ~15:17)
         if (/^0?\.\d+$/.test(txt)) {
           const frac = Number(txt);
           if (Number.isFinite(frac) && frac >= 0 && frac < 1) {
@@ -1300,9 +1370,7 @@
       };
 
       const parsed = extractFromText(candidate) || extractFromText(String(fallbackDateString || "").trim());
-      if (!parsed) {
-        return "-";
-      }
+      if (!parsed) return "-";
 
       const hhStr = String(parsed.hh).padStart(2, "0");
       const mmStr = String(parsed.min).padStart(2, "0");
@@ -1312,7 +1380,7 @@
     }
 
     /**
-     * Formatea un monto numérico o texto en pesos chilenos CLP (ej. "$125.000").
+     * Formatea monto en pesos chilenos CLP (ej. "$125.000").
      */
     function formatCLP(rawValue) {
       if (rawValue === null || rawValue === undefined) {
@@ -1329,19 +1397,14 @@
       }
 
       let str = String(rawValue).trim();
-      if (!str || str === "-" || str === "—" || str.toLowerCase() === "n/a" || str.toLowerCase() === "na") {
+      if (!str || str === "-" || str === "—" || ["n/a", "na"].includes(str.toLowerCase())) {
         return { formatted: "-", numeric: 0 };
       }
 
-      // Quitar etiquetas de moneda y espacios
       str = str.replace(/\bCLP\b/gi, "").replace(/\$/g, "").trim();
-
-      // Normalizar separadores de miles/decimales
-      // Si tiene coma decimal al final (ej. "125.000,50" o "125000,00"), truncar parte decimal CLP
       if (/,\d{1,2}$/.test(str)) {
         str = str.replace(/,\d{1,2}$/, "");
       }
-      // Quitar puntos o comas usadas como separadores de miles
       const digitsOnly = str.replace(/[^\d-]/g, "");
       const num = Number(digitsOnly);
 
@@ -1363,7 +1426,6 @@
       if (ALLOWED_STATUSES.includes(cleaned)) {
         return cleaned;
       }
-
       if (cleaned.includes("RESERVAR") && cleaned.includes("SALA")) {
         return "RESERVAR EN SALA";
       }
@@ -1376,14 +1438,12 @@
       if (cleaned.includes("PROGRAMAR") && cleaned.includes("CRUZA")) {
         return "PROGRAMAR CRUZA";
       }
-
       return null;
     }
 
     function pickField(rowObj, aliases, fallback = "") {
       if (!rowObj || typeof rowObj !== "object") return fallback;
 
-      // Recolecta claves directas y de sub-objetos planos comunes de Power Automate / Softmouse
       const normalizedMap = {};
       const registerEntries = (obj, prefix = "") => {
         if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
@@ -1435,6 +1495,15 @@
       throw new Error("El JSON no contiene un arreglo de pedidos válido.");
     }
 
+    function sanitizeInvestigatorName(rawName) {
+      const cleaned = String(rawName || "").trim();
+      if (!cleaned) return "Investigador no especificado";
+      const withoutPrefix = cleaned
+        .replace(/^\s*#?\d+\s*(?:[-–—:|/]+|\s+(?=(?:dr\.?|dra\.?|prof\.?|profa\.?|mg\.?|lic\.?|bq\.?|tm\.?|mv\.?|vet\.?|[A-ZÁÉÍÓÚÑ])))\s*/i, "")
+        .trim();
+      return withoutPrefix || cleaned;
+    }
+
     function processRawRows(rawRows, isFallbackSample = false) {
       if (!Array.isArray(rawRows) || rawRows.length === 0) {
         return { validOrders: [], ignoredCount: 0, totalReceived: 0 };
@@ -1442,16 +1511,6 @@
 
       const validOrders = [];
       let ignoredCount = 0;
-
-      // Limpia el ID numérico de cliente que antecede al nombre (ej. "1042 - Dra. Ana Pérez" -> "Dra. Ana Pérez")
-      function sanitizeInvestigatorName(rawName) {
-        const cleaned = String(rawName || "").trim();
-        if (!cleaned) return "Investigador no especificado";
-        const withoutPrefix = cleaned
-          .replace(/^\s*#?\d+\s*(?:[-–—:|/]+|\s+(?=(?:dr\.?|dra\.?|prof\.?|profa\.?|mg\.?|lic\.?|bq\.?|tm\.?|mv\.?|vet\.?|[A-ZÁÉÍÓÚÑ])))\s*/i, "")
-          .trim();
-        return withoutPrefix || cleaned;
-      }
 
       rawRows.forEach((row, index) => {
         if (!row || typeof row !== "object") return;
@@ -1637,8 +1696,6 @@
           "obs"
         ], "");
 
-        // Prioridad estricta para Softmouse (SM):
-        // 1) ID Requerimiento -> Columna N "N° Requerimiento" (y variantes normalizadas)
         const idRequerimiento = pickField(row, [
           "n_requerimiento",
           "no_requerimiento",
@@ -1654,7 +1711,6 @@
           "req_id"
         ], "-");
 
-        // 2) Comentario SM -> Columna Q "Comentario SM" (y variantes normalizadas)
         const comentarioSm = pickField(row, [
           "comentario_sm",
           "comentarios_sm",
@@ -1666,7 +1722,6 @@
           "observaciones_sm"
         ], "-");
 
-        // 3) Req SM redactado -> Columna R "Req SM (redactado)" (y variantes normalizadas)
         const reqSmRedactado = pickField(row, [
           "req_sm_redactado",
           "req_sm_redactado_a",
@@ -1756,7 +1811,7 @@
     }
 
     // =========================================================================
-    // RENDERIZADO DE INTERFAZ (KPIs, FILTROS, TABLA, TARJETAS Y PANEL ADMIN)
+    // RENDERIZADO DE INTERFAZ (KPIs, FILTROS, TABLA, TARJETAS, CALENDARIO, ADMIN)
     // =========================================================================
 
     function getStatusBadgeClasses(status) {
@@ -1774,6 +1829,11 @@
       }
     }
 
+    function extractMonthFromIso(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
+      return isoDate.split("-")[1];
+    }
+
     function getFilteredAndSortedOrders() {
       const q = normalizeText(state.searchQuery).toLowerCase();
 
@@ -1782,6 +1842,20 @@
 
         if (state.selectedStatus !== "ALL" && order.estado !== state.selectedStatus) {
           return false;
+        }
+
+        if (state.selectedRetiroMonth !== "ALL") {
+          const retiroMonth = extractMonthFromIso(order.fechaRetiroSort);
+          if (retiroMonth !== state.selectedRetiroMonth) {
+            return false;
+          }
+        }
+
+        if (state.selectedCruzaMonth !== "ALL") {
+          const cruzaMonth = extractMonthFromIso(order.fechaCruzaSort);
+          if (cruzaMonth !== state.selectedCruzaMonth) {
+            return false;
+          }
         }
 
         if (!q) return true;
@@ -1857,8 +1931,15 @@
     }
 
     function renderFilterChips() {
-      const hasActiveFilter = state.selectedStatus !== "ALL" || state.searchQuery.trim() !== "";
+      const hasActiveFilter =
+        state.selectedStatus !== "ALL" ||
+        state.selectedRetiroMonth !== "ALL" ||
+        state.selectedCruzaMonth !== "ALL" ||
+        state.searchQuery.trim() !== "";
+
       document.getElementById("btnResetFilters").classList.toggle("hidden", !hasActiveFilter);
+      document.getElementById("filterRetiroMonth").value = state.selectedRetiroMonth;
+      document.getElementById("filterCruzaMonth").value = state.selectedCruzaMonth;
 
       document.querySelectorAll(".status-chip").forEach((chip) => {
         const chipStatus = chip.getAttribute("data-chip-status");
@@ -2057,7 +2138,6 @@
             return `
               <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3.5 min-w-0">
                 <div class="min-w-0">
-                  <!-- Fila superior: ESTADO a la izquierda | Fecha retiro: dd-mm-yyyy a la derecha -->
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
                       ${escapeHtml(order.estado)}
@@ -2068,7 +2148,6 @@
                     </span>
                   </div>
 
-                  <!-- Encabezado de tarjeta: Nombre del investigador + NE-numero separados por línea divisoria -->
                   <div class="pb-3 border-b border-slate-200 min-w-0">
                     <h3 class="text-base font-bold text-slate-900 leading-snug break-words" style="overflow-wrap: anywhere;">
                       ${escapeHtml(order.investigador)}
@@ -2078,7 +2157,6 @@
                     </p>
                   </div>
 
-                  <!-- Bloque destacado: Cantidad + Especificación -->
                   <div class="mt-3 p-3 rounded-xl bg-teal-50/60 border border-teal-100 min-w-0">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 block">
                       Cantidad + Especificación
@@ -2088,7 +2166,6 @@
                     </p>
                   </div>
 
-                  <!-- Grilla de 2 columnas: Fila 1 Cantidad | Sexo ; Fila 2 Edad | Peso -->
                   <dl class="mt-3.5 grid grid-cols-2 gap-3 text-xs min-w-0">
                     <div class="min-w-0">
                       <dt class="text-slate-400 font-medium">Cantidad</dt>
@@ -2116,7 +2193,6 @@
                     </div>
                   </dl>
 
-                  <!-- Bloque de Fecha Cruza en dd-mm-yyyy -->
                   <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${cruzaToneClass}">
                     <span class="text-xs font-semibold">Fecha Cruza</span>
                     <span class="text-xs font-mono font-bold">
@@ -2125,7 +2201,6 @@
                   </div>
                 </div>
 
-                <!-- Pie de tarjeta: Observaciones a la izquierda y botón DETALLES a la derecha -->
                 <div class="pt-3 border-t border-slate-200 flex items-end justify-between gap-3 min-w-0">
                   <div class="min-w-0 flex-1">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Observaciones</span>
@@ -2188,29 +2263,35 @@
           });
         }
 
-        if (d.calculatedGestationIso) {
-          events.push({
-            ...baseMeta,
-            isoDate: d.calculatedGestationIso,
-            dateFormatted: d.calculatedGestationFormatted,
-            type: "CALCULADA",
-            badgeLabel: d.calculatedGestationLabel || "Hito calc.",
-            title: `${order.neNumero} · ${d.calculatedGestationLabel || "Hito calc."}`,
-            subtitle: `${order.investigador} · ${order.especificacion}`,
-            pillClass: "bg-violet-100 text-violet-950 border-violet-200 hover:bg-violet-200/80"
+        // Controles de gestación días 10, 11 y 12 (con Efecto Whitten -3 días si es Ratón)
+        if (Array.isArray(d.gestationControls)) {
+          d.gestationControls.forEach((ctrl) => {
+            events.push({
+              ...baseMeta,
+              isoDate: ctrl.isoDate,
+              dateFormatted: ctrl.formattedDate,
+              type: "GESTACION",
+              badgeLabel: ctrl.whittenApplied ? `Gest. d${ctrl.dayNumber} (Whitten -3d)` : `Gest. d${ctrl.dayNumber}`,
+              title: `${order.neNumero} · ${ctrl.label}`,
+              subtitle: `${order.investigador} · ${order.especificacion}`,
+              pillClass: "bg-violet-100 text-violet-950 border-violet-200 hover:bg-violet-200/80"
+            });
           });
         }
 
-        if (d.calculatedTermIso && d.calculatedTermIso !== d.calculatedGestationIso) {
-          events.push({
-            ...baseMeta,
-            isoDate: d.calculatedTermIso,
-            dateFormatted: d.calculatedTermFormatted,
-            type: "CALCULADA",
-            badgeLabel: d.calculatedTermLabel || "Término calc.",
-            title: `${order.neNumero} · ${d.calculatedTermLabel || "Término calc."}`,
-            subtitle: `${order.investigador} · ${order.especificacion}`,
-            pillClass: "bg-purple-100 text-purple-950 border-purple-200 hover:bg-purple-200/80"
+        // Controles de nacimiento días 21, 22 y 23 en preñez programada
+        if (Array.isArray(d.birthControls)) {
+          d.birthControls.forEach((bCtrl) => {
+            events.push({
+              ...baseMeta,
+              isoDate: bCtrl.isoDate,
+              dateFormatted: bCtrl.formattedDate,
+              type: "NACIMIENTO",
+              badgeLabel: `Nac. d${bCtrl.dayNumber}`,
+              title: `${order.neNumero} · ${bCtrl.label}`,
+              subtitle: `${order.investigador} · ${order.especificacion}`,
+              pillClass: "bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200/80"
+            });
           });
         }
 
@@ -2226,35 +2307,68 @@
             pillClass: "bg-teal-100 text-teal-950 border-teal-200 hover:bg-teal-200/80"
           });
         }
-
-        if (order.fechaEmisionSort) {
-          events.push({
-            ...baseMeta,
-            isoDate: order.fechaEmisionSort,
-            dateFormatted: order.fechaEmision,
-            type: "EMISION",
-            badgeLabel: "Emisión",
-            title: `${order.neNumero} · Emisión${order.horaEmision && order.horaEmision !== "-" ? ` ${order.horaEmision}` : ""}`,
-            subtitle: `${order.investigador}`,
-            pillClass: "bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200/80"
-          });
-        }
       });
 
       return events;
     }
 
+    function getMondayOfIsoWeek(isoDateStr) {
+      const [y, m, d] = isoDateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const mondayOffset = (dt.getUTCDay() + 6) % 7;
+      dt.setUTCDate(dt.getUTCDate() - mondayOffset);
+      return `${String(dt.getUTCFullYear()).padStart(4, "0")}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function shiftCalendarAnchor(delta) {
+      if (state.calendarScope === "MONTH") {
+        let nextMonth = state.calendarMonth + delta;
+        let nextYear = state.calendarYear;
+        if (nextMonth < 0) {
+          nextMonth = 11;
+          nextYear -= 1;
+        } else if (nextMonth > 11) {
+          nextMonth = 0;
+          nextYear += 1;
+        }
+        state.calendarMonth = nextMonth;
+        state.calendarYear = nextYear;
+        const maxDay = new Date(Date.UTC(nextYear, nextMonth + 1, 0)).getUTCDate();
+        const curDay = Number((state.calendarAnchorIso || "").split("-")[2] || 1);
+        const clampedDay = Math.min(Math.max(curDay, 1), maxDay);
+        state.calendarAnchorIso = `${nextYear}-${String(nextMonth + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+      } else if (state.calendarScope === "WEEK") {
+        const shifted = addDaysToIsoDate(state.calendarAnchorIso, delta * 7);
+        if (shifted) {
+          state.calendarAnchorIso = shifted;
+          const [y, m] = shifted.split("-").map(Number);
+          state.calendarYear = y;
+          state.calendarMonth = m - 1;
+        }
+      } else {
+        const shifted = addDaysToIsoDate(state.calendarAnchorIso, delta);
+        if (shifted) {
+          state.calendarAnchorIso = shifted;
+          const [y, m] = shifted.split("-").map(Number);
+          state.calendarYear = y;
+          state.calendarMonth = m - 1;
+        }
+      }
+    }
+
     function renderCalendarView(filteredOrders) {
       const year = state.calendarYear;
       const month = state.calendarMonth; // 0-11
+      const scope = state.calendarScope;
 
-      const monthDate = new Date(Date.UTC(year, month, 1));
-      const monthLabel = monthDate.toLocaleDateString("es-CL", {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC"
+      // Actualizar botones de sub-vista MES / SEMANA / DÍA
+      document.querySelectorAll(".cal-scope-btn").forEach((btn) => {
+        const sc = btn.getAttribute("data-cal-scope");
+        const isActive = sc === scope;
+        btn.className = isActive
+          ? "cal-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition"
+          : "cal-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
       });
-      document.getElementById("calendarMonthTitle").textContent = monthLabel;
 
       // Actualizar botones de filtro de tipo de evento
       document.querySelectorAll(".cal-type-btn").forEach((btn) => {
@@ -2269,18 +2383,18 @@
           btn.className += active
             ? "bg-indigo-700 text-white shadow-sm"
             : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100";
-        } else if (t === "CALCULADA") {
+        } else if (t === "GESTACION") {
           btn.className += active
             ? "bg-violet-700 text-white shadow-sm"
             : "bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100";
+        } else if (t === "NACIMIENTO") {
+          btn.className += active
+            ? "bg-amber-600 text-white shadow-sm"
+            : "bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100";
         } else if (t === "RETIRO") {
           btn.className += active
             ? "bg-teal-700 text-white shadow-sm"
             : "bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100";
-        } else if (t === "EMISION") {
-          btn.className += active
-            ? "bg-slate-700 text-white shadow-sm"
-            : "bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200";
         }
       });
 
@@ -2295,142 +2409,263 @@
         return acc;
       }, {});
 
-      // Día de la semana del 1er día del mes (lunes = 0 .. domingo = 6)
-      const firstWeekdayMondayIdx = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
-      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-      const prevMonthDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
-
-      const totalCells = Math.ceil((firstWeekdayMondayIdx + daysInMonth) / 7) * 7;
-
       const todayLocal = new Date();
       const todayIso = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, "0")}-${String(todayLocal.getDate()).padStart(2, "0")}`;
 
-      const gridEl = document.getElementById("calendarGrid");
-      const cellsHtml = [];
-      let monthEventsCount = 0;
+      const titleEl = document.getElementById("calendarTitle");
+      const wrapperEl = document.getElementById("calendarBodyWrapper");
+      let visiblePrefixOrSet = { mode: "prefix", value: `${year}-${String(month + 1).padStart(2, "0")}` };
 
-      for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
-        const dayOffset = cellIdx - firstWeekdayMondayIdx + 1;
-        let cellYear = year;
-        let cellMonth = month;
-        let dayNum = dayOffset;
-        let isCurrentMonth = true;
+      if (scope === "MONTH") {
+        const monthDate = new Date(Date.UTC(year, month, 1));
+        titleEl.textContent = monthDate.toLocaleDateString("es-CL", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC"
+        });
 
-        if (dayOffset < 1) {
-          isCurrentMonth = false;
-          cellMonth = month - 1;
-          if (cellMonth < 0) {
-            cellMonth = 11;
-            cellYear = year - 1;
+        const firstWeekdayMondayIdx = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+        const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        const prevMonthDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        const totalCells = Math.ceil((firstWeekdayMondayIdx + daysInMonth) / 7) * 7;
+
+        const cellsHtml = [];
+        for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
+          const dayOffset = cellIdx - firstWeekdayMondayIdx + 1;
+          let cellYear = year;
+          let cellMonth = month;
+          let dayNum = dayOffset;
+          let isCurrentMonth = true;
+
+          if (dayOffset < 1) {
+            isCurrentMonth = false;
+            cellMonth = month - 1;
+            if (cellMonth < 0) {
+              cellMonth = 11;
+              cellYear = year - 1;
+            }
+            dayNum = prevMonthDays + dayOffset;
+          } else if (dayOffset > daysInMonth) {
+            isCurrentMonth = false;
+            cellMonth = month + 1;
+            if (cellMonth > 11) {
+              cellMonth = 0;
+              cellYear = year + 1;
+            }
+            dayNum = dayOffset - daysInMonth;
           }
-          dayNum = prevMonthDays + dayOffset;
-        } else if (dayOffset > daysInMonth) {
-          isCurrentMonth = false;
-          cellMonth = month + 1;
-          if (cellMonth > 11) {
-            cellMonth = 0;
-            cellYear = year + 1;
-          }
-          dayNum = dayOffset - daysInMonth;
-        }
 
-        const isoDate = `${cellYear}-${String(cellMonth + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
-        const dayEvents = eventsByDate[isoDate] || [];
-        if (isCurrentMonth) {
-          monthEventsCount += dayEvents.length;
-        }
+          const isoDate = `${cellYear}-${String(cellMonth + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
+          const dayEvents = eventsByDate[isoDate] || [];
+          const isToday = isoDate === todayIso;
+          const cellBgClass = isCurrentMonth ? "bg-white" : "bg-slate-50/70 text-slate-400";
+          const dayBadgeClass = isToday
+            ? "bg-teal-700 text-white font-bold px-2 py-0.5 rounded-full text-xs"
+            : isCurrentMonth
+              ? "text-xs font-bold text-slate-700"
+              : "text-xs font-medium text-slate-400";
 
-        const isToday = isoDate === todayIso;
-        const cellBgClass = isCurrentMonth ? "bg-white" : "bg-slate-50/70 text-slate-400";
-        const dayBadgeClass = isToday
-          ? "bg-teal-700 text-white font-bold px-2 py-0.5 rounded-full text-xs"
-          : isCurrentMonth
-            ? "text-xs font-bold text-slate-700"
-            : "text-xs font-medium text-slate-400";
+          const eventsHtml = dayEvents
+            .slice(0, 4)
+            .map(
+              (ev) => `
+                <button
+                  type="button"
+                  data-detail-id="${escapeHtml(ev.orderId)}"
+                  title="${escapeHtml(`${ev.dateFormatted} · ${ev.badgeLabel}: ${ev.subtitle}`)}"
+                  class="btn-open-detail w-full text-left px-2 py-1 rounded-lg border text-[11px] font-semibold leading-tight transition truncate block ${ev.pillClass}"
+                >
+                  <span class="font-mono text-[10px] opacity-80 mr-1">[${escapeHtml(ev.badgeLabel)}]</span>
+                  <span>${escapeHtml(ev.title)}</span>
+                </button>
+              `
+            )
+            .join("");
 
-        const eventsHtml = dayEvents
-          .slice(0, 4)
-          .map(
-            (ev) => `
-              <button
-                type="button"
-                data-detail-id="${escapeHtml(ev.orderId)}"
-                title="${escapeHtml(`${ev.dateFormatted} · ${ev.badgeLabel}: ${ev.subtitle}`)}"
-                class="btn-open-detail w-full text-left px-2 py-1 rounded-lg border text-[11px] font-semibold leading-tight transition truncate block ${ev.pillClass}"
-              >
-                <span class="font-mono text-[10px] opacity-80 mr-1">[${escapeHtml(ev.badgeLabel)}]</span>
-                <span>${escapeHtml(ev.title)}</span>
-              </button>
-            `
-          )
-          .join("");
+          const extraCount = dayEvents.length - 4;
+          const extraHtml =
+            extraCount > 0
+              ? `<div class="text-[10px] font-semibold text-slate-500 px-1.5">+${extraCount} más en este día</div>`
+              : "";
 
-        const extraCount = dayEvents.length - 4;
-        const extraHtml =
-          extraCount > 0
-            ? `<div class="text-[10px] font-semibold text-slate-500 px-1.5">+${extraCount} más en este día</div>`
-            : "";
-
-        cellsHtml.push(`
-          <div class="min-h-[116px] p-2 flex flex-col gap-1.5 ${cellBgClass} ${isToday ? "ring-2 ring-inset ring-teal-500/50" : ""}">
-            <div class="flex items-center justify-between">
-              <span class="${dayBadgeClass}">${dayNum}</span>
-              ${dayEvents.length > 0 ? `<span class="text-[10px] font-semibold text-slate-400">${dayEvents.length}</span>` : ""}
+          cellsHtml.push(`
+            <div class="min-h-[116px] p-2 flex flex-col gap-1.5 ${cellBgClass} ${isToday ? "ring-2 ring-inset ring-teal-500/50" : ""}">
+              <div class="flex items-center justify-between">
+                <span class="${dayBadgeClass}">${dayNum}</span>
+                ${dayEvents.length > 0 ? `<span class="text-[10px] font-semibold text-slate-400">${dayEvents.length}</span>` : ""}
+              </div>
+              <div class="space-y-1 flex-1 min-w-0">
+                ${eventsHtml}
+                ${extraHtml}
+              </div>
             </div>
-            <div class="space-y-1 flex-1 min-w-0">
-              ${eventsHtml}
-              ${extraHtml}
+          `);
+        }
+
+        wrapperEl.innerHTML = `
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200">
+            <div class="min-w-[760px]">
+              <div class="grid grid-cols-7 bg-slate-100 border-b border-slate-200 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <div class="py-2.5">Lun</div>
+                <div class="py-2.5">Mar</div>
+                <div class="py-2.5">Mié</div>
+                <div class="py-2.5">Jue</div>
+                <div class="py-2.5">Vie</div>
+                <div class="py-2.5">Sáb</div>
+                <div class="py-2.5">Dom</div>
+              </div>
+              <div class="grid grid-cols-7 divide-x divide-y divide-slate-200 bg-white">
+                ${cellsHtml.join("")}
+              </div>
             </div>
           </div>
-        `);
-      }
+        `;
+      } else if (scope === "WEEK") {
+        const mondayIso = getMondayOfIsoWeek(state.calendarAnchorIso);
+        const weekDays = Array.from({ length: 7 }, (_, idx) => addDaysToIsoDate(mondayIso, idx));
+        const sundayIso = weekDays[6];
+        visiblePrefixOrSet = { mode: "set", dates: new Set(weekDays) };
 
-      gridEl.innerHTML = cellsHtml.join("");
+        titleEl.textContent = `Semana del ${isoToDDMMYYYY(mondayIso)} al ${isoToDDMMYYYY(sundayIso)}`;
+        const dayNames = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-      const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}`;
-      const monthCalcEvents = allEvents.filter((ev) => ev.isoDate.startsWith(monthPrefix));
-      document.getElementById("calendarMonthStats").textContent =
-        `${monthEventsCount} evento(s) en el mes · ${monthCalcEvents.filter((e) => e.type === "CALCULADA").length} fecha(s) calculada(s)`;
+        const weekColsHtml = weekDays
+          .map((isoDate, idx) => {
+            const dayEvents = eventsByDate[isoDate] || [];
+            const isToday = isoDate === todayIso;
+            const dd = isoDate.split("-")[2];
 
-      const summaryContainer = document.getElementById("calendarCalculatedSummary");
-      const ordersWithCalcs = filteredOrders.filter((o) => {
-        const dd = o.derivedDates || {};
-        return (
-          dd.calculatedGestationIso ||
-          dd.calculatedTermIso ||
-          (o.fechaCruzaSort && o.fechaRetiroSort)
-        );
-      });
+            const evHtml =
+              dayEvents.length === 0
+                ? `<div class="text-[11px] text-slate-400 py-4 text-center">Sin eventos</div>`
+                : dayEvents
+                    .map(
+                      (ev) => `
+                        <button
+                          type="button"
+                          data-detail-id="${escapeHtml(ev.orderId)}"
+                          class="btn-open-detail w-full text-left p-2 rounded-xl border text-xs font-semibold leading-snug transition block ${ev.pillClass}"
+                        >
+                          <div class="text-[10px] font-mono uppercase opacity-80">${escapeHtml(ev.badgeLabel)}</div>
+                          <div class="mt-0.5 break-words">${escapeHtml(ev.title)}</div>
+                          <div class="text-[11px] font-normal opacity-85 mt-0.5 break-words">${escapeHtml(ev.subtitle)}</div>
+                        </button>
+                      `
+                    )
+                    .join("");
 
-      if (ordersWithCalcs.length === 0) {
-        summaryContainer.innerHTML = `
-          <div class="col-span-full text-xs text-slate-500 py-2">
-            No hay cruzas o preñeces con fechas calculadas para los filtros actuales.
+            return `
+              <div class="min-h-[240px] p-2.5 flex flex-col gap-2 bg-white ${isToday ? "ring-2 ring-inset ring-teal-500/60" : ""}">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <span class="text-xs font-bold text-slate-600">${dayNames[idx]}</span>
+                  <span class="${isToday ? "bg-teal-700 text-white font-bold px-2 py-0.5 rounded-full text-xs" : "text-xs font-mono font-bold text-slate-800"}">${dd}</span>
+                </div>
+                <div class="space-y-1.5 flex-1">
+                  ${evHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        wrapperEl.innerHTML = `
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200">
+            <div class="min-w-[760px] grid grid-cols-7 divide-x divide-slate-200 bg-white">
+              ${weekColsHtml}
+            </div>
           </div>
         `;
       } else {
-        summaryContainer.innerHTML = ordersWithCalcs
+        // Vista DÍA
+        const dayIso = state.calendarAnchorIso;
+        visiblePrefixOrSet = { mode: "set", dates: new Set([dayIso]) };
+        titleEl.textContent = `Agenda diaria · ${isoToDDMMYYYY(dayIso)}`;
+
+        const dayEvents = eventsByDate[dayIso] || [];
+        if (dayEvents.length === 0) {
+          wrapperEl.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-8 text-center text-sm text-slate-500">
+              No hay cruzas, controles de gestación (10, 11, 12), controles de nacimiento (21, 22, 23) ni retiros registrados en <strong class="font-mono text-slate-700">${escapeHtml(isoToDDMMYYYY(dayIso))}</strong>.
+            </div>
+          `;
+        } else {
+          wrapperEl.innerHTML = `
+            <div class="space-y-2.5">
+              ${dayEvents
+                .map(
+                  (ev) => `
+                    <button
+                      type="button"
+                      data-detail-id="${escapeHtml(ev.orderId)}"
+                      class="btn-open-detail w-full text-left p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 transition ${ev.pillClass}"
+                    >
+                      <div class="space-y-0.5 min-w-0">
+                        <div class="text-[11px] font-mono font-bold uppercase opacity-80">${escapeHtml(ev.badgeLabel)} · ${escapeHtml(ev.dateFormatted)}</div>
+                        <div class="text-sm font-bold break-words">${escapeHtml(ev.title)}</div>
+                        <div class="text-xs opacity-90 break-words">${escapeHtml(ev.subtitle)}</div>
+                      </div>
+                      <span class="text-xs font-bold underline shrink-0">Ver detalle →</span>
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          `;
+        }
+      }
+
+      const periodEvents = allEvents.filter((ev) => {
+        if (visiblePrefixOrSet.mode === "prefix") {
+          return ev.isoDate.startsWith(visiblePrefixOrSet.value);
+        }
+        return visiblePrefixOrSet.dates.has(ev.isoDate);
+      });
+
+      const gestCount = periodEvents.filter((e) => e.type === "GESTACION").length;
+      const birthCount = periodEvents.filter((e) => e.type === "NACIMIENTO").length;
+      document.getElementById("calendarPeriodStats").textContent =
+        `${periodEvents.length} evento(s) · ${gestCount} control(es) gestación (10-12) · ${birthCount} control(es) nacimiento (21-23)`;
+
+      const summaryContainer = document.getElementById("calendarCalculatedSummary");
+      const ordersWithControls = filteredOrders.filter((o) => {
+        const dd = o.derivedDates || {};
+        return (
+          (Array.isArray(dd.gestationControls) && dd.gestationControls.length > 0) ||
+          (Array.isArray(dd.birthControls) && dd.birthControls.length > 0) ||
+          o.fechaCruzaSort
+        );
+      });
+
+      if (ordersWithControls.length === 0) {
+        summaryContainer.innerHTML = `
+          <div class="col-span-full text-xs text-slate-500 py-2">
+            No hay cruzas o preñeces con controles calculados para los filtros actuales.
+          </div>
+        `;
+      } else {
+        summaryContainer.innerHTML = ordersWithControls
           .slice(0, 9)
           .map((o) => {
             const dd = o.derivedDates || {};
-            const calcLines = [];
-            if (o.fechaCruza !== "-") calcLines.push(`Cruza: <strong>${escapeHtml(o.fechaCruza)}</strong>`);
-            if (dd.calculatedGestationIso) {
-              calcLines.push(
-                `${escapeHtml(dd.calculatedGestationLabel || "Hito gestación")}: <strong>${escapeHtml(dd.calculatedGestationFormatted)}</strong>`
-              );
+            const lines = [];
+            if (o.fechaCruza !== "-") {
+              lines.push(`Fecha cruza: <strong>${escapeHtml(o.fechaCruza)}</strong>`);
             }
-            if (dd.calculatedTermIso) {
-              calcLines.push(
-                `${escapeHtml(dd.calculatedTermLabel || "Término est.")}: <strong>${escapeHtml(dd.calculatedTermFormatted)}</strong>`
-              );
+            if (Array.isArray(dd.gestationControls) && dd.gestationControls.length > 0) {
+              const gestDatesStr = dd.gestationControls
+                .map((g) => `d${g.dayNumber}: ${g.formattedDate}`)
+                .join(" · ");
+              const whittenTag = dd.applyWhittenEffect ? " [Whitten -3d]" : "";
+              lines.push(`Gestación (10,11,12)${escapeHtml(whittenTag)}: <strong>${escapeHtml(gestDatesStr)}</strong>`);
+            }
+            if (Array.isArray(dd.birthControls) && dd.birthControls.length > 0) {
+              const birthDatesStr = dd.birthControls
+                .map((b) => `d${b.dayNumber}: ${b.formattedDate}`)
+                .join(" · ");
+              lines.push(`Nacimiento (21,22,23): <strong>${escapeHtml(birthDatesStr)}</strong>`);
             }
             if (o.fechaRetiro !== "-") {
-              const spanText =
-                typeof dd.daysCruzaToRetiro === "number" && Number.isFinite(dd.daysCruzaToRetiro)
-                  ? ` (${dd.daysCruzaToRetiro}d desde cruza)`
-                  : "";
-              calcLines.push(`Retiro: <strong>${escapeHtml(o.fechaRetiro)}</strong>${escapeHtml(spanText)}`);
+              lines.push(`Fecha retiro: <strong>${escapeHtml(o.fechaRetiro)}</strong>`);
             }
 
             return `
@@ -2445,7 +2680,7 @@
                 </div>
                 <p class="text-[11px] text-slate-600 truncate">${escapeHtml(o.especificacion)}</p>
                 <div class="pt-1 text-[11px] text-slate-700 space-y-0.5">
-                  ${calcLines.map((line) => `<div>${line}</div>`).join("")}
+                  ${lines.map((line) => `<div>${line}</div>`).join("")}
                 </div>
               </button>
             `;
@@ -2494,7 +2729,6 @@
         : "—";
       document.getElementById("lastUpdatedLabel").textContent = formattedTime;
 
-      // Estado del botón y panel de Administrador
       const adminPanel = document.getElementById("adminPanel");
       const adminBtnLabel = document.getElementById("btnAdminAccessLabel");
       if (state.isAdminAuthenticated) {
@@ -2522,7 +2756,7 @@
     }
 
     // =========================================================================
-    // NOTIFICACIONES TOAST Y AVISO DE CAMBIOS (SIN ALERT)
+    // NOTIFICACIONES TOAST Y AVISO DE CAMBIOS
     // =========================================================================
     function showToast(message, type = "info") {
       const container = document.getElementById("toastContainer");
@@ -2558,7 +2792,7 @@
     }
 
     // =========================================================================
-    // LECTURA AUTOMÁTICA ÚNICA DESDE GITHUB PAGES (ANTI-CACHÉ + POLLING)
+    // LECTURA AUTOMÁTICA ÚNICA DESDE GITHUB PAGES
     // =========================================================================
 
     function buildCacheBustedUrl(url) {
@@ -2663,22 +2897,16 @@
         const msg = err && err.message ? err.message : "Error de red al consultar pedidos.json";
         console.warn("Lectura desde GitHub Pages con fallback temporal:", msg);
 
-        if (state.isFallbackSample) {
-          applyOrdersDataset(FALLBACK_SAMPLE_ORDERS.map((o) => ({ ...o })), {
-            isFallbackSample: true,
-            connectionState: "fallback",
-            totalReceived: FALLBACK_SAMPLE_ORDERS.length,
-            ignoredCount: 0,
-            fetchMessage: "Fallback muestra (sin red/JSON)",
-            errorMessage: msg,
-            detectChanges: false
-          });
-        } else {
-          state.lastFetchMessage = "Error en última lectura (conservando datos vigentes)";
-          state.lastErrorMessage = msg;
-          state.lastUpdated = new Date();
-          renderSyncAndAdminState();
-        }
+        const sampleProcessed = processRawRows(FALLBACK_SAMPLE_ORDERS, true);
+        applyOrdersDataset(sampleProcessed.validOrders, {
+          isFallbackSample: true,
+          connectionState: "fallback",
+          totalReceived: FALLBACK_SAMPLE_ORDERS.length,
+          ignoredCount: sampleProcessed.ignoredCount,
+          fetchMessage: "Fallback muestra (sin red/JSON)",
+          errorMessage: msg,
+          detectChanges: false
+        });
 
         if (showFeedbackToast) {
           showToast(`No se pudo actualizar desde GitHub: ${msg}`, "error");
@@ -2725,9 +2953,29 @@
       document.getElementById("detailNeSubtitle").textContent = order.neNumero || order.codigo;
 
       const softmouse = order.softmouse || {};
+      const dd = order.derivedDates || {};
+      const gestHtml =
+        Array.isArray(dd.gestationControls) && dd.gestationControls.length > 0
+          ? dd.gestationControls
+              .map(
+                (g) =>
+                  `<div class="text-xs font-mono text-violet-950">${escapeHtml(g.label)}: <strong>${escapeHtml(g.formattedDate)}</strong></div>`
+              )
+              .join("")
+          : `<span class="text-xs text-slate-400">No aplica</span>`;
+
+      const birthHtml =
+        Array.isArray(dd.birthControls) && dd.birthControls.length > 0
+          ? dd.birthControls
+              .map(
+                (b) =>
+                  `<div class="text-xs font-mono text-amber-950">${escapeHtml(b.label)}: <strong>${escapeHtml(b.formattedDate)}</strong></div>`
+              )
+              .join("")
+          : `<span class="text-xs text-slate-400">No aplica</span>`;
+
       const body = document.getElementById("detailModalBody");
       body.innerHTML = `
-        <!-- Fila de 3 botones / insignias compactas: ESTADO, COT y NE -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 min-w-0">
           <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center text-center min-w-0 ${getStatusBadgeClasses(order.estado)}">
             <span class="truncate" title="${escapeHtml(order.estado)}">${escapeHtml(order.estado)}</span>
@@ -2742,7 +2990,6 @@
           </div>
         </div>
 
-        <!-- Bloque de Especificación destacado -->
         <div class="p-3.5 rounded-xl bg-slate-100/90 border border-slate-200 min-w-0">
           <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Especificación</span>
           <p class="text-sm font-bold text-slate-900 mt-1 break-words" style="overflow-wrap: anywhere;">
@@ -2750,7 +2997,6 @@
           </p>
         </div>
 
-        <!-- Grilla de 2 columnas: Fila 1 Cantidad | Sexo ; Fila 2 Edad | Peso -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Cantidad</span>
@@ -2778,7 +3024,6 @@
           </div>
         </div>
 
-        <!-- Bloque horizontal con Fecha retiro y Fecha cruza (dd-mm-yyyy) -->
         <div class="p-3.5 rounded-xl bg-slate-100/90 border border-slate-200 grid grid-cols-2 gap-3 min-w-0">
           <div class="min-w-0">
             <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Fecha retiro</span>
@@ -2794,7 +3039,17 @@
           </div>
         </div>
 
-        <!-- Emisión (fecha dd-mm-yyyy, hora 24h) y Valor cotizado (CLP) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+          <div class="p-3 rounded-xl bg-violet-50/70 border border-violet-200 space-y-1 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-violet-900 font-bold block">Control gestación (10, 11, 12)</span>
+            ${gestHtml}
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1 min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-amber-900 font-bold block">Control nacimiento (21, 22, 23)</span>
+            ${birthHtml}
+          </div>
+        </div>
+
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 min-w-0">
           <div class="min-w-0">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Fecha emisión</span>
@@ -2816,7 +3071,6 @@
           </div>
         </div>
 
-        <!-- Bloque de Observaciones -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Observaciones</span>
           <p class="text-xs sm:text-sm text-slate-700 mt-1 break-words" style="overflow-wrap: anywhere;">
@@ -2824,7 +3078,6 @@
           </p>
         </div>
 
-        <!-- Campos Softmouse (SM) en orden: ID Requerimiento -> Comentario SM -> Req SM redactado -->
         <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200 space-y-2.5 min-w-0">
           <span class="text-xs font-bold text-slate-800 block">Softmouse (SM)</span>
           <div class="space-y-2 text-xs min-w-0">
@@ -2899,18 +3152,29 @@
       }
     }
 
+    function resetAllFilters() {
+      state.selectedStatus = "ALL";
+      state.selectedRetiroMonth = "ALL";
+      state.selectedCruzaMonth = "ALL";
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterRetiroMonth").value = "ALL";
+      document.getElementById("filterCruzaMonth").value = "ALL";
+      renderKPIs();
+      renderFilterChips();
+      renderOrdersList();
+    }
+
     // =========================================================================
     // INICIALIZACIÓN Y EVENT LISTENERS
     // =========================================================================
     function bindEvents() {
       document.getElementById("btnDismissChangeBanner").addEventListener("click", hideChangeBanner);
 
-      // Refresco operativo rápido (siempre lee el JSON de GitHub Pages)
       document.getElementById("btnOperatorRefresh").addEventListener("click", () => {
         fetchPedidosFromGitHub({ isPolling: false, showFeedbackToast: true });
       });
 
-      // Botón Modo Administrador: abre modal si está bloqueado, o enfoca el panel si ya está desbloqueado
       document.getElementById("btnAdminAccess").addEventListener("click", () => {
         if (state.isAdminAuthenticated) {
           document.getElementById("adminPanel").classList.remove("hidden");
@@ -2958,7 +3222,6 @@
         fetchPedidosFromGitHub({ isPolling: false, showFeedbackToast: true });
       });
 
-      // Filtros por KPI y chips de estado
       document.querySelectorAll(".kpi-card").forEach((card) => {
         card.addEventListener("click", () => {
           state.selectedStatus = card.getAttribute("data-filter-status");
@@ -2977,23 +3240,20 @@
         });
       });
 
-      document.getElementById("btnResetFilters").addEventListener("click", () => {
-        state.selectedStatus = "ALL";
-        state.searchQuery = "";
-        document.getElementById("searchInput").value = "";
-        renderKPIs();
+      document.getElementById("filterRetiroMonth").addEventListener("change", (e) => {
+        state.selectedRetiroMonth = e.target.value || "ALL";
         renderFilterChips();
         renderOrdersList();
       });
 
-      document.getElementById("btnEmptyReset").addEventListener("click", () => {
-        state.selectedStatus = "ALL";
-        state.searchQuery = "";
-        document.getElementById("searchInput").value = "";
-        renderKPIs();
+      document.getElementById("filterCruzaMonth").addEventListener("change", (e) => {
+        state.selectedCruzaMonth = e.target.value || "ALL";
         renderFilterChips();
         renderOrdersList();
       });
+
+      document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
+      document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
 
       document.getElementById("searchInput").addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
@@ -3015,7 +3275,6 @@
         });
       });
 
-      // Cambio de vista Tabla / Tarjetas / Calendario
       document.getElementById("btnViewTable").addEventListener("click", () => {
         state.viewMode = "table";
         savePreference(STORAGE_KEYS.viewMode, "table");
@@ -3032,22 +3291,23 @@
         renderOrdersList();
       });
 
-      // Navegación y filtros de la vista Calendario
-      document.getElementById("btnCalPrevMonth").addEventListener("click", () => {
-        state.calendarMonth -= 1;
-        if (state.calendarMonth < 0) {
-          state.calendarMonth = 11;
-          state.calendarYear -= 1;
-        }
+      // Sub-vistas Mes / Semana / Día y navegación de calendario
+      document.querySelectorAll(".cal-scope-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextScope = btn.getAttribute("data-cal-scope") || "MONTH";
+          state.calendarScope = nextScope;
+          savePreference(STORAGE_KEYS.calendarScope, nextScope);
+          renderOrdersList();
+        });
+      });
+
+      document.getElementById("btnCalPrev").addEventListener("click", () => {
+        shiftCalendarAnchor(-1);
         renderOrdersList();
       });
 
-      document.getElementById("btnCalNextMonth").addEventListener("click", () => {
-        state.calendarMonth += 1;
-        if (state.calendarMonth > 11) {
-          state.calendarMonth = 0;
-          state.calendarYear += 1;
-        }
+      document.getElementById("btnCalNext").addEventListener("click", () => {
+        shiftCalendarAnchor(1);
         renderOrdersList();
       });
 
@@ -3055,6 +3315,7 @@
         const now = new Date();
         state.calendarYear = now.getFullYear();
         state.calendarMonth = now.getMonth();
+        state.calendarAnchorIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
         renderOrdersList();
       });
 
@@ -3067,7 +3328,6 @@
         });
       });
 
-      // Modal detalle
       document.getElementById("btnCloseDetailModal").addEventListener("click", closeDetailModal);
       document.getElementById("btnCloseDetailFooter").addEventListener("click", closeDetailModal);
       document.getElementById("detailModal").addEventListener("click", (e) => {
@@ -3083,6 +3343,11 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      const sampleProcessed = processRawRows(FALLBACK_SAMPLE_ORDERS, true);
+      state.orders = sampleProcessed.validOrders;
+      state.rawReceivedCount = FALLBACK_SAMPLE_ORDERS.length;
+      state.ignoredCount = sampleProcessed.ignoredCount;
+
       bindEvents();
       renderAll();
       configureAutoSync(state.autoSyncSeconds);
