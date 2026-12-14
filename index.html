@@ -356,7 +356,7 @@
           <input
             type="search"
             id="searchInput"
-            placeholder="Buscar por código, especificación, sexo, peso, edad/estadio, cruza o retiro..."
+            placeholder="Buscar por investigador, NE, estado, especificación, sexo, peso, edad/estadio, cruza o retiro..."
             class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
           />
         </div>
@@ -374,9 +374,9 @@
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              Tabla
+              Lista
             </button>
             <button
               type="button"
@@ -433,42 +433,37 @@
         <button
           type="button"
           id="btnResetFilters"
-          class="ml-auto text-xs text-slate-500 hover:text-slate-800 underline hidden"
+          class="hidden ml-auto px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition"
         >
           Limpiar filtros
         </button>
       </div>
     </section>
 
-    <!-- Vista Tabla -->
+    <!-- Vista Tabla / Lista alineada con tarjetas -->
     <section id="tableViewContainer" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="table-scroll overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
           <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
             <tr>
               <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="estado" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Estado</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
                 <button type="button" data-sort-key="fechaRetiroSort" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
                   <span>Fecha retiro</span><span class="sort-indicator text-slate-400">↕</span>
                 </button>
               </th>
               <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="investigador" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Investigador / NE</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
                 <button type="button" data-sort-key="especificacion" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
-                  <span>Especificación</span><span class="sort-indicator text-slate-400">↕</span>
-                </button>
-              </th>
-              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
-                <button type="button" data-sort-key="sexo" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
-                  <span>Sexo</span><span class="sort-indicator text-slate-400">↕</span>
-                </button>
-              </th>
-              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
-                <button type="button" data-sort-key="peso" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
-                  <span>Peso</span><span class="sort-indicator text-slate-400">↕</span>
-                </button>
-              </th>
-              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
-                <button type="button" data-sort-key="edadEstadio" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
-                  <span>Edad / Estadio</span><span class="sort-indicator text-slate-400">↕</span>
+                  <span>Cantidad + Especificación</span><span class="sort-indicator text-slate-400">↕</span>
                 </button>
               </th>
               <th scope="col" class="px-4 py-3.5 text-left font-semibold">
@@ -477,8 +472,18 @@
                 </button>
               </th>
               <th scope="col" class="px-4 py-3.5 text-left font-semibold">
-                <button type="button" data-sort-key="estado" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
-                  <span>Estado</span><span class="sort-indicator text-slate-400">↕</span>
+                <button type="button" data-sort-key="sexo" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Sexo</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="edadEstadio" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Edad</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="peso" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Peso</span><span class="sort-indicator text-slate-400">↕</span>
                 </button>
               </th>
               <th scope="col" class="px-4 py-3.5 text-left font-semibold">
@@ -486,7 +491,22 @@
                   <span>Fecha cruza</span><span class="sort-indicator text-slate-400">↕</span>
                 </button>
               </th>
-              <th scope="col" class="px-4 py-3.5 text-right font-semibold">Detalle</th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="fechaEmisionSort" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Emisión / Hora</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="valorCotizadoNum" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Valor cotizado</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="observaciones" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Observaciones</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-right font-semibold">Detalles</th>
             </tr>
           </thead>
           <tbody id="ordersTableBody" class="divide-y divide-slate-100 bg-white">
@@ -636,6 +656,11 @@
         cotCodigo: "COT-8841",
         fechaRetiro: "18-12-2026",
         fechaRetiroSort: "2026-12-18",
+        fechaEmision: "14-12-2026",
+        fechaEmisionSort: "2026-12-14",
+        horaEmision: "15:17",
+        valorCotizado: "$125.000",
+        valorCotizadoNum: 125000,
         especificacion: "Ratón · C57BL/6J (SPF · Barrera 01)",
         sexo: "Macho/Hembra/Cualquiera",
         peso: "22-25 g",
@@ -647,10 +672,10 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Coordinar asignación de rack en sala limpia.",
-        softmose: {
-          requerimientoId: "REQ-5011",
-          nombreRequerimiento: "Solicitud de animales SPF sala limpia",
-          contenidoRequerimiento: "20 ratones C57BL/6J para ensayo conductual en sala barrera 01."
+        softmouse: {
+          idRequerimiento: "SM-5011",
+          comentarioSm: "Prioridad operativa sala limpia barrera 01.",
+          reqSmRedactado: "20 ratones C57BL/6J de 7 semanas para ensayo conductual."
         },
         extraFields: { Sala: "Sala Barrera 01" },
         isFallbackSample: true
@@ -663,6 +688,11 @@
         cotCodigo: "COT-8842",
         fechaRetiro: "19-12-2026",
         fechaRetiroSort: "2026-12-19",
+        fechaEmision: "14-12-2026",
+        fechaEmisionSort: "2026-12-14",
+        horaEmision: "14:05",
+        valorCotizado: "$98.400",
+        valorCotizadoNum: 98400,
         especificacion: "Ratón · BALB/cAnN (Sala 03)",
         sexo: "Hembra",
         peso: "19-21 g",
@@ -674,10 +704,10 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Cupo confirmado con unidad veterinaria.",
-        softmose: {
-          requerimientoId: "REQ-5012",
-          nombreRequerimiento: "Reserva BALB/cAnN hembras",
-          contenidoRequerimiento: "16 hembras BALB/cAnN confirmadas para retiro en sala 03."
+        softmouse: {
+          idRequerimiento: "SM-5012",
+          comentarioSm: "Cupo reservado en sala 03 sin observaciones de transporte.",
+          reqSmRedactado: "16 hembras BALB/cAnN de 8 semanas (19-21 g)."
         },
         extraFields: { Sala: "Sala 03" },
         isFallbackSample: true
@@ -690,6 +720,11 @@
         cotCodigo: "COT-8845",
         fechaRetiro: "22-12-2026",
         fechaRetiroSort: "2026-12-22",
+        fechaEmision: "12-12-2026",
+        fechaEmisionSort: "2026-12-12",
+        horaEmision: "11:40",
+        valorCotizado: "$164.000",
+        valorCotizadoNum: 164000,
         especificacion: "Ratón · Tg(Thy1-YFP) · Preñez activa",
         sexo: "Hembra",
         peso: "24-27 g",
@@ -701,10 +736,10 @@
         fechaCruzaSort: "2026-12-12",
         isCruzaProgramada: false,
         observaciones: "Tapón vaginal verificado; control de bienestar en curso.",
-        softmose: {
-          requerimientoId: "REQ-5018",
-          nombreRequerimiento: "Cruza Tg(Thy1-YFP) preñez",
-          contenidoRequerimiento: "12 hembras cruzadas el 12-12-2026 con seguimiento de gestación."
+        softmouse: {
+          idRequerimiento: "SM-5018",
+          comentarioSm: "Cruza realizada con registro de tapón vaginal.",
+          reqSmRedactado: "12 hembras Tg(Thy1-YFP) en gestación día 10."
         },
         extraFields: { Sala: "Sala Cruzas A" },
         isFallbackSample: true
@@ -717,6 +752,11 @@
         cotCodigo: "COT-8849",
         fechaRetiro: "29-12-2026",
         fechaRetiroSort: "2026-12-29",
+        fechaEmision: "14-12-2026",
+        fechaEmisionSort: "2026-12-14",
+        horaEmision: "09:25",
+        valorCotizado: "$142.500",
+        valorCotizadoNum: 142500,
         especificacion: "Ratón · NOD.Cg-Prkdcscid · Preñez programada",
         sexo: "Macho/Hembra/Cualquiera",
         peso: "21-24 g",
@@ -728,10 +768,10 @@
         fechaCruzaSort: "2026-12-17",
         isCruzaProgramada: true,
         observaciones: "Preparar jaulas de cruza y confirmar emparejamiento.",
-        softmose: {
-          requerimientoId: "REQ-5021",
-          nombreRequerimiento: "Programación cruza cepa inmunodeficiente",
-          contenidoRequerimiento: "Programar cruza para 17-12-2026 en sala SPF 02."
+        softmouse: {
+          idRequerimiento: "SM-5021",
+          comentarioSm: "Coordinar fecha de cruza 17-12-2026 en sala SPF 02.",
+          reqSmRedactado: "10 ejemplares NOD.Cg-Prkdcscid para preñez programada."
         },
         extraFields: { Sala: "Sala SPF 02" },
         isFallbackSample: true
@@ -744,6 +784,11 @@
         cotCodigo: "COT-8852",
         fechaRetiro: "21-12-2026",
         fechaRetiroSort: "2026-12-21",
+        fechaEmision: "13-12-2026",
+        fechaEmisionSort: "2026-12-13",
+        horaEmision: "16:50",
+        valorCotizado: "$112.000",
+        valorCotizadoNum: 112000,
         especificacion: "Rata · Sprague Dawley (Sala Ratas 01)",
         sexo: "Macho",
         peso: "230-250 g",
@@ -755,10 +800,10 @@
         fechaCruzaSort: "",
         isCruzaProgramada: false,
         observaciones: "Requiere verificación de espacio en sala de ratas.",
-        softmose: {
-          requerimientoId: "REQ-5025",
-          nombreRequerimiento: "Solicitud Sprague Dawley machos",
-          contenidoRequerimiento: "8 ratas Sprague Dawley machos de 230-250 g."
+        softmouse: {
+          idRequerimiento: "SM-5025",
+          comentarioSm: "Revisar disponibilidad de rack en sala ratas 01.",
+          reqSmRedactado: "8 ratas Sprague Dawley machos (230-250 g, 8 semanas)."
         },
         extraFields: { Sala: "Sala Ratas 01" },
         isFallbackSample: true
@@ -771,6 +816,11 @@
         cotCodigo: "COT-8856",
         fechaRetiro: "04-01-2027",
         fechaRetiroSort: "2027-01-04",
+        fechaEmision: "14-12-2026",
+        fechaEmisionSort: "2026-12-14",
+        horaEmision: "10:15",
+        valorCotizado: "$155.800",
+        valorCotizadoNum: 155800,
         especificacion: "Ratón · Rag1-/- · Preñez programada",
         sexo: "Hembra",
         peso: "20-23 g",
@@ -782,10 +832,10 @@
         fechaCruzaSort: "2026-12-19",
         isCruzaProgramada: true,
         observaciones: "Programar cruza según disponibilidad de sala limpia.",
-        softmose: {
-          requerimientoId: "REQ-5029",
-          nombreRequerimiento: "Preñez programada Rag1-/-",
-          contenidoRequerimiento: "14 hembras Rag1-/- para cruza programada el 19-12-2026."
+        softmouse: {
+          idRequerimiento: "SM-5029",
+          comentarioSm: "Cruza programada para el 19-12-2026 en sala cruzas B.",
+          reqSmRedactado: "14 hembras Rag1-/- de 8 semanas para preñez programada."
         },
         extraFields: { Sala: "Sala Cruzas B" },
         isFallbackSample: true
@@ -924,6 +974,124 @@
       };
     }
 
+    /**
+     * Formatea una hora a formato 24 horas ("HH:MM" o "HH:MM:SS" si trae segundos distintos de 00).
+     * Soporta cadenas tipo "15:17", "3:17 PM", "15:17:30", ISO timestamps ("2026-12-14T15:17:00-03:00")
+     * o fracciones de día de Excel (0..1).
+     */
+    function formatTimeTo24H(rawValue, fallbackDateString = "") {
+      const candidate =
+        rawValue !== null && rawValue !== undefined && String(rawValue).trim() !== ""
+          ? String(rawValue).trim()
+          : "";
+
+      const extractFromText = (txt) => {
+        if (!txt || txt === "-" || txt === "—") return null;
+
+        // ISO timestamp con parte de hora explícita (ej. 2026-12-14T15:17:00Z o 2026-12-14T15:17:00-03:00)
+        const isoTimeMatch = txt.match(/^\d{4}[-/]\d{1,2}[-/]\d{1,2}[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/i);
+        if (isoTimeMatch) {
+          const hh = Number(isoTimeMatch[1]);
+          const min = Number(isoTimeMatch[2]);
+          const sec = isoTimeMatch[3] ? Number(isoTimeMatch[3]) : 0;
+          if (hh >= 0 && hh <= 23 && min >= 0 && min <= 59 && sec >= 0 && sec <= 59) {
+            return { hh, min, sec };
+          }
+        }
+
+        // Hora explícita 12h/24h (ej. "15:17", "09:05:10", "3:17 PM", "15.17 hrs")
+        const timeMatch = txt.match(/(\d{1,2})[:.](\d{2})(?::(\d{2}))?\s*(AM|PM|A\.M\.|P\.M\.)?/i);
+        if (timeMatch) {
+          let hh = Number(timeMatch[1]);
+          const min = Number(timeMatch[2]);
+          const sec = timeMatch[3] ? Number(timeMatch[3]) : 0;
+          const period = timeMatch[4] ? timeMatch[4].replace(/\./g, "").toUpperCase() : "";
+
+          if (min < 0 || min > 59 || sec < 0 || sec > 59) return null;
+
+          if (period === "PM") {
+            if (hh >= 1 && hh <= 11) hh += 12;
+          } else if (period === "AM") {
+            if (hh === 12) hh = 0;
+          }
+
+          if (hh >= 0 && hh <= 23) {
+            return { hh, min, sec };
+          }
+        }
+
+        // Fracción decimal de día de Excel (ej. 0.6368 -> ~15:17)
+        if (/^0?\.\d+$/.test(txt)) {
+          const frac = Number(txt);
+          if (Number.isFinite(frac) && frac >= 0 && frac < 1) {
+            const totalSeconds = Math.round(frac * 86400) % 86400;
+            const hh = Math.floor(totalSeconds / 3600);
+            const min = Math.floor((totalSeconds % 3600) / 60);
+            const sec = totalSeconds % 60;
+            return { hh, min, sec };
+          }
+        }
+
+        return null;
+      };
+
+      const parsed = extractFromText(candidate) || extractFromText(String(fallbackDateString || "").trim());
+      if (!parsed) {
+        return "-";
+      }
+
+      const hhStr = String(parsed.hh).padStart(2, "0");
+      const mmStr = String(parsed.min).padStart(2, "0");
+      const ssStr = String(parsed.sec).padStart(2, "0");
+
+      return parsed.sec > 0 ? `${hhStr}:${mmStr}:${ssStr}` : `${hhStr}:${mmStr}`;
+    }
+
+    /**
+     * Formatea un monto numérico o texto en pesos chilenos CLP (ej. "$125.000").
+     */
+    function formatCLP(rawValue) {
+      if (rawValue === null || rawValue === undefined) {
+        return { formatted: "-", numeric: 0 };
+      }
+
+      if (typeof rawValue === "number") {
+        if (!Number.isFinite(rawValue)) return { formatted: "-", numeric: 0 };
+        const rounded = Math.round(rawValue);
+        return {
+          formatted: `$${rounded.toLocaleString("es-CL")}`,
+          numeric: rounded
+        };
+      }
+
+      let str = String(rawValue).trim();
+      if (!str || str === "-" || str === "—" || str.toLowerCase() === "n/a" || str.toLowerCase() === "na") {
+        return { formatted: "-", numeric: 0 };
+      }
+
+      // Quitar etiquetas de moneda y espacios
+      str = str.replace(/\bCLP\b/gi, "").replace(/\$/g, "").trim();
+
+      // Normalizar separadores de miles/decimales
+      // Si tiene coma decimal al final (ej. "125.000,50" o "125000,00"), truncar parte decimal CLP
+      if (/,\d{1,2}$/.test(str)) {
+        str = str.replace(/,\d{1,2}$/, "");
+      }
+      // Quitar puntos o comas usadas como separadores de miles
+      const digitsOnly = str.replace(/[^\d-]/g, "");
+      const num = Number(digitsOnly);
+
+      if (!Number.isFinite(num) || digitsOnly === "" || digitsOnly === "-") {
+        return { formatted: String(rawValue).trim(), numeric: 0 };
+      }
+
+      const rounded = Math.round(num);
+      return {
+        formatted: `$${rounded.toLocaleString("es-CL")}`,
+        numeric: rounded
+      };
+    }
+
     function normalizeOrderStatus(rawStatus) {
       if (!rawStatus) return null;
       const cleaned = normalizeText(rawStatus).toUpperCase();
@@ -998,6 +1166,9 @@
         "ne", "n_ne", "nro_ne", "numero_ne", "ne_numero", "codigo_ne",
         "cot", "cotizacion", "cotización", "n_cot", "nro_cot", "codigo_cot",
         "fecha_retiro", "fecha_de_retiro", "retiro", "fecharetiro", "fecha_entrega", "entrega",
+        "fecha_emision", "fecha_de_emision", "fecha_emisión", "fecha_de_emisión", "emision", "emisión", "fecha_creacion", "fecha_solicitud",
+        "hora_emision", "hora_de_emision", "hora_emisión", "hora_de_emisión", "hora", "hora_solicitud", "hora_creacion",
+        "valor_cotizado", "valor_cotizacion", "valor_cotización", "monto_cotizado", "total_cotizado", "cotizado", "valor", "monto", "precio", "total_clp", "valor_clp",
         "especificacion", "especificación", "cepa", "especie", "linea", "línea", "cepa_linea", "cepa_o_linea", "strain", "tipo_animal", "animal",
         "sexo", "sex",
         "peso", "weight",
@@ -1005,9 +1176,12 @@
         "cantidad", "qty", "unidades", "n", "numero", "número", "total", "animales", "n_animales", "cantidad_animales",
         "fecha_cruza", "fecha_de_cruza", "cruza", "fechacruza", "fecha_programada", "cruza_fecha", "fecha_prenez", "fecha_de_prenez",
         "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs",
-        "requerimiento_id", "id_requerimiento", "requerimiento", "req_id", "softmose_id",
+        "id_requerimiento", "requerimiento_id", "id_sm", "id_softmouse", "id_softmose", "requerimiento", "req_id",
+        "comentario_sm", "comentarios_sm", "comentario_softmouse", "comentario_softmose", "obs_sm", "observacion_sm", "observaciones_sm",
+        "req_sm_redactado", "requerimiento_sm_redactado", "req_redactado", "requerimiento_redactado", "texto_sm", "detalle_sm", "contenido_sm", "descripcion_sm",
         "nombre_requerimiento", "nombre_del_requerimiento", "titulo_requerimiento", "asunto_requerimiento",
-        "contenido_requerimiento", "contenido_del_requerimiento", "detalle_requerimiento", "descripcion_requerimiento", "descripción_requerimiento"
+        "contenido_requerimiento", "contenido_del_requerimiento", "detalle_requerimiento", "descripcion_requerimiento", "descripción_requerimiento",
+        "nombre_nota_de_entrega", "nombre_nota_entrega", "nota_de_entrega", "nota_entrega"
       ]);
 
       rawRows.forEach((row, index) => {
@@ -1083,6 +1257,44 @@
         ], "");
         const retiroFormatted = formatDateToDDMMYYYY(rawFechaRetiro);
 
+        const rawFechaEmision = pickField(row, [
+          "fecha_emision",
+          "fecha_de_emision",
+          "fecha_emisión",
+          "fecha_de_emisión",
+          "emision",
+          "emisión",
+          "fecha_creacion",
+          "fecha_solicitud"
+        ], "");
+        const emisionFormatted = formatDateToDDMMYYYY(rawFechaEmision);
+
+        const rawHoraEmision = pickField(row, [
+          "hora_emision",
+          "hora_de_emision",
+          "hora_emisión",
+          "hora_de_emisión",
+          "hora",
+          "hora_solicitud",
+          "hora_creacion"
+        ], "");
+        const horaEmision = formatTimeTo24H(rawHoraEmision, rawFechaEmision);
+
+        const rawValorCotizado = pickField(row, [
+          "valor_cotizado",
+          "valor_cotizacion",
+          "valor_cotización",
+          "monto_cotizado",
+          "total_cotizado",
+          "cotizado",
+          "valor_clp",
+          "total_clp",
+          "valor",
+          "monto",
+          "precio"
+        ], "");
+        const clpFormatted = formatCLP(rawValorCotizado);
+
         const especificacionDirecta = pickField(row, [
           "especificacion",
           "especificación",
@@ -1155,27 +1367,39 @@
           "obs"
         ], "");
 
-        const requerimientoId = pickField(row, [
-          "requerimiento_id",
+        const idRequerimiento = pickField(row, [
           "id_requerimiento",
+          "requerimiento_id",
+          "id_sm",
+          "id_softmouse",
+          "id_softmose",
           "requerimiento",
           "req_id",
           "softmose_id"
         ], "-");
 
-        const nombreRequerimiento = pickField(row, [
-          "nombre_requerimiento",
-          "nombre_del_requerimiento",
-          "titulo_requerimiento",
-          "asunto_requerimiento"
+        const comentarioSm = pickField(row, [
+          "comentario_sm",
+          "comentarios_sm",
+          "comentario_softmouse",
+          "comentario_softmose",
+          "obs_sm",
+          "observacion_sm",
+          "observaciones_sm",
+          "comentario_requerimiento_sm"
         ], "-");
 
-        const contenidoRequerimiento = pickField(row, [
+        const reqSmRedactado = pickField(row, [
+          "req_sm_redactado",
+          "requerimiento_sm_redactado",
+          "req_redactado",
+          "requerimiento_redactado",
+          "texto_sm",
+          "detalle_sm",
+          "contenido_sm",
+          "descripcion_sm",
           "contenido_requerimiento",
-          "contenido_del_requerimiento",
-          "detalle_requerimiento",
-          "descripcion_requerimiento",
-          "descripción_requerimiento"
+          "nombre_requerimiento"
         ], "-");
 
         const extraFields = {};
@@ -1197,6 +1421,11 @@
           cotCodigo,
           fechaRetiro: retiroFormatted.formatted,
           fechaRetiroSort: retiroFormatted.isoSort,
+          fechaEmision: emisionFormatted.formatted,
+          fechaEmisionSort: emisionFormatted.isoSort,
+          horaEmision,
+          valorCotizado: clpFormatted.formatted,
+          valorCotizadoNum: clpFormatted.numeric,
           especificacion,
           sexo,
           peso,
@@ -1208,10 +1437,10 @@
           fechaCruzaSort: cruzaFormatted.isoSort,
           isCruzaProgramada,
           observaciones,
-          softmose: {
-            requerimientoId,
-            nombreRequerimiento,
-            contenidoRequerimiento
+          softmouse: {
+            idRequerimiento,
+            comentarioSm,
+            reqSmRedactado
           },
           extraFields,
           isFallbackSample
@@ -1229,6 +1458,9 @@
           o.neNumero,
           o.cotCodigo,
           o.fechaRetiro,
+          o.fechaEmision,
+          o.horaEmision,
+          o.valorCotizado,
           o.especificacion,
           o.sexo,
           o.peso,
@@ -1237,9 +1469,9 @@
           o.estado,
           o.fechaCruza,
           o.observaciones,
-          o.softmose?.requerimientoId,
-          o.softmose?.nombreRequerimiento,
-          o.softmose?.contenidoRequerimiento
+          o.softmouse?.idRequerimiento,
+          o.softmouse?.comentarioSm,
+          o.softmouse?.reqSmRedactado
         ])
       );
     }
@@ -1282,6 +1514,9 @@
             order.neNumero,
             order.cotCodigo,
             order.fechaRetiro,
+            order.fechaEmision,
+            order.horaEmision,
+            order.valorCotizado,
             order.especificacion,
             order.sexo,
             order.peso,
@@ -1290,9 +1525,9 @@
             order.estado,
             order.fechaCruza,
             order.observaciones,
-            order.softmose?.requerimientoId,
-            order.softmose?.nombreRequerimiento,
-            order.softmose?.contenidoRequerimiento
+            order.softmouse?.idRequerimiento,
+            order.softmouse?.comentarioSm,
+            order.softmouse?.reqSmRedactado
           ].join(" ")
         ).toLowerCase();
 
@@ -1303,8 +1538,8 @@
 
       const dir = state.sortDirection === "desc" ? -1 : 1;
       return [...filtered].sort((a, b) => {
-        if (state.sortKey === "cantidadNum") {
-          return ((a.cantidadNum || 0) - (b.cantidadNum || 0)) * dir;
+        if (state.sortKey === "cantidadNum" || state.sortKey === "valorCotizadoNum") {
+          return ((a[state.sortKey] || 0) - (b[state.sortKey] || 0)) * dir;
         }
         if (state.sortKey === "estado") {
           const rankA = ALLOWED_STATUSES.indexOf(a.estado);
@@ -1446,46 +1681,74 @@
 
         const tbody = document.getElementById("ordersTableBody");
         tbody.innerHTML = filtered
-          .map((order) => `
-            <tr class="hover:bg-slate-50/90 transition">
-              <td class="px-4 py-3.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-900">
-                ${escapeHtml(order.fechaRetiro)}
-              </td>
-              <td class="px-4 py-3.5">
-                <div class="font-semibold text-slate-900">${escapeHtml(order.especificacion)}</div>
-                <div class="text-[11px] font-mono text-slate-400">${escapeHtml(order.codigo)}</div>
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-slate-700">
-                ${escapeHtml(order.sexo)}
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-slate-700">
-                ${escapeHtml(order.peso)}
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap text-xs font-medium text-slate-700">
-                ${escapeHtml(order.edadEstadio)}
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap text-sm font-bold text-slate-900">
-                ${escapeHtml(order.cantidad)}
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
-                  ${escapeHtml(order.estado)}
-                </span>
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap">
-                ${renderCruzaCell(order)}
-              </td>
-              <td class="px-4 py-3.5 whitespace-nowrap text-right">
-                <button
-                  type="button"
-                  data-detail-id="${escapeHtml(order.id)}"
-                  class="btn-open-detail inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-700 text-slate-700 hover:text-white transition"
-                >
-                  Ver
-                </button>
-              </td>
-            </tr>
-          `)
+          .map((order) => {
+            const hasCruza = order.fechaCruza && order.fechaCruza !== "-";
+            const emisionDisplay =
+              order.fechaEmision !== "-" || order.horaEmision !== "-"
+                ? `${escapeHtml(order.fechaEmision)}${order.horaEmision !== "-" ? ` · ${escapeHtml(order.horaEmision)}` : ""}`
+                : `<span class="text-slate-400">-</span>`;
+
+            return `
+              <tr class="hover:bg-slate-50/90 transition align-top">
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
+                    ${escapeHtml(order.estado)}
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap font-mono text-xs font-semibold text-teal-900">
+                  ${escapeHtml(order.fechaRetiro)}
+                </td>
+                <td class="px-4 py-3.5 min-w-[180px]">
+                  <div class="font-bold text-slate-900 leading-snug break-words" style="overflow-wrap: anywhere;">
+                    ${escapeHtml(order.investigador)}
+                  </div>
+                  <div class="text-xs font-mono font-semibold text-slate-500 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+                    ${escapeHtml(order.neNumero)}
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 min-w-[220px]">
+                  <div class="font-bold text-slate-900 leading-snug break-words" style="overflow-wrap: anywhere;">
+                    ${escapeHtml(order.cantidad)} · ${escapeHtml(order.especificacion)}
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-sm font-bold text-slate-900">
+                  ${escapeHtml(order.cantidad)}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-slate-700">
+                  ${escapeHtml(order.sexo)}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-slate-700">
+                  ${escapeHtml(order.edadEstadio)}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-slate-700">
+                  ${escapeHtml(order.peso)}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  ${hasCruza ? renderCruzaCell(order) : `<span class="text-xs text-slate-400">-</span>`}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap font-mono text-xs text-slate-700">
+                  ${emisionDisplay}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap font-mono text-xs font-bold text-slate-900">
+                  ${escapeHtml(order.valorCotizado)}
+                </td>
+                <td class="px-4 py-3.5 max-w-[240px]">
+                  <p class="text-xs text-slate-600 line-clamp-2 break-words" style="overflow-wrap: anywhere;">
+                    ${escapeHtml(order.observaciones || "Sin observaciones")}
+                  </p>
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-right">
+                  <button
+                    type="button"
+                    data-detail-id="${escapeHtml(order.id)}"
+                    class="btn-open-detail shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold tracking-wide uppercase bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition"
+                  >
+                    DETALLES
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
           .join("");
       } else {
         tableContainer.classList.add("hidden");
@@ -1874,7 +2137,7 @@
       document.getElementById("detailModalTitle").textContent = order.investigador || "Investigador no especificado";
       document.getElementById("detailNeSubtitle").textContent = order.neNumero || order.codigo;
 
-      const softmose = order.softmose || {};
+      const softmouse = order.softmouse || {};
       const extraEntries = Object.entries(order.extraFields || {});
       const extraBlock =
         extraEntries.length > 0
@@ -1966,6 +2229,28 @@
           </div>
         </div>
 
+        <!-- Emisión (fecha dd-mm-yyyy, hora 24h) y Valor cotizado (CLP) -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 min-w-0">
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Fecha emisión</span>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.fechaEmision)}
+            </p>
+          </div>
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Hora emisión (24h)</span>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.horaEmision)}
+            </p>
+          </div>
+          <div class="min-w-0">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Valor cotizado</span>
+            <p class="font-mono text-xs sm:text-sm font-bold text-teal-900 mt-0.5 break-words" style="overflow-wrap: anywhere;">
+              ${escapeHtml(order.valorCotizado)}
+            </p>
+          </div>
+        </div>
+
         <!-- Bloque de Observaciones -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Observaciones</span>
@@ -1974,26 +2259,26 @@
           </p>
         </div>
 
-        <!-- Bloque final Datos Softmose.Net -->
+        <!-- Campos Softmouse (SM) en orden: ID Requerimiento -> Comentario SM -> Req SM redactado -->
         <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200 space-y-2.5 min-w-0">
-          <span class="text-xs font-bold text-slate-800 block">Datos Softmose.Net</span>
+          <span class="text-xs font-bold text-slate-800 block">Softmouse (SM)</span>
           <div class="space-y-2 text-xs min-w-0">
             <div class="min-w-0">
-              <span class="text-slate-500 font-medium">Requerimiento ID: </span>
+              <span class="text-slate-500 font-medium">ID Requerimiento: </span>
               <span class="font-mono font-semibold text-slate-900 break-words" style="overflow-wrap: anywhere;">
-                ${escapeHtml(softmose.requerimientoId || "-")}
+                ${escapeHtml(softmouse.idRequerimiento || "-")}
               </span>
             </div>
             <div class="min-w-0">
-              <span class="text-slate-500 font-medium">Nombre Requerimiento: </span>
-              <span class="font-semibold text-slate-900 break-words" style="overflow-wrap: anywhere;">
-                ${escapeHtml(softmose.nombreRequerimiento || "-")}
-              </span>
-            </div>
-            <div class="min-w-0">
-              <span class="text-slate-500 font-medium">Contenido Requerimiento: </span>
+              <span class="text-slate-500 font-medium">Comentario SM: </span>
               <span class="font-medium text-slate-800 break-words" style="overflow-wrap: anywhere;">
-                ${escapeHtml(softmose.contenidoRequerimiento || "-")}
+                ${escapeHtml(softmouse.comentarioSm || "-")}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-500 font-medium">Req SM redactado: </span>
+              <span class="font-medium text-slate-800 break-words" style="overflow-wrap: anywhere;">
+                ${escapeHtml(softmouse.reqSmRedactado || "-")}
               </span>
             </div>
           </div>
