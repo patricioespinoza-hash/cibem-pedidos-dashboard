@@ -388,6 +388,16 @@
               </svg>
               Tarjetas
             </button>
+            <button
+              type="button"
+              id="btnViewCalendar"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Calendario
+            </button>
           </div>
         </div>
       </div>
@@ -521,6 +531,137 @@
       <!-- Tarjetas renderizadas vía JS -->
     </section>
 
+    <!-- Vista Calendario de Cruzas, Preñeces Calculadas y Retiros -->
+    <section id="calendarViewContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 id="calendarMonthTitle" class="text-base sm:text-lg font-bold text-slate-900 capitalize">
+              Mes Año
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Fechas calculadas automáticamente desde el JSON: cruzas, gestación/preñez estimada, retiros y emisión.
+            </p>
+          </div>
+
+          <!-- Navegación mensual -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btnCalPrevMonth"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            >
+              <span>←</span>
+              <span>Anterior</span>
+            </button>
+            <button
+              type="button"
+              id="btnCalToday"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition"
+            >
+              Hoy
+            </button>
+            <button
+              type="button"
+              id="btnCalNextMonth"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+            >
+              <span>Siguiente</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro por tipo de evento calculado / registrado + leyenda -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar eventos de calendario">
+            <span class="text-xs font-medium text-slate-500 mr-1">Eventos:</span>
+            <button
+              type="button"
+              data-cal-type="ALL"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              data-cal-type="CRUZA"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition"
+            >
+              Cruza
+            </button>
+            <button
+              type="button"
+              data-cal-type="CALCULADA"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100 transition"
+            >
+              Preñez / Hito calc.
+            </button>
+            <button
+              type="button"
+              data-cal-type="RETIRO"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100 transition"
+            >
+              Retiro
+            </button>
+            <button
+              type="button"
+              data-cal-type="EMISION"
+              class="cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition"
+            >
+              Emisión
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Cruza
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>Calculada (preñez/gestación)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Retiro
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>Emisión
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabecera días de la semana -->
+      <div class="table-scroll overflow-x-auto">
+        <div class="min-w-[760px]">
+          <div class="grid grid-cols-7 bg-slate-100 border-b border-slate-200 text-center text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            <div class="py-2.5">Lun</div>
+            <div class="py-2.5">Mar</div>
+            <div class="py-2.5">Mié</div>
+            <div class="py-2.5">Jue</div>
+            <div class="py-2.5">Vie</div>
+            <div class="py-2.5">Sáb</div>
+            <div class="py-2.5">Dom</div>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200 bg-white">
+            <!-- Celdas mensuales renderizadas vía JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen inferior de cálculos automáticos del mes -->
+      <div class="p-4 sm:p-5 bg-slate-50 border-t border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Hitos y fechas calculadas de preñeces / cruzas en el mes
+          </h3>
+          <span id="calendarMonthStats" class="text-xs text-slate-500 font-medium">—</span>
+        </div>
+        <div id="calendarCalculatedSummary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <!-- Tarjetas resumen de cálculos renderizadas vía JS -->
+        </div>
+      </div>
+    </section>
+
     <!-- Estado vacío cuando no hay coincidencias -->
     <div id="emptyStateBox" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
       <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
@@ -635,7 +776,8 @@
 
     const STORAGE_KEYS = {
       pollInterval: "cibem_admin_poll_interval_v1",
-      viewMode: "cibem_operator_view_mode_v1"
+      viewMode: "cibem_operator_view_mode_v1",
+      calendarTypeFilter: "cibem_calendar_type_filter_v1"
     };
 
     // Estados permitidos y visibles en el tablero operativo
@@ -865,6 +1007,8 @@
     const initialPollSeconds = Number(loadSavedPreference(STORAGE_KEYS.pollInterval, "900"));
     const normalizedPollSeconds = Number.isFinite(initialPollSeconds) ? initialPollSeconds : 900;
     const initialViewMode = loadSavedPreference(STORAGE_KEYS.viewMode, "table");
+    const initialCalType = loadSavedPreference(STORAGE_KEYS.calendarTypeFilter, "ALL");
+    const nowInit = new Date();
 
     const state = {
       orders: FALLBACK_SAMPLE_ORDERS.map((o) => ({ ...o })),
@@ -874,7 +1018,12 @@
       searchQuery: "",
       sortKey: null,
       sortDirection: "asc",
-      viewMode: initialViewMode === "cards" ? "cards" : "table",
+      viewMode: ["table", "cards", "calendar"].includes(initialViewMode) ? initialViewMode : "table",
+      calendarYear: nowInit.getFullYear(),
+      calendarMonth: nowInit.getMonth(), // 0-11
+      calendarEventType: ["ALL", "CRUZA", "CALCULADA", "RETIRO", "EMISION"].includes(initialCalType)
+        ? initialCalType
+        : "ALL",
       isAdminAuthenticated: false,
       sourceLabel: "GitHub JSON en vivo",
       isFallbackSample: true,
@@ -901,7 +1050,122 @@
     }
 
     function canonicalizeKey(key) {
-      return normalizeText(key).toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      return normalizeText(key)
+        .toLowerCase()
+        .replace(/[°º]/g, "o")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    }
+
+    function addDaysToIsoDate(isoDateStr, daysToAdd) {
+      if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return "";
+      const parts = isoDateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + Number(daysToAdd || 0)));
+      if (Number.isNaN(dt.getTime())) return "";
+      const yyyy = String(dt.getUTCFullYear()).padStart(4, "0");
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getUTCDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function isoToDDMMYYYY(isoDateStr) {
+      if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return "-";
+      const [yyyy, mm, dd] = isoDateStr.split("-");
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function diffDaysIso(startIso, endIso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(startIso) || !/^\d{4}-\d{2}-\d{2}$/.test(endIso)) return null;
+      const [y1, m1, d1] = startIso.split("-").map(Number);
+      const [y2, m2, d2] = endIso.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    /**
+     * Calcula automáticamente fechas derivadas para preñeces programadas / cruzas / retiros
+     * a partir de los datos disponibles del JSON del pedido.
+     */
+    function computeDerivedOrderDates({
+      estado,
+      especificacion,
+      edadEstadio,
+      observaciones,
+      comentarioSm,
+      reqSmRedactado,
+      cruzaIso,
+      retiroIso
+    }) {
+      const combinedContext = normalizeText(
+        [especificacion, edadEstadio, observaciones, comentarioSm, reqSmRedactado].join(" ")
+      ).toLowerCase();
+
+      const isPrenez =
+        estado === "PROGRAMAR CRUZA" ||
+        estado === "CRUZA REALIZADA" ||
+        combinedContext.includes("prenez") ||
+        combinedContext.includes("gestacion") ||
+        combinedContext.includes("cruza");
+
+      // Detectar día de gestación explícito en el texto (ej. "gestación día 10", "GD14", "día 12")
+      let explicitGestationDay = null;
+      const gdMatch = combinedContext.match(/(?:gestacion|prenez|gd|dia)\s*(?:n[o°]?\s*)?(\d{1,2})\b/i);
+      if (gdMatch) {
+        const num = Number(gdMatch[1]);
+        if (num >= 1 && num <= 28) {
+          explicitGestationDay = num;
+        }
+      }
+
+      // Duración de gestación de referencia según especie (ratón ~19-21 días -> 20d; rata ~21-22 días -> 21d)
+      const isRat = /\brata\b|\brattus\b|\bsprague\b|\bwistar\b/.test(combinedContext);
+      const fullTermDays = isRat ? 21 : 20;
+
+      let calculatedGestationIso = "";
+      let calculatedGestationLabel = "";
+      let calculatedTermIso = "";
+      let calculatedTermLabel = "";
+
+      if (cruzaIso) {
+        if (explicitGestationDay !== null) {
+          calculatedGestationIso = addDaysToIsoDate(cruzaIso, explicitGestationDay);
+          calculatedGestationLabel = `Día ${explicitGestationDay} gestación`;
+        } else if (isPrenez) {
+          const midDay = Math.round(fullTermDays / 2);
+          calculatedGestationIso = addDaysToIsoDate(cruzaIso, midDay);
+          calculatedGestationLabel = `Control ~día ${midDay} gestación`;
+        }
+
+        if (isPrenez) {
+          calculatedTermIso = addDaysToIsoDate(cruzaIso, fullTermDays);
+          calculatedTermLabel = `Término est. (+${fullTermDays}d)`;
+        }
+      } else if (retiroIso && isPrenez && explicitGestationDay !== null) {
+        // Si no hay fecha de cruza explícita pero sí fecha de retiro y día de gestación
+        const estimatedCruzaIso = addDaysToIsoDate(retiroIso, -explicitGestationDay);
+        calculatedGestationIso = estimatedCruzaIso;
+        calculatedGestationLabel = `Cruza est. (-${explicitGestationDay}d retiro)`;
+      }
+
+      // Si hay fecha de cruza y fecha de retiro, calcular días transcurridos entre ambas
+      let daysCruzaToRetiro = null;
+      if (cruzaIso && retiroIso) {
+        daysCruzaToRetiro = diffDaysIso(cruzaIso, retiroIso);
+      }
+
+      return {
+        isPrenez,
+        explicitGestationDay,
+        fullTermDays,
+        daysCruzaToRetiro,
+        calculatedGestationIso,
+        calculatedGestationFormatted: calculatedGestationIso ? isoToDDMMYYYY(calculatedGestationIso) : "-",
+        calculatedGestationLabel,
+        calculatedTermIso,
+        calculatedTermFormatted: calculatedTermIso ? isoToDDMMYYYY(calculatedTermIso) : "-",
+        calculatedTermLabel
+      };
     }
 
     /**
@@ -1117,20 +1381,40 @@
     }
 
     function pickField(rowObj, aliases, fallback = "") {
-      const normalizedMap = Object.keys(rowObj).reduce((acc, key) => {
-        acc[canonicalizeKey(key)] = rowObj[key];
-        return acc;
-      }, {});
+      if (!rowObj || typeof rowObj !== "object") return fallback;
+
+      // Recolecta claves directas y de sub-objetos planos comunes de Power Automate / Softmouse
+      const normalizedMap = {};
+      const registerEntries = (obj, prefix = "") => {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+        Object.keys(obj).forEach((key) => {
+          const val = obj[key];
+          if (val === undefined || val === null || String(val).trim() === "") return;
+          const canonKey = canonicalizeKey(key);
+          if (canonKey && !Object.prototype.hasOwnProperty.call(normalizedMap, canonKey)) {
+            normalizedMap[canonKey] = val;
+          }
+          if (prefix) {
+            const prefCanon = canonicalizeKey(`${prefix}_${key}`);
+            if (prefCanon && !Object.prototype.hasOwnProperty.call(normalizedMap, prefCanon)) {
+              normalizedMap[prefCanon] = val;
+            }
+          }
+          if (typeof val === "object" && !Array.isArray(val) && !(val instanceof Date)) {
+            registerEntries(val, canonKey);
+          }
+        });
+      };
+
+      registerEntries(rowObj);
 
       for (const alias of aliases) {
         const cleanAlias = canonicalizeKey(alias);
-        if (
-          Object.prototype.hasOwnProperty.call(normalizedMap, cleanAlias) &&
-          normalizedMap[cleanAlias] !== undefined &&
-          normalizedMap[cleanAlias] !== null &&
-          String(normalizedMap[cleanAlias]).trim() !== ""
-        ) {
-          return String(normalizedMap[cleanAlias]).trim();
+        if (Object.prototype.hasOwnProperty.call(normalizedMap, cleanAlias)) {
+          const found = normalizedMap[cleanAlias];
+          if (typeof found !== "object") {
+            return String(found).trim();
+          }
         }
       }
 
@@ -1158,31 +1442,6 @@
 
       const validOrders = [];
       let ignoredCount = 0;
-
-      const knownAliasKeys = new Set([
-        "estado", "status", "estado_pedido", "estado_del_pedido", "situacion", "fase",
-        "codigo", "código", "id", "n_pedido", "nro_pedido", "folio", "pedido", "numero_pedido",
-        "investigador", "nombre_investigador", "investigador_principal", "solicitante", "responsable", "usuario", "pi",
-        "ne", "n_ne", "nro_ne", "numero_ne", "ne_numero", "codigo_ne",
-        "cot", "cotizacion", "cotización", "n_cot", "nro_cot", "codigo_cot",
-        "fecha_retiro", "fecha_de_retiro", "retiro", "fecharetiro", "fecha_entrega", "entrega",
-        "fecha_emision", "fecha_de_emision", "fecha_emisión", "fecha_de_emisión", "emision", "emisión", "fecha_creacion", "fecha_solicitud",
-        "hora_emision", "hora_de_emision", "hora_emisión", "hora_de_emisión", "hora", "hora_solicitud", "hora_creacion",
-        "valor_cotizado", "valor_cotizacion", "valor_cotización", "monto_cotizado", "total_cotizado", "cotizado", "valor", "monto", "precio", "total_clp", "valor_clp",
-        "especificacion", "especificación", "cepa", "especie", "linea", "línea", "cepa_linea", "cepa_o_linea", "strain", "tipo_animal", "animal",
-        "sexo", "sex",
-        "peso", "weight",
-        "edad_o_estadio", "edad_estadio", "edad_y_estadio", "edad", "estadio", "age", "stage",
-        "cantidad", "qty", "unidades", "n", "numero", "número", "total", "animales", "n_animales", "cantidad_animales",
-        "fecha_cruza", "fecha_de_cruza", "cruza", "fechacruza", "fecha_programada", "cruza_fecha", "fecha_prenez", "fecha_de_prenez",
-        "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs",
-        "id_requerimiento", "n_requerimiento", "n_requerimiento", "nro_requerimiento", "numero_requerimiento", "requerimiento_id", "id_sm", "id_softmouse", "id_softmose", "requerimiento", "req_id",
-        "comentario_sm", "comentarios_sm", "comentario_softmouse", "comentario_softmose", "obs_sm", "observacion_sm", "observaciones_sm",
-        "req_sm_redactado", "req_sm_redactado", "requerimiento_sm_redactado", "req_redactado", "requerimiento_redactado", "texto_sm", "detalle_sm", "contenido_sm", "descripcion_sm",
-        "nombre_requerimiento", "nombre_del_requerimiento", "titulo_requerimiento", "asunto_requerimiento",
-        "contenido_requerimiento", "contenido_del_requerimiento", "detalle_requerimiento", "descripcion_requerimiento", "descripción_requerimiento",
-        "nombre_nota_de_entrega", "nombre_nota_entrega", "nota_de_entrega", "nota_entrega"
-      ]);
 
       // Limpia el ID numérico de cliente que antecede al nombre (ej. "1042 - Dra. Ana Pérez" -> "Dra. Ana Pérez")
       function sanitizeInvestigatorName(rawName) {
@@ -1378,45 +1637,60 @@
           "obs"
         ], "");
 
+        // Prioridad estricta para Softmouse (SM):
+        // 1) ID Requerimiento -> Columna N "N° Requerimiento" (y variantes normalizadas)
         const idRequerimiento = pickField(row, [
           "n_requerimiento",
-          "n_requerimiento",
-          "nro_requerimiento",
+          "no_requerimiento",
           "numero_requerimiento",
+          "n_req",
+          "nro_requerimiento",
           "id_requerimiento",
           "requerimiento_id",
           "id_sm",
           "id_softmouse",
           "id_softmose",
           "requerimiento",
-          "req_id",
-          "softmose_id"
+          "req_id"
         ], "-");
 
+        // 2) Comentario SM -> Columna Q "Comentario SM" (y variantes normalizadas)
         const comentarioSm = pickField(row, [
           "comentario_sm",
           "comentarios_sm",
           "comentario_softmouse",
           "comentario_softmose",
+          "comentario_s_m",
           "obs_sm",
           "observacion_sm",
-          "observaciones_sm",
-          "comentario_requerimiento_sm"
+          "observaciones_sm"
         ], "-");
 
+        // 3) Req SM redactado -> Columna R "Req SM (redactado)" (y variantes normalizadas)
         const reqSmRedactado = pickField(row, [
           "req_sm_redactado",
-          "req_sm_redactado",
+          "req_sm_redactado_a",
+          "req_s_m_redactado",
           "requerimiento_sm_redactado",
           "req_redactado",
           "requerimiento_redactado",
+          "req_sm",
           "texto_sm",
           "detalle_sm",
           "contenido_sm",
-          "descripcion_sm",
-          "contenido_requerimiento",
-          "nombre_requerimiento"
+          "descripcion_sm"
         ], "-");
+
+        const derivedDates = computeDerivedOrderDates({
+          estado: canonicalStatus,
+          especificacion,
+          edadEstadio,
+          observaciones,
+          comentarioSm,
+          reqSmRedactado,
+          cruzaIso: cruzaFormatted.isoSort,
+          retiroIso: retiroFormatted.isoSort
+        });
 
         validOrders.push({
           id: `gh-${codigo}-${index}`,
@@ -1441,6 +1715,7 @@
           fechaCruza: cruzaFormatted.formatted,
           fechaCruzaSort: cruzaFormatted.isoSort,
           isCruzaProgramada,
+          derivedDates,
           observaciones,
           softmouse: {
             idRequerimiento,
@@ -1663,12 +1938,27 @@
       const emptyBox = document.getElementById("emptyStateBox");
       const tableContainer = document.getElementById("tableViewContainer");
       const cardsContainer = document.getElementById("cardsViewContainer");
+      const calendarContainer = document.getElementById("calendarViewContainer");
+
+      const btnTable = document.getElementById("btnViewTable");
+      const btnCards = document.getElementById("btnViewCards");
+      const btnCalendar = document.getElementById("btnViewCalendar");
+
+      const inactiveBtnClass =
+        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      const activeBtnClass =
+        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+
+      btnTable.className = state.viewMode === "table" ? activeBtnClass : inactiveBtnClass;
+      btnCards.className = state.viewMode === "cards" ? activeBtnClass : inactiveBtnClass;
+      btnCalendar.className = state.viewMode === "calendar" ? activeBtnClass : inactiveBtnClass;
 
       if (filtered.length === 0) {
         emptyBox.classList.remove("hidden");
         tableContainer.classList.add("hidden");
         cardsContainer.classList.add("hidden");
         cardsContainer.classList.remove("grid");
+        calendarContainer.classList.add("hidden");
         return;
       }
 
@@ -1678,10 +1968,7 @@
         tableContainer.classList.remove("hidden");
         cardsContainer.classList.add("hidden");
         cardsContainer.classList.remove("grid");
-        document.getElementById("btnViewTable").className =
-          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
-        document.getElementById("btnViewCards").className =
-          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        calendarContainer.classList.add("hidden");
 
         const tbody = document.getElementById("ordersTableBody");
         tbody.innerHTML = filtered
@@ -1754,14 +2041,11 @@
             `;
           })
           .join("");
-      } else {
+      } else if (state.viewMode === "cards") {
         tableContainer.classList.add("hidden");
         cardsContainer.classList.remove("hidden");
         cardsContainer.classList.add("grid");
-        document.getElementById("btnViewCards").className =
-          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
-        document.getElementById("btnViewTable").className =
-          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        calendarContainer.classList.add("hidden");
 
         cardsContainer.innerHTML = filtered
           .map((order) => {
@@ -1861,6 +2145,12 @@
             `;
           })
           .join("");
+      } else {
+        tableContainer.classList.add("hidden");
+        cardsContainer.classList.add("hidden");
+        cardsContainer.classList.remove("grid");
+        calendarContainer.classList.remove("hidden");
+        renderCalendarView(filtered);
       }
 
       document.querySelectorAll(".btn-open-detail").forEach((btn) => {
@@ -1869,6 +2159,299 @@
           openDetailModal(orderId);
         });
       });
+    }
+
+    function buildCalendarEventsForOrders(orders) {
+      const events = [];
+
+      orders.forEach((order) => {
+        const d = order.derivedDates || {};
+        const baseMeta = {
+          orderId: order.id,
+          investigador: order.investigador,
+          neNumero: order.neNumero,
+          estado: order.estado,
+          especificacion: order.especificacion,
+          cantidad: order.cantidad
+        };
+
+        if (order.fechaCruzaSort) {
+          events.push({
+            ...baseMeta,
+            isoDate: order.fechaCruzaSort,
+            dateFormatted: order.fechaCruza,
+            type: "CRUZA",
+            badgeLabel: "Cruza",
+            title: `${order.neNumero} · ${order.investigador}`,
+            subtitle: `Cruza (${order.especificacion})`,
+            pillClass: "bg-indigo-100 text-indigo-950 border-indigo-200 hover:bg-indigo-200/80"
+          });
+        }
+
+        if (d.calculatedGestationIso) {
+          events.push({
+            ...baseMeta,
+            isoDate: d.calculatedGestationIso,
+            dateFormatted: d.calculatedGestationFormatted,
+            type: "CALCULADA",
+            badgeLabel: d.calculatedGestationLabel || "Hito calc.",
+            title: `${order.neNumero} · ${d.calculatedGestationLabel || "Hito calc."}`,
+            subtitle: `${order.investigador} · ${order.especificacion}`,
+            pillClass: "bg-violet-100 text-violet-950 border-violet-200 hover:bg-violet-200/80"
+          });
+        }
+
+        if (d.calculatedTermIso && d.calculatedTermIso !== d.calculatedGestationIso) {
+          events.push({
+            ...baseMeta,
+            isoDate: d.calculatedTermIso,
+            dateFormatted: d.calculatedTermFormatted,
+            type: "CALCULADA",
+            badgeLabel: d.calculatedTermLabel || "Término calc.",
+            title: `${order.neNumero} · ${d.calculatedTermLabel || "Término calc."}`,
+            subtitle: `${order.investigador} · ${order.especificacion}`,
+            pillClass: "bg-purple-100 text-purple-950 border-purple-200 hover:bg-purple-200/80"
+          });
+        }
+
+        if (order.fechaRetiroSort) {
+          events.push({
+            ...baseMeta,
+            isoDate: order.fechaRetiroSort,
+            dateFormatted: order.fechaRetiro,
+            type: "RETIRO",
+            badgeLabel: "Retiro",
+            title: `${order.neNumero} · Retiro (${order.cantidad})`,
+            subtitle: `${order.investigador} · ${order.especificacion}`,
+            pillClass: "bg-teal-100 text-teal-950 border-teal-200 hover:bg-teal-200/80"
+          });
+        }
+
+        if (order.fechaEmisionSort) {
+          events.push({
+            ...baseMeta,
+            isoDate: order.fechaEmisionSort,
+            dateFormatted: order.fechaEmision,
+            type: "EMISION",
+            badgeLabel: "Emisión",
+            title: `${order.neNumero} · Emisión${order.horaEmision && order.horaEmision !== "-" ? ` ${order.horaEmision}` : ""}`,
+            subtitle: `${order.investigador}`,
+            pillClass: "bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200/80"
+          });
+        }
+      });
+
+      return events;
+    }
+
+    function renderCalendarView(filteredOrders) {
+      const year = state.calendarYear;
+      const month = state.calendarMonth; // 0-11
+
+      const monthDate = new Date(Date.UTC(year, month, 1));
+      const monthLabel = monthDate.toLocaleDateString("es-CL", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+      document.getElementById("calendarMonthTitle").textContent = monthLabel;
+
+      // Actualizar botones de filtro de tipo de evento
+      document.querySelectorAll(".cal-type-btn").forEach((btn) => {
+        const t = btn.getAttribute("data-cal-type");
+        const active = t === state.calendarEventType;
+        btn.className = "cal-type-btn px-2.5 py-1 rounded-full text-xs font-semibold transition ";
+        if (t === "ALL") {
+          btn.className += active
+            ? "bg-slate-900 text-white shadow-sm"
+            : "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        } else if (t === "CRUZA") {
+          btn.className += active
+            ? "bg-indigo-700 text-white shadow-sm"
+            : "bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100";
+        } else if (t === "CALCULADA") {
+          btn.className += active
+            ? "bg-violet-700 text-white shadow-sm"
+            : "bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100";
+        } else if (t === "RETIRO") {
+          btn.className += active
+            ? "bg-teal-700 text-white shadow-sm"
+            : "bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100";
+        } else if (t === "EMISION") {
+          btn.className += active
+            ? "bg-slate-700 text-white shadow-sm"
+            : "bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200";
+        }
+      });
+
+      const allEvents = buildCalendarEventsForOrders(filteredOrders).filter((ev) => {
+        if (state.calendarEventType === "ALL") return true;
+        return ev.type === state.calendarEventType;
+      });
+
+      const eventsByDate = allEvents.reduce((acc, ev) => {
+        if (!acc[ev.isoDate]) acc[ev.isoDate] = [];
+        acc[ev.isoDate].push(ev);
+        return acc;
+      }, {});
+
+      // Día de la semana del 1er día del mes (lunes = 0 .. domingo = 6)
+      const firstWeekdayMondayIdx = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const prevMonthDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+      const totalCells = Math.ceil((firstWeekdayMondayIdx + daysInMonth) / 7) * 7;
+
+      const todayLocal = new Date();
+      const todayIso = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, "0")}-${String(todayLocal.getDate()).padStart(2, "0")}`;
+
+      const gridEl = document.getElementById("calendarGrid");
+      const cellsHtml = [];
+      let monthEventsCount = 0;
+
+      for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
+        const dayOffset = cellIdx - firstWeekdayMondayIdx + 1;
+        let cellYear = year;
+        let cellMonth = month;
+        let dayNum = dayOffset;
+        let isCurrentMonth = true;
+
+        if (dayOffset < 1) {
+          isCurrentMonth = false;
+          cellMonth = month - 1;
+          if (cellMonth < 0) {
+            cellMonth = 11;
+            cellYear = year - 1;
+          }
+          dayNum = prevMonthDays + dayOffset;
+        } else if (dayOffset > daysInMonth) {
+          isCurrentMonth = false;
+          cellMonth = month + 1;
+          if (cellMonth > 11) {
+            cellMonth = 0;
+            cellYear = year + 1;
+          }
+          dayNum = dayOffset - daysInMonth;
+        }
+
+        const isoDate = `${cellYear}-${String(cellMonth + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
+        const dayEvents = eventsByDate[isoDate] || [];
+        if (isCurrentMonth) {
+          monthEventsCount += dayEvents.length;
+        }
+
+        const isToday = isoDate === todayIso;
+        const cellBgClass = isCurrentMonth ? "bg-white" : "bg-slate-50/70 text-slate-400";
+        const dayBadgeClass = isToday
+          ? "bg-teal-700 text-white font-bold px-2 py-0.5 rounded-full text-xs"
+          : isCurrentMonth
+            ? "text-xs font-bold text-slate-700"
+            : "text-xs font-medium text-slate-400";
+
+        const eventsHtml = dayEvents
+          .slice(0, 4)
+          .map(
+            (ev) => `
+              <button
+                type="button"
+                data-detail-id="${escapeHtml(ev.orderId)}"
+                title="${escapeHtml(`${ev.dateFormatted} · ${ev.badgeLabel}: ${ev.subtitle}`)}"
+                class="btn-open-detail w-full text-left px-2 py-1 rounded-lg border text-[11px] font-semibold leading-tight transition truncate block ${ev.pillClass}"
+              >
+                <span class="font-mono text-[10px] opacity-80 mr-1">[${escapeHtml(ev.badgeLabel)}]</span>
+                <span>${escapeHtml(ev.title)}</span>
+              </button>
+            `
+          )
+          .join("");
+
+        const extraCount = dayEvents.length - 4;
+        const extraHtml =
+          extraCount > 0
+            ? `<div class="text-[10px] font-semibold text-slate-500 px-1.5">+${extraCount} más en este día</div>`
+            : "";
+
+        cellsHtml.push(`
+          <div class="min-h-[116px] p-2 flex flex-col gap-1.5 ${cellBgClass} ${isToday ? "ring-2 ring-inset ring-teal-500/50" : ""}">
+            <div class="flex items-center justify-between">
+              <span class="${dayBadgeClass}">${dayNum}</span>
+              ${dayEvents.length > 0 ? `<span class="text-[10px] font-semibold text-slate-400">${dayEvents.length}</span>` : ""}
+            </div>
+            <div class="space-y-1 flex-1 min-w-0">
+              ${eventsHtml}
+              ${extraHtml}
+            </div>
+          </div>
+        `);
+      }
+
+      gridEl.innerHTML = cellsHtml.join("");
+
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}`;
+      const monthCalcEvents = allEvents.filter((ev) => ev.isoDate.startsWith(monthPrefix));
+      document.getElementById("calendarMonthStats").textContent =
+        `${monthEventsCount} evento(s) en el mes · ${monthCalcEvents.filter((e) => e.type === "CALCULADA").length} fecha(s) calculada(s)`;
+
+      const summaryContainer = document.getElementById("calendarCalculatedSummary");
+      const ordersWithCalcs = filteredOrders.filter((o) => {
+        const dd = o.derivedDates || {};
+        return (
+          dd.calculatedGestationIso ||
+          dd.calculatedTermIso ||
+          (o.fechaCruzaSort && o.fechaRetiroSort)
+        );
+      });
+
+      if (ordersWithCalcs.length === 0) {
+        summaryContainer.innerHTML = `
+          <div class="col-span-full text-xs text-slate-500 py-2">
+            No hay cruzas o preñeces con fechas calculadas para los filtros actuales.
+          </div>
+        `;
+      } else {
+        summaryContainer.innerHTML = ordersWithCalcs
+          .slice(0, 9)
+          .map((o) => {
+            const dd = o.derivedDates || {};
+            const calcLines = [];
+            if (o.fechaCruza !== "-") calcLines.push(`Cruza: <strong>${escapeHtml(o.fechaCruza)}</strong>`);
+            if (dd.calculatedGestationIso) {
+              calcLines.push(
+                `${escapeHtml(dd.calculatedGestationLabel || "Hito gestación")}: <strong>${escapeHtml(dd.calculatedGestationFormatted)}</strong>`
+              );
+            }
+            if (dd.calculatedTermIso) {
+              calcLines.push(
+                `${escapeHtml(dd.calculatedTermLabel || "Término est.")}: <strong>${escapeHtml(dd.calculatedTermFormatted)}</strong>`
+              );
+            }
+            if (o.fechaRetiro !== "-") {
+              const spanText =
+                typeof dd.daysCruzaToRetiro === "number" && Number.isFinite(dd.daysCruzaToRetiro)
+                  ? ` (${dd.daysCruzaToRetiro}d desde cruza)`
+                  : "";
+              calcLines.push(`Retiro: <strong>${escapeHtml(o.fechaRetiro)}</strong>${escapeHtml(spanText)}`);
+            }
+
+            return `
+              <button
+                type="button"
+                data-detail-id="${escapeHtml(o.id)}"
+                class="btn-open-detail text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 transition space-y-1 min-w-0"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-900 truncate">${escapeHtml(o.investigador)}</span>
+                  <span class="font-mono text-[11px] font-semibold text-slate-500 shrink-0">${escapeHtml(o.neNumero)}</span>
+                </div>
+                <p class="text-[11px] text-slate-600 truncate">${escapeHtml(o.especificacion)}</p>
+                <div class="pt-1 text-[11px] text-slate-700 space-y-0.5">
+                  ${calcLines.map((line) => `<div>${line}</div>`).join("")}
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
     }
 
     function renderSyncAndAdminState() {
@@ -2394,10 +2977,34 @@
         });
       });
 
-      // Ordenamiento de columnas en tabla
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        state.selectedStatus = "ALL";
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderKPIs();
+        renderFilterChips();
+        renderOrdersList();
+      });
+
+      document.getElementById("btnEmptyReset").addEventListener("click", () => {
+        state.selectedStatus = "ALL";
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderKPIs();
+        renderFilterChips();
+        renderOrdersList();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderFilterChips();
+        renderOrdersList();
+      });
+
       document.querySelectorAll(".sort-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.getAttribute("data-sort-key");
+          if (!key) return;
           if (state.sortKey === key) {
             state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
           } else {
@@ -2408,27 +3015,7 @@
         });
       });
 
-      const resetAllFilters = () => {
-        state.selectedStatus = "ALL";
-        state.searchQuery = "";
-        state.sortKey = null;
-        state.sortDirection = "asc";
-        document.getElementById("searchInput").value = "";
-        renderKPIs();
-        renderFilterChips();
-        renderOrdersList();
-      };
-      document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
-      document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
-
-      // Búsqueda en tiempo real
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        renderFilterChips();
-        renderOrdersList();
-      });
-
-      // Cambio de vista Tabla / Tarjetas
+      // Cambio de vista Tabla / Tarjetas / Calendario
       document.getElementById("btnViewTable").addEventListener("click", () => {
         state.viewMode = "table";
         savePreference(STORAGE_KEYS.viewMode, "table");
@@ -2438,6 +3025,46 @@
         state.viewMode = "cards";
         savePreference(STORAGE_KEYS.viewMode, "cards");
         renderOrdersList();
+      });
+      document.getElementById("btnViewCalendar").addEventListener("click", () => {
+        state.viewMode = "calendar";
+        savePreference(STORAGE_KEYS.viewMode, "calendar");
+        renderOrdersList();
+      });
+
+      // Navegación y filtros de la vista Calendario
+      document.getElementById("btnCalPrevMonth").addEventListener("click", () => {
+        state.calendarMonth -= 1;
+        if (state.calendarMonth < 0) {
+          state.calendarMonth = 11;
+          state.calendarYear -= 1;
+        }
+        renderOrdersList();
+      });
+
+      document.getElementById("btnCalNextMonth").addEventListener("click", () => {
+        state.calendarMonth += 1;
+        if (state.calendarMonth > 11) {
+          state.calendarMonth = 0;
+          state.calendarYear += 1;
+        }
+        renderOrdersList();
+      });
+
+      document.getElementById("btnCalToday").addEventListener("click", () => {
+        const now = new Date();
+        state.calendarYear = now.getFullYear();
+        state.calendarMonth = now.getMonth();
+        renderOrdersList();
+      });
+
+      document.querySelectorAll(".cal-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextType = btn.getAttribute("data-cal-type") || "ALL";
+          state.calendarEventType = nextType;
+          savePreference(STORAGE_KEYS.calendarTypeFilter, nextType);
+          renderOrdersList();
+        });
       });
 
       // Modal detalle
