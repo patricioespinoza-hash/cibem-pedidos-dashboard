@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIBEM / Veterinaria — Seguimiento de Pedidos de Animales de Laboratorio</title>
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SheetJS (xlsx) para leer archivos Excel (.xlsx) y CSV -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f0f7fa',
+              100: '#d9edf5',
+              500: '#0e7490',
+              600: '#0b5d73',
+              700: '#094a5c',
+              900: '#073340',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f9;
+      color: #0f172a;
+    }
+
+    /* Scrollbar sutil en tablas */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7f9] text-slate-900">
+
+  <!-- Contenedor de notificaciones tipo toast (sin alert ni confirm) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+
+  <!-- Encabezado superior -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Identidad clínica / científica -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <!-- Icono SVG laboratorio / veterinaria -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5a4 4 0 01-.8 2.4L5.6 15.8A2.5 2.5 0 007.6 20h8.8a2.5 2.5 0 002-4.2l-3.6-4.9a4 4 0 01-.8-2.4V3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 15h8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                Seguimiento de Pedidos de Animales de Laboratorio
+              </h1>
+              <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Datos de ejemplo
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              CIBEM / Unidad Veterinaria · Pestaña <span class="font-semibold text-slate-700">"pedidos"</span> · Estados activos monitoreados
+            </p>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas en cabecera -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            id="btnOpenAddModal"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white transition shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Simular / Agregar pedido
+          </button>
+
+          <button
+            type="button"
+            id="btnSyncNow"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition"
+          >
+            <svg id="syncIcon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Sincronizar ahora
+          </button>
+
+          <button
+            type="button"
+            id="btnToggleSourcePanel"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+            Fuente y sincronización
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de estado de sincronización y referencia SharePoint -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span class="inline-flex items-center gap-1.5">
+            <span id="connectionDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="connectionStatusText" class="font-medium text-slate-700">Listo (Modo local / ejemplo)</span>
+          </span>
+          <span>
+            Última actualización: <strong id="lastUpdatedLabel" class="text-slate-800">—</strong>
+          </span>
+          <span>
+            Auto-actualización: <strong id="autoSyncStatusLabel" class="text-slate-800">Desactivada</strong>
+            <span id="countdownLabel" class="text-teal-700 font-medium ml-1"></span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-500 truncate max-w-[240px] sm:max-w-xs" title="https://uccl0-my.sharepoint.com/:x:/g/personal/vet_cibem_uc_cl/IQCIg1XeLnUGS7LAu_o-BuPzAX1FMyq86i_X0CAfoNPpXp4?email=patricio.espinoza%40ug.uchile.cl&e=ACpU1B">
+            SharePoint: vet_cibem_uc_cl (pestaña <code>pedidos</code>)
+          </span>
+          <button
+            type="button"
+            id="btnCopySharePointUrl"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copiar enlace SharePoint
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Panel colapsable de Fuente de Datos y Sincronización -->
+    <section id="sourcePanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+            <span>Fuente de Datos y Sincronización</span>
+            <span class="text-xs font-normal px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              Pestaña objetivo: "pedidos"
+            </span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Importa tu planilla Excel/CSV, pega datos tabulados, conecta un endpoint JSON/CSV o configura la actualización automática.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnLoadSampleData"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+          >
+            Restaurar datos de ejemplo
+          </button>
+          <button
+            type="button"
+            id="btnCloseSourcePanel"
+            class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 transition"
+            aria-label="Minimizar panel de fuente de datos"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Columna 1: Archivo .xlsx / .csv y Auto-actualización (6 cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Carga de archivo -->
+          <div class="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-teal-50/30 transition">
+            <label for="fileInput" class="block cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-slate-800">
+                    Cargar archivo <span class="text-teal-700">.xlsx</span> o <span class="text-teal-700">.csv</span>
+                  </p>
+                  <p class="text-xs text-slate-500 truncate" id="selectedFileName">
+                    Selecciona o arrastra la planilla exportada desde SharePoint/Excel
+                  </p>
+                </div>
+              </div>
+              <input
+                type="file"
+                id="fileInput"
+                accept=".xlsx,.xls,.csv,.tsv"
+                class="sr-only"
+              />
+            </label>
+          </div>
+
+          <!-- Configuración de auto-actualización y URL/Webhook -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="remoteUrlInput" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                URL o ruta de <code class="text-teal-800">pedidos.json</code> (Power Automate)
+              </label>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="btnResetDefaultJsonPath"
+                  class="text-[11px] font-medium text-teal-700 hover:text-teal-900 underline"
+                >
+                  Usar ./pedidos.json
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="remoteUrlInput"
+                placeholder="./pedidos.json o https://.../pedidos.json"
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 bg-white"
+              />
+              <button
+                type="button"
+                id="btnFetchRemoteUrl"
+                class="px-4 py-2 rounded-xl text-sm font-medium bg-teal-700 hover:bg-teal-800 text-white transition shrink-0"
+              >
+                Conectar / Leer JSON
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              Se guarda en el navegador (<code class="text-slate-700">localStorage</code>) y se consulta automáticamente al abrir y en cada ciclo de polling con anti-caché (<code class="text-slate-700">?t=...</code>).
+            </p>
+          </div>
+
+          <!-- Intervalo de auto-actualización -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="autoSyncIntervalSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                Auto-actualización periódica (Polling)
+              </label>
+              <select
+                id="autoSyncIntervalSelect"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+              >
+                <option value="0">Manual (desactivada)</option>
+                <option value="30" selected>Cada 30 segundos</option>
+                <option value="60">Cada 1 minuto</option>
+                <option value="300">Cada 5 minutos</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col justify-end">
+              <button
+                type="button"
+                id="btnOpenGuideModal"
+                class="w-full px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Guía integración Power Automate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: Pegar CSV / TSV / JSON directo (6 cols) -->
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="pasteDataTextarea" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Pegar JSON de Power Automate o filas CSV/TSV
+            </label>
+            <button
+              type="button"
+              id="btnClearPaste"
+              class="text-xs text-slate-500 hover:text-slate-800 underline"
+            >
+              Limpiar
+            </button>
+          </div>
+          <textarea
+            id="pasteDataTextarea"
+            rows="5"
+            placeholder='[{"codigo":"PED-109","investigador":"Dra. Camila Rojas","especie":"Ratón","cepa":"C57BL/6J","cantidad":24,"sala":"Sala 04","estado":"RESERVAR EN SALA","fecha_solicitud":"2026-12-03"}]'
+            class="w-full flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+          ></textarea>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">
+              Admite arreglos JSON, envoltorios <code class="text-slate-700">{ value }</code> / <code class="text-slate-700">{ pedidos }</code>, <code class="text-slate-700">.json</code>, <code class="text-slate-700">.xlsx</code> y <code class="text-slate-700">.csv</code>.
+            </span>
+            <button
+              type="button"
+              id="btnImportPastedData"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white transition"
+            >
+              Cargar texto pegado
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso explicativo sobre conexión y registros filtrados -->
+      <div class="px-5 py-3 bg-teal-50/70 border-t border-teal-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-teal-950">
+        <div class="flex items-start sm:items-center gap-2">
+          <svg class="w-4 h-4 text-teal-700 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>
+            <strong>Integración Power Automate:</strong> El dashboard consulta <code id="activeJsonPathHint" class="font-semibold">./pedidos.json</code> al iniciar y cada cierto intervalo. Si no existe o hay bloqueo de red/CORS en pruebas locales, mantiene el respaldo manual y muestra datos de demostración claramente marcados.
+          </span>
+        </div>
+        <span id="ignoredRowsBadge" class="font-medium text-amber-800 shrink-0"></span>
+      </div>
+    </section>
+
+    <!-- Banner sutil de detección de cambios / nuevos pedidos -->
+    <div id="changeBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-2xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0 animate-pulse"></span>
+        <span id="changeBannerText" class="font-medium">Se detectaron actualizaciones en los pedidos.</span>
+      </div>
+      <button
+        type="button"
+        id="btnDismissChangeBanner"
+        class="self-end sm:self-auto text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline"
+      >
+        Ocultar aviso
+      </button>
+    </div>
+
+    <!-- Tarjetas KPI de estados monitoreados -->
+    <section aria-label="Indicadores clave de pedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- Total Activos -->
+      <button
+        type="button"
+        data-filter-status="ALL"
+        class="kpi-card text-left bg-white rounded-2xl p-4 border-2 border-teal-600 shadow-sm hover:shadow transition group"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total pedidos activos</span>
+          <span class="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-sm">Σ</span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiTotal" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] font-medium text-teal-700">4 estados</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Clic para ver todos los activos</p>
+      </button>
+
+      <!-- RESERVAR EN SALA -->
+      <button
+        type="button"
+        data-filter-status="RESERVAR EN SALA"
+        class="kpi-card text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow transition"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reservar en sala</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiReservarSala" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">Sala</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Pendiente asignación de sala</p>
+      </button>
+
+      <!-- RESERVADO -->
+      <button
+        type="button"
+        data-filter-status="RESERVADO"
+        class="kpi-card text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow transition"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-800">Reservado</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiReservado" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-medium">Confirmado</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Cupo / sala reservada</p>
+      </button>
+
+      <!-- CRUZA REALIZADA -->
+      <button
+        type="button"
+        data-filter-status="CRUZA REALIZADA"
+        class="kpi-card text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow transition"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800">Cruza realizada</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiCruzaRealizada" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">En curso</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Cruza ejecutada en bioterio</p>
+      </button>
+
+      <!-- PROGRAMAR CRUZA -->
+      <button
+        type="button"
+        data-filter-status="PROGRAMAR CRUZA"
+        class="kpi-card text-left bg-white rounded-2xl p-4 border border-slate-200 hover:border-indigo-400 shadow-sm hover:shadow transition"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-800">Programar cruza</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiProgramarCruza" class="text-2xl sm:text-3xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium">Agenda</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Por agendar apareamiento</p>
+      </button>
+    </section>
+
+    <!-- Barra de filtros, búsqueda y selector de vista -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Búsqueda -->
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar por código, investigador, proyecto, especie, cepa o sala..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
+          />
+        </div>
+
+        <!-- Filtros secundarios: Especie y Sala -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select
+            id="speciesFilterSelect"
+            aria-label="Filtrar por especie"
+            class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50/60 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600"
+          >
+            <option value="ALL">Todas las especies</option>
+          </select>
+
+          <select
+            id="roomFilterSelect"
+            aria-label="Filtrar por sala"
+            class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50/60 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600"
+          >
+            <option value="ALL">Todas las salas</option>
+          </select>
+        </div>
+
+        <!-- Selector de vista y contador -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+          <span id="resultsCountLabel" class="text-xs sm:text-sm text-slate-500 font-medium">
+            Mostrando 0 pedidos
+          </span>
+
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Cambiar vista">
+            <button
+              type="button"
+              id="btnViewTable"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Tabla
+            </button>
+            <button
+              type="button"
+              id="btnViewCards"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              Tarjetas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chips de filtro rápido por estado -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs font-medium text-slate-500 mr-1">Estado:</span>
+        <button
+          type="button"
+          data-chip-status="ALL"
+          class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white transition"
+        >
+          Todos los activos
+        </button>
+        <button
+          type="button"
+          data-chip-status="RESERVAR EN SALA"
+          class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition"
+        >
+          RESERVAR EN SALA
+        </button>
+        <button
+          type="button"
+          data-chip-status="RESERVADO"
+          class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition"
+        >
+          RESERVADO
+        </button>
+        <button
+          type="button"
+          data-chip-status="CRUZA REALIZADA"
+          class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition"
+        >
+          CRUZA REALIZADA
+        </button>
+        <button
+          type="button"
+          data-chip-status="PROGRAMAR CRUZA"
+          class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition"
+        >
+          PROGRAMAR CRUZA
+        </button>
+        <button
+          type="button"
+          id="btnResetFilters"
+          class="ml-auto text-xs text-slate-500 hover:text-slate-800 underline hidden"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista Tabla -->
+    <section id="tableViewContainer" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="table-scroll overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="codigo" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Código</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="investigador" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Investigador / Proyecto</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="cepa" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Especie / Cepa</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="sala" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Sala</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="estado" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Estado</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">
+                <button type="button" data-sort-key="fechaSolicitud" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900">
+                  <span>Fecha / Cruza</span><span class="sort-indicator text-slate-400">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3.5 text-left font-semibold">Origen</th>
+              <th scope="col" class="px-4 py-3.5 text-right font-semibold">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody" class="divide-y divide-slate-100 bg-white">
+            <!-- Filas renderizadas vía JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Vista Tarjetas -->
+    <section id="cardsViewContainer" class="hidden grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <!-- Tarjetas renderizadas vía JS -->
+    </section>
+
+    <!-- Estado vacío cuando no hay coincidencias -->
+    <div id="emptyStateBox" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-slate-800">No se encontraron pedidos con los criterios actuales</h3>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+        Verifica el filtro de estado seleccionado, el término de búsqueda o carga nuevos datos en la pestaña "pedidos".
+      </p>
+      <button
+        type="button"
+        id="btnEmptyReset"
+        class="mt-4 px-4 py-2 rounded-xl text-sm font-medium bg-teal-700 hover:bg-teal-800 text-white transition"
+      >
+        Mostrar todos los pedidos activos
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>CIBEM / Unidad Veterinaria · Sistema de Seguimiento de Pedidos de Animales</span>
+      <span>Estados visibles: RESERVAR EN SALA · RESERVADO · CRUZA REALIZADA · PROGRAMAR CRUZA</span>
+    </div>
+  </footer>
+
+  <!-- Modal Detalle de Pedido -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span id="detailCodeBadge" class="text-xs font-mono font-semibold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-md">PED-000</span>
+          <h3 id="detailModalTitle" class="text-base font-bold text-slate-900 mt-1">Detalle del Pedido</h3>
+        </div>
+        <button type="button" id="btnCloseDetailModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition" aria-label="Cerrar detalle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="detailModalBody" class="p-5 space-y-3 text-sm">
+        <!-- Contenido dinámico -->
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" id="btnCloseDetailFooter" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white transition">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Simular / Agregar Pedido Local -->
+  <div id="addOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="addOrderModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-xl w-full overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="addOrderModalTitle" class="text-base font-bold text-slate-900">Simular / Agregar Pedido de Prueba</h3>
+          <p class="text-xs text-slate-500">Agrega un registro local para probar filtros, KPIs y actualización en vivo.</p>
+        </div>
+        <button type="button" id="btnCloseAddModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition" aria-label="Cerrar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addOrderForm" class="p-5 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputCodigo" class="block text-xs font-semibold text-slate-700 mb-1">Código pedido *</label>
+            <input type="text" id="inputCodigo" required placeholder="PED-2026-015" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputEstado" class="block text-xs font-semibold text-slate-700 mb-1">Estado *</label>
+            <select id="inputEstado" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="RESERVAR EN SALA">RESERVAR EN SALA</option>
+              <option value="RESERVADO">RESERVADO</option>
+              <option value="CRUZA REALIZADA">CRUZA REALIZADA</option>
+              <option value="PROGRAMAR CRUZA">PROGRAMAR CRUZA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputInvestigador" class="block text-xs font-semibold text-slate-700 mb-1">Investigador responsable *</label>
+            <input type="text" id="inputInvestigador" required placeholder="Dra. Valentina Soto" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputProyecto" class="block text-xs font-semibold text-slate-700 mb-1">Proyecto / Código interno</label>
+            <input type="text" id="inputProyecto" placeholder="FONDECYT 1250412" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="inputEspecie" class="block text-xs font-semibold text-slate-700 mb-1">Especie</label>
+            <input type="text" id="inputEspecie" placeholder="Ratón" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputCepa" class="block text-xs font-semibold text-slate-700 mb-1">Cepa / Línea *</label>
+            <input type="text" id="inputCepa" required placeholder="C57BL/6J" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputCantidad" class="block text-xs font-semibold text-slate-700 mb-1">Cantidad *</label>
+            <input type="number" id="inputCantidad" min="1" required value="12" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="inputSexo" class="block text-xs font-semibold text-slate-700 mb-1">Sexo / Edad</label>
+            <input type="text" id="inputSexo" placeholder="Machos · 6-8 sem" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputSala" class="block text-xs font-semibold text-slate-700 mb-1">Sala asignada / solicitada</label>
+            <input type="text" id="inputSala" placeholder="Sala Barrera 02" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label for="inputFecha" class="block text-xs font-semibold text-slate-700 mb-1">Fecha solicitud</label>
+            <input type="date" id="inputFecha" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputFechaCruza" class="block text-xs font-semibold text-slate-700 mb-1">Fecha cruza (opcional)</label>
+          <input type="date" id="inputFechaCruza" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <div>
+          <label for="inputObservaciones" class="block text-xs font-semibold text-slate-700 mb-1">Observaciones veterinarias / cruza</label>
+          <textarea id="inputObservaciones" rows="2" placeholder="Indicaciones de cruza, cuarentena, genotipificación o requerimientos de sala..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" id="btnCancelAddOrder" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-medium bg-teal-700 hover:bg-teal-800 text-white transition shadow-sm">
+            Guardar pedido
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Guía de Conexión SharePoint -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <h3 id="guideModalTitle" class="text-base font-bold text-slate-900">Integración automática con Power Automate (<code class="text-teal-800">pedidos.json</code>)</h3>
+        <button type="button" id="btnCloseGuideModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition" aria-label="Cerrar guía">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700 overflow-y-auto leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-950">
+          <strong>URL de referencia de la planilla SharePoint:</strong><br />
+          <span class="font-mono break-all">https://uccl0-my.sharepoint.com/:x:/g/personal/vet_cibem_uc_cl/IQCIg1XeLnUGS7LAu_o-BuPzAX1FMyq86i_X0CAfoNPpXp4?email=patricio.espinoza%40ug.uchile.cl&e=ACpU1B</span>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-1">1. Ruta o URL por defecto (<code class="text-teal-800">./pedidos.json</code>)</h4>
+          <p class="text-xs text-slate-600">
+            Al abrir la aplicación, se intenta cargar automáticamente <code class="text-slate-800">./pedidos.json</code> (o la URL/ruta guardada en <code class="text-slate-800">localStorage</code>) agregando un parámetro anti-caché (<code class="text-slate-800">?t=...</code>). Cuando tu flujo de Power Automate actualiza <code class="text-slate-800">pedidos.json</code>, el dashboard detecta los cambios y actualiza los KPIs y listados.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-1">2. Formatos JSON soportados desde Power Automate</h4>
+          <p class="text-xs text-slate-600">
+            El lector acepta un arreglo directo <code class="text-slate-800">[ {...}, {...} ]</code> o un objeto envoltorio como <code class="text-slate-800">{ "value": [...] }</code> o <code class="text-slate-800">{ "pedidos": [...] }</code>, y conserva campos adicionales si tu planilla incluye columnas extra.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-1">3. Filtrado de los 4 estados y respaldo manual</h4>
+          <p class="text-xs text-slate-600">
+            Solo se muestran los estados <strong>RESERVAR EN SALA</strong>, <strong>RESERVADO</strong>, <strong>CRUZA REALIZADA</strong> y <strong>PROGRAMAR CRUZA</strong>. Si no hay conexión o el JSON no está accesible en una prueba local, puedes cargar manualmente <code class="text-slate-800">.json</code>, <code class="text-slate-800">.xlsx</code> o <code class="text-slate-800">.csv</code> o usar los datos de demostración claramente identificados.
+          </p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+        <button type="button" id="btnCloseGuideFooter" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN Y CONSTANTES DEL DOMINIO (CIBEM / VETERINARIA)
+    // =========================================================================
+    const SHAREPOINT_URL =
+      "https://uccl0-my.sharepoint.com/:x:/g/personal/vet_cibem_uc_cl/IQCIg1XeLnUGS7LAu_o-BuPzAX1FMyq86i_X0CAfoNPpXp4?email=patricio.espinoza%40ug.uchile.cl&e=ACpU1B";
+
+    const DEFAULT_JSON_ENDPOINT = "./pedidos.json";
+
+    const STORAGE_KEYS = {
+      jsonUrl: "cibem_pedidos_json_url_v1",
+      pollInterval: "cibem_pedidos_poll_interval_v1",
+      viewMode: "cibem_pedidos_view_mode_v1"
+    };
+
+    // Estados permitidos y visibles por defecto en el tablero
+    const ALLOWED_STATUSES = [
+      "RESERVAR EN SALA",
+      "RESERVADO",
+      "CRUZA REALIZADA",
+      "PROGRAMAR CRUZA"
+    ];
+
+    // Datos de demostración claramente marcados cuando no se carga pedidos.json ni archivo local
+    const SAMPLE_ORDERS = [
+      {
+        id: "sample-1",
+        codigo: "PED-2026-001",
+        investigador: "Dra. Carolina Muñoz",
+        proyecto: "FONDECYT Regular 1240519",
+        especie: "Ratón",
+        cepa: "C57BL/6J",
+        cantidad: 20,
+        sexo: "Machos · 7 sem",
+        sala: "Sala Barrera 01",
+        estado: "RESERVAR EN SALA",
+        fechaSolicitud: "2026-11-26",
+        fechaCruza: "",
+        observaciones: "Requiere reserva previa de rack ventilado en sala limpia.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-2",
+        codigo: "PED-2026-002",
+        investigador: "Dr. Matías Lagos",
+        proyecto: "ANID Proyecto Basal",
+        especie: "Ratón",
+        cepa: "BALB/cAnN",
+        cantidad: 16,
+        sexo: "Hembras · 8 sem",
+        sala: "Sala 03",
+        estado: "RESERVADO",
+        fechaSolicitud: "2026-11-27",
+        fechaCruza: "",
+        observaciones: "Cupo confirmado con veterinaria de turno; ingreso programado lunes.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-3",
+        codigo: "PED-2026-003",
+        investigador: "Dra. Francisca Jorquera",
+        proyecto: "CIBEM Línea Neurobiología",
+        especie: "Ratón",
+        cepa: "Tg(Thy1-YFP)",
+        cantidad: 12,
+        sexo: "Parejas cruza · 10 sem",
+        sala: "Sala Cruzas A",
+        estado: "CRUZA REALIZADA",
+        fechaSolicitud: "2026-11-22",
+        fechaCruza: "2026-11-28",
+        observaciones: "Tapón vaginal verificado en 9 hembras; control de gestación en día 10.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-4",
+        codigo: "PED-2026-004",
+        investigador: "Dr. Rodrigo Sepúlveda",
+        proyecto: "FONDECYT Iniciación 1125084",
+        especie: "Ratón",
+        cepa: "NOD.Cg-Prkdcscid",
+        cantidad: 10,
+        sexo: "6H / 4M · 9 sem",
+        sala: "Sala SPF 02",
+        estado: "PROGRAMAR CRUZA",
+        fechaSolicitud: "2026-11-29",
+        fechaCruza: "2026-12-06",
+        observaciones: "Esperando validación de genotipo y disponibilidad de jaulas de cruza.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-5",
+        codigo: "PED-2026-005",
+        investigador: "Dra. Daniela Aravena",
+        proyecto: "Proyecto Interno Veterinaria",
+        especie: "Rata",
+        cepa: "Sprague Dawley",
+        cantidad: 8,
+        sexo: "Machos · 220-250 g",
+        sala: "Sala Ratas 01",
+        estado: "RESERVAR EN SALA",
+        fechaSolicitud: "2026-12-01",
+        fechaCruza: "",
+        observaciones: "Solicitada evaluación de espacio disponible para protocolo metabólico.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-6",
+        codigo: "PED-2026-006",
+        investigador: "Dr. Felipe Contreras",
+        proyecto: "FONDECYT Regular 1230912",
+        especie: "Ratón",
+        cepa: "C57BL/6N",
+        cantidad: 18,
+        sexo: "Hembras · 6 sem",
+        sala: "Sala Barrera 04",
+        estado: "CRUZA REALIZADA",
+        fechaSolicitud: "2026-11-20",
+        fechaCruza: "2026-11-25",
+        observaciones: "Cruza efectuada; seguimiento de peso corporal y bienestar diario.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-7",
+        codigo: "PED-2026-007",
+        investigador: "Dra. Constanza Valdivia",
+        proyecto: "CIBEM Inmunología",
+        especie: "Ratón",
+        cepa: "Rag1-/-",
+        cantidad: 14,
+        sexo: "8H / 6M · 8 sem",
+        sala: "Sala Cruzas B",
+        estado: "PROGRAMAR CRUZA",
+        fechaSolicitud: "2026-12-02",
+        fechaCruza: "2026-12-08",
+        observaciones: "Coordinar fecha de cruza según recambio de filtros HEPA.",
+        extraFields: {},
+        isSample: true
+      },
+      {
+        id: "sample-8",
+        codigo: "PED-2026-008",
+        investigador: "Dr. Esteban Pardo",
+        proyecto: "Proyecto Colaborativo UC",
+        especie: "Ratón",
+        cepa: "CD-1 (ICR)",
+        cantidad: 30,
+        sexo: "Machos · 5 sem",
+        sala: "Sala 05",
+        estado: "RESERVADO",
+        fechaSolicitud: "2026-11-30",
+        fechaCruza: "",
+        observaciones: "Reservado para ensayo de toxicidad aguda; documentación ética al día.",
+        extraFields: {},
+        isSample: true
+      }
+    ];
+
+    function loadSavedPreference(key, fallbackValue) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null && val !== "" ? val : fallbackValue;
+      } catch (_err) {
+        return fallbackValue;
+      }
+    }
+
+    function savePreference(key, value) {
+      try {
+        window.localStorage.setItem(key, String(value));
+      } catch (_err) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    }
+
+    // =========================================================================
+    // ESTADO REACTIVO DE LA APLICACIÓN
+    // =========================================================================
+    const initialJsonUrl = loadSavedPreference(STORAGE_KEYS.jsonUrl, DEFAULT_JSON_ENDPOINT);
+    const initialPollSeconds = Number(loadSavedPreference(STORAGE_KEYS.pollInterval, "30")) || 0;
+    const initialViewMode = loadSavedPreference(STORAGE_KEYS.viewMode, "table");
+
+    const state = {
+      orders: SAMPLE_ORDERS.map((o) => ({ ...o })),
+      ignoredCount: 0,
+      selectedStatus: "ALL",
+      selectedSpecies: "ALL",
+      selectedRoom: "ALL",
+      searchQuery: "",
+      sortKey: null,
+      sortDirection: "asc",
+      viewMode: initialViewMode === "cards" ? "cards" : "table",
+      sourceLabel: "Datos de demostración",
+      isUsingSampleData: true,
+      connectionState: "demo", // "connected" | "demo" | "error"
+      lastUpdated: new Date(),
+      lastDatasetSignature: "",
+      remoteUrl: initialJsonUrl,
+      autoSyncSeconds: initialPollSeconds,
+      autoSyncTimerId: null,
+      countdownTimerId: null,
+      secondsRemaining: 0
+    };
+
+    // =========================================================================
+    // UTILIDADES DE NORMALIZACIÓN Y PARSEO
+    // =========================================================================
+
+    function normalizeText(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizeOrderStatus(rawStatus) {
+      if (!rawStatus) return null;
+      const cleaned = normalizeText(rawStatus).toUpperCase();
+
+      if (ALLOWED_STATUSES.includes(cleaned)) {
+        return cleaned;
+      }
+
+      if (cleaned.includes("RESERVAR") && cleaned.includes("SALA")) {
+        return "RESERVAR EN SALA";
+      }
+      if (cleaned === "RESERVADO" || cleaned === "RESERVADOS") {
+        return "RESERVADO";
+      }
+      if (cleaned.includes("CRUZA") && (cleaned.includes("REALIZADA") || cleaned.includes("HECHA") || cleaned.includes("LISTA") || cleaned.includes("REALIZADO"))) {
+        return "CRUZA REALIZADA";
+      }
+      if (cleaned.includes("PROGRAMAR") && cleaned.includes("CRUZA")) {
+        return "PROGRAMAR CRUZA";
+      }
+
+      return null;
+    }
+
+    function canonicalizeKey(key) {
+      return normalizeText(key).toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    }
+
+    function pickFieldWithKey(rowObj, aliases, fallback = "") {
+      const normalizedMap = Object.keys(rowObj).reduce((acc, key) => {
+        acc[canonicalizeKey(key)] = { rawKey: key, value: rowObj[key] };
+        return acc;
+      }, {});
+
+      for (const alias of aliases) {
+        const cleanAlias = canonicalizeKey(alias);
+        if (
+          Object.prototype.hasOwnProperty.call(normalizedMap, cleanAlias) &&
+          normalizedMap[cleanAlias].value !== undefined &&
+          normalizedMap[cleanAlias].value !== null &&
+          String(normalizedMap[cleanAlias].value).trim() !== ""
+        ) {
+          return {
+            value: String(normalizedMap[cleanAlias].value).trim(),
+            matchedKey: cleanAlias
+          };
+        }
+      }
+
+      return { value: fallback, matchedKey: null };
+    }
+
+    function pickField(rowObj, aliases, fallback = "") {
+      return pickFieldWithKey(rowObj, aliases, fallback).value;
+    }
+
+    function extractRowsFromPayload(payload) {
+      if (Array.isArray(payload)) {
+        return payload;
+      }
+      if (payload && typeof payload === "object") {
+        if (Array.isArray(payload.value)) return payload.value;
+        if (Array.isArray(payload.pedidos)) return payload.pedidos;
+        if (Array.isArray(payload.data)) return payload.data;
+        if (Array.isArray(payload.items)) return payload.items;
+        if (Array.isArray(payload.rows)) return payload.rows;
+      }
+      throw new Error("El JSON no contiene un arreglo de pedidos ni un envoltorio conocido (value / pedidos / data).");
+    }
+
+    function inferSpeciesFromStrain(cepaText) {
+      const lower = normalizeText(cepaText).toLowerCase();
+      if (!lower || lower === "no especificada") return "No especificada";
+      if (lower.includes("rata") || lower.includes("sprague") || lower.includes("wistar")) {
+        return "Rata";
+      }
+      if (lower.includes("conejo") || lower.includes("new zealand")) {
+        return "Conejo";
+      }
+      if (lower.includes("cobayo") || lower.includes("guinea")) {
+        return "Cobayo";
+      }
+      return "Ratón";
+    }
+
+    function processRawRows(rawRows, sourceName = "Power Automate JSON", isSample = false) {
+      if (!Array.isArray(rawRows) || rawRows.length === 0) {
+        return { validOrders: [], ignoredCount: 0 };
+      }
+
+      const validOrders = [];
+      let ignoredCount = 0;
+
+      const knownAliasKeys = new Set([
+        "estado", "status", "estado_pedido", "estado_del_pedido", "situacion", "fase",
+        "codigo", "código", "id", "n_pedido", "nro_pedido", "folio", "pedido", "numero_pedido",
+        "investigador", "solicitante", "responsable", "pi", "investigador_responsable", "usuario", "nombre_solicitante",
+        "proyecto", "codigo_proyecto", "proyecto_fondecyt", "linea_investigacion", "unidad", "fondos",
+        "especie", "tipo_animal", "animal",
+        "cepa", "linea", "línea", "cepa_linea", "cepa_o_linea", "strain",
+        "cantidad", "n", "numero", "número", "total", "animales", "n_animales", "cantidad_animales",
+        "sexo", "sexo_edad", "edad", "detalles_animales", "sexo_y_edad",
+        "sala", "sala_asignada", "bioterio", "rack", "ubicacion", "ubicación", "sala_bioterio",
+        "fecha_solicitud", "fecha", "fecha_pedido", "created_at", "ingreso", "fecha_ingreso",
+        "fecha_cruza", "cruza", "fecha_programada", "cruza_fecha", "fecha_de_cruza",
+        "observaciones", "observacion", "observación", "notas", "comentario", "comentarios", "obs"
+      ]);
+
+      rawRows.forEach((row, index) => {
+        if (!row || typeof row !== "object") return;
+
+        const rawStatus = pickField(row, [
+          "estado",
+          "status",
+          "estado_pedido",
+          "estado_del_pedido",
+          "situacion",
+          "fase"
+        ]);
+
+        const canonicalStatus = normalizeOrderStatus(rawStatus);
+        if (!canonicalStatus) {
+          const hasAnyContent = Object.values(row).some((v) => String(v ?? "").trim() !== "");
+          if (hasAnyContent) {
+            ignoredCount += 1;
+          }
+          return;
+        }
+
+        const codigo = pickField(row, [
+          "codigo",
+          "código",
+          "id",
+          "n_pedido",
+          "nro_pedido",
+          "folio",
+          "pedido",
+          "numero_pedido"
+        ], `PED-${String(index + 1).padStart(3, "0")}`);
+
+        const investigador = pickField(row, [
+          "investigador",
+          "solicitante",
+          "responsable",
+          "pi",
+          "investigador_responsable",
+          "usuario",
+          "nombre_solicitante"
+        ], "No especificado");
+
+        const proyecto = pickField(row, [
+          "proyecto",
+          "codigo_proyecto",
+          "proyecto_fondecyt",
+          "linea_investigacion",
+          "unidad",
+          "fondos"
+        ], "—");
+
+        const cepa = pickField(row, [
+          "cepa",
+          "linea",
+          "línea",
+          "cepa_linea",
+          "cepa_o_linea",
+          "strain"
+        ], "No especificada");
+
+        const especieRaw = pickField(row, [
+          "especie",
+          "tipo_animal",
+          "animal"
+        ], "");
+        const especie = especieRaw || inferSpeciesFromStrain(cepa);
+
+        const cantidadRaw = pickField(row, [
+          "cantidad",
+          "n",
+          "numero",
+          "número",
+          "total",
+          "animales",
+          "n_animales",
+          "cantidad_animales"
+        ], "1");
+
+        const parsedQty = parseInt(String(cantidadRaw).replace(/[^\d-]/g, ""), 10);
+        const cantidad = Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : 1;
+
+        const sexo = pickField(row, [
+          "sexo",
+          "sexo_edad",
+          "edad",
+          "detalles_animales",
+          "sexo_y_edad"
+        ], "—");
+
+        const sala = pickField(row, [
+          "sala",
+          "sala_asignada",
+          "bioterio",
+          "rack",
+          "ubicacion",
+          "ubicación",
+          "sala_bioterio"
+        ], "Por asignar");
+
+        const fechaSolicitud = pickField(row, [
+          "fecha_solicitud",
+          "fecha",
+          "fecha_pedido",
+          "created_at",
+          "ingreso",
+          "fecha_ingreso"
+        ], new Date().toISOString().slice(0, 10));
+
+        const fechaCruza = pickField(row, [
+          "fecha_cruza",
+          "cruza",
+          "fecha_programada",
+          "cruza_fecha",
+          "fecha_de_cruza"
+        ], "");
+
+        const observaciones = pickField(row, [
+          "observaciones",
+          "observacion",
+          "observación",
+          "notas",
+          "comentario",
+          "comentarios",
+          "obs"
+        ], "");
+
+        // Preservar columnas adicionales no mapeadas
+        const extraFields = {};
+        Object.keys(row).forEach((origKey) => {
+          const canon = canonicalizeKey(origKey);
+          if (!knownAliasKeys.has(canon)) {
+            const val = row[origKey];
+            if (val !== undefined && val !== null && String(val).trim() !== "") {
+              extraFields[origKey] = String(val).trim();
+            }
+          }
+        });
+
+        validOrders.push({
+          id: `${sourceName}-${codigo}-${index}-${Math.random().toString(36).slice(2, 7)}`,
+          codigo,
+          investigador,
+          proyecto,
+          especie,
+          cepa,
+          cantidad,
+          sexo,
+          sala,
+          estado: canonicalStatus,
+          fechaSolicitud,
+          fechaCruza,
+          observaciones,
+          extraFields,
+          isSample
+        });
+      });
+
+      return { validOrders, ignoredCount };
+    }
+
+    function computeDatasetSignature(orders) {
+      return JSON.stringify(
+        orders.map((o) => [
+          o.codigo,
+          o.investigador,
+          o.proyecto,
+          o.especie,
+          o.cepa,
+          o.cantidad,
+          o.sexo,
+          o.sala,
+          o.estado,
+          o.fechaSolicitud,
+          o.fechaCruza,
+          o.observaciones
+        ])
+      );
+    }
+
+    async function parseSpreadsheetFile(file) {
+      if (typeof XLSX === "undefined") {
+        throw new Error("La librería SheetJS (XLSX) no se encuentra disponible.");
+      }
+
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: "array", cellDates: true });
+
+      if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
+        throw new Error("El archivo no contiene hojas de cálculo.");
+      }
+
+      const targetSheetName =
+        workbook.SheetNames.find(
+          (name) => normalizeText(name).toLowerCase() === "pedidos"
+        ) || workbook.SheetNames[0];
+
+      const worksheet = workbook.Sheets[targetSheetName];
+      const rawRows = XLSX.utils.sheet_to_json(worksheet, {
+        defval: "",
+        raw: false
+      });
+
+      return {
+        rawRows,
+        sheetName: targetSheetName,
+        matchedPedidosTab: normalizeText(targetSheetName).toLowerCase() === "pedidos"
+      };
+    }
+
+    function parseDelimitedText(text) {
+      const trimmed = text.trim();
+      if (!trimmed) {
+        throw new Error("El área de texto está vacía.");
+      }
+      const workbook = XLSX.read(trimmed, { type: "string", raw: false });
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      return XLSX.utils.sheet_to_json(firstSheet, { defval: "", raw: false });
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE INTERFAZ (KPIs, FILTROS, TABLA, TARJETAS Y MODALES)
+    // =========================================================================
+
+    function getStatusBadgeClasses(status) {
+      switch (status) {
+        case "RESERVAR EN SALA":
+          return "bg-amber-100 text-amber-900 border border-amber-200";
+        case "RESERVADO":
+          return "bg-sky-100 text-sky-900 border border-sky-200";
+        case "CRUZA REALIZADA":
+          return "bg-emerald-100 text-emerald-900 border border-emerald-200";
+        case "PROGRAMAR CRUZA":
+          return "bg-indigo-100 text-indigo-900 border border-indigo-200";
+        default:
+          return "bg-slate-100 text-slate-800 border border-slate-200";
+      }
+    }
+
+    function populateFacetFilters() {
+      const speciesSelect = document.getElementById("speciesFilterSelect");
+      const roomSelect = document.getElementById("roomFilterSelect");
+
+      const speciesSet = new Set(
+        state.orders.map((o) => o.especie).filter((s) => s && s !== "—")
+      );
+      const roomSet = new Set(
+        state.orders.map((o) => o.sala).filter((r) => r && r !== "—")
+      );
+
+      const currentSpecies = speciesSet.has(state.selectedSpecies) ? state.selectedSpecies : "ALL";
+      state.selectedSpecies = currentSpecies;
+
+      const currentRoom = roomSet.has(state.selectedRoom) ? state.selectedRoom : "ALL";
+      state.selectedRoom = currentRoom;
+
+      speciesSelect.innerHTML =
+        `<option value="ALL">Todas las especies</option>` +
+        Array.from(speciesSet)
+          .sort((a, b) => a.localeCompare(b, "es"))
+          .map((sp) => `<option value="${escapeHtml(sp)}" ${sp === currentSpecies ? "selected" : ""}>${escapeHtml(sp)}</option>`)
+          .join("");
+
+      roomSelect.innerHTML =
+        `<option value="ALL">Todas las salas</option>` +
+        Array.from(roomSet)
+          .sort((a, b) => a.localeCompare(b, "es"))
+          .map((rm) => `<option value="${escapeHtml(rm)}" ${rm === currentRoom ? "selected" : ""}>${escapeHtml(rm)}</option>`)
+          .join("");
+    }
+
+    function getFilteredAndSortedOrders() {
+      const q = normalizeText(state.searchQuery).toLowerCase();
+
+      const filtered = state.orders.filter((order) => {
+        if (!ALLOWED_STATUSES.includes(order.estado)) return false;
+
+        if (state.selectedStatus !== "ALL" && order.estado !== state.selectedStatus) {
+          return false;
+        }
+
+        if (state.selectedSpecies !== "ALL" && order.especie !== state.selectedSpecies) {
+          return false;
+        }
+
+        if (state.selectedRoom !== "ALL" && order.sala !== state.selectedRoom) {
+          return false;
+        }
+
+        if (!q) return true;
+
+        const searchable = normalizeText(
+          [
+            order.codigo,
+            order.investigador,
+            order.proyecto,
+            order.especie,
+            order.cepa,
+            order.sala,
+            order.estado,
+            order.fechaCruza,
+            order.observaciones
+          ].join(" ")
+        ).toLowerCase();
+
+        return searchable.includes(q);
+      });
+
+      if (!state.sortKey) return filtered;
+
+      const dir = state.sortDirection === "desc" ? -1 : 1;
+      return [...filtered].sort((a, b) => {
+        if (state.sortKey === "estado") {
+          const rankA = ALLOWED_STATUSES.indexOf(a.estado);
+          const rankB = ALLOWED_STATUSES.indexOf(b.estado);
+          return (rankA - rankB) * dir;
+        }
+
+        const valA = normalizeText(a[state.sortKey] ?? "").toLowerCase();
+        const valB = normalizeText(b[state.sortKey] ?? "").toLowerCase();
+        return valA.localeCompare(valB, "es", { numeric: true }) * dir;
+      });
+    }
+
+    function renderKPIs() {
+      const total = state.orders.length;
+      const reservarSala = state.orders.filter((o) => o.estado === "RESERVAR EN SALA").length;
+      const reservado = state.orders.filter((o) => o.estado === "RESERVADO").length;
+      const cruzaRealizada = state.orders.filter((o) => o.estado === "CRUZA REALIZADA").length;
+      const programarCruza = state.orders.filter((o) => o.estado === "PROGRAMAR CRUZA").length;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiReservarSala").textContent = reservarSala;
+      document.getElementById("kpiReservado").textContent = reservado;
+      document.getElementById("kpiCruzaRealizada").textContent = cruzaRealizada;
+      document.getElementById("kpiProgramarCruza").textContent = programarCruza;
+
+      document.querySelectorAll(".kpi-card").forEach((card) => {
+        const cardStatus = card.getAttribute("data-filter-status");
+        if (cardStatus === state.selectedStatus) {
+          card.classList.remove("border-slate-200");
+          card.classList.add("border-teal-600", "ring-2", "ring-teal-600/15");
+        } else {
+          card.classList.remove("border-teal-600", "ring-2", "ring-teal-600/15");
+          card.classList.add("border-slate-200");
+        }
+      });
+    }
+
+    function renderFilterChips() {
+      const hasActiveFilter =
+        state.selectedStatus !== "ALL" ||
+        state.selectedSpecies !== "ALL" ||
+        state.selectedRoom !== "ALL" ||
+        state.searchQuery.trim() !== "";
+      const resetBtn = document.getElementById("btnResetFilters");
+      resetBtn.classList.toggle("hidden", !hasActiveFilter);
+
+      document.querySelectorAll(".status-chip").forEach((chip) => {
+        const chipStatus = chip.getAttribute("data-chip-status");
+        const isActive = chipStatus === state.selectedStatus;
+
+        chip.className = "status-chip px-3 py-1.5 rounded-full text-xs font-semibold transition";
+        if (chipStatus === "ALL") {
+          chip.className += isActive
+            ? " bg-teal-700 text-white shadow-sm"
+            : " bg-slate-100 text-slate-700 hover:bg-slate-200";
+        } else if (chipStatus === "RESERVAR EN SALA") {
+          chip.className += isActive
+            ? " bg-amber-600 text-white shadow-sm"
+            : " bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100";
+        } else if (chipStatus === "RESERVADO") {
+          chip.className += isActive
+            ? " bg-sky-600 text-white shadow-sm"
+            : " bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100";
+        } else if (chipStatus === "CRUZA REALIZADA") {
+          chip.className += isActive
+            ? " bg-emerald-600 text-white shadow-sm"
+            : " bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100";
+        } else if (chipStatus === "PROGRAMAR CRUZA") {
+          chip.className += isActive
+            ? " bg-indigo-600 text-white shadow-sm"
+            : " bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100";
+        }
+      });
+    }
+
+    function updateSortIndicators() {
+      document.querySelectorAll(".sort-btn").forEach((btn) => {
+        const key = btn.getAttribute("data-sort-key");
+        const indicator = btn.querySelector(".sort-indicator");
+        if (!indicator) return;
+        if (state.sortKey === key) {
+          indicator.textContent = state.sortDirection === "asc" ? "↑" : "↓";
+          indicator.className = "sort-indicator text-teal-700 font-bold";
+        } else {
+          indicator.textContent = "↕";
+          indicator.className = "sort-indicator text-slate-400";
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderOrdersList() {
+      updateSortIndicators();
+      const filtered = getFilteredAndSortedOrders();
+      const countLabel = document.getElementById("resultsCountLabel");
+      countLabel.textContent = `Mostrando ${filtered.length} de ${state.orders.length} pedidos activos`;
+
+      const emptyBox = document.getElementById("emptyStateBox");
+      const tableContainer = document.getElementById("tableViewContainer");
+      const cardsContainer = document.getElementById("cardsViewContainer");
+
+      if (filtered.length === 0) {
+        emptyBox.classList.remove("hidden");
+        tableContainer.classList.add("hidden");
+        cardsContainer.classList.add("hidden");
+        cardsContainer.classList.remove("grid");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+
+      if (state.viewMode === "table") {
+        tableContainer.classList.remove("hidden");
+        cardsContainer.classList.add("hidden");
+        cardsContainer.classList.remove("grid");
+        document.getElementById("btnViewTable").className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        document.getElementById("btnViewCards").className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+
+        const tbody = document.getElementById("ordersTableBody");
+        tbody.innerHTML = filtered
+          .map((order) => {
+            const originBadge = order.isSample
+              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">Demostración</span>`
+              : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">En vivo / JSON</span>`;
+
+            const cruzaSubline = order.fechaCruza
+              ? `<div class="text-[11px] text-indigo-700 font-medium">Cruza: ${escapeHtml(order.fechaCruza)}</div>`
+              : "";
+
+            return `
+              <tr class="hover:bg-slate-50/90 transition">
+                <td class="px-4 py-3.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-900">
+                  ${escapeHtml(order.codigo)}
+                </td>
+                <td class="px-4 py-3.5">
+                  <div class="font-medium text-slate-900">${escapeHtml(order.investigador)}</div>
+                  <div class="text-xs text-slate-500 truncate max-w-[220px]">${escapeHtml(order.proyecto)}</div>
+                </td>
+                <td class="px-4 py-3.5">
+                  <div class="font-medium text-slate-800">${escapeHtml(order.especie)} · ${escapeHtml(order.cepa)}</div>
+                  <div class="text-xs text-slate-500">${order.cantidad} animales · ${escapeHtml(order.sexo)}</div>
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-slate-700 font-medium">
+                  ${escapeHtml(order.sala)}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
+                    ${escapeHtml(order.estado)}
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-xs text-slate-600">
+                  <div>${escapeHtml(order.fechaSolicitud)}</div>
+                  ${cruzaSubline}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  ${originBadge}
+                </td>
+                <td class="px-4 py-3.5 whitespace-nowrap text-right">
+                  <button
+                    type="button"
+                    data-detail-id="${escapeHtml(order.id)}"
+                    class="btn-open-detail inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-700 text-slate-700 hover:text-white transition"
+                  >
+                    Ver detalle
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      } else {
+        tableContainer.classList.add("hidden");
+        cardsContainer.classList.remove("hidden");
+        cardsContainer.classList.add("grid");
+        document.getElementById("btnViewCards").className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        document.getElementById("btnViewTable").className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+
+        cardsContainer.innerHTML = filtered
+          .map((order) => {
+            const originBadge = order.isSample
+              ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">Demostración</span>`
+              : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">En vivo / JSON</span>`;
+
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg">
+                      ${escapeHtml(order.codigo)}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                      ${originBadge}
+                    </div>
+                  </div>
+
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)} mb-3">
+                    ${escapeHtml(order.estado)}
+                  </span>
+
+                  <h3 class="text-sm font-bold text-slate-900">${escapeHtml(order.investigador)}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(order.proyecto)}</p>
+
+                  <dl class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <dt class="text-slate-400">Especie / Cepa</dt>
+                      <dd class="font-semibold text-slate-800">${escapeHtml(order.especie)} · ${escapeHtml(order.cepa)}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-400">Cantidad</dt>
+                      <dd class="font-semibold text-slate-800">${order.cantidad} (${escapeHtml(order.sexo)})</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-400">Sala</dt>
+                      <dd class="font-medium text-slate-700">${escapeHtml(order.sala)}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-400">Solicitud${order.fechaCruza ? " / Cruza" : ""}</dt>
+                      <dd class="font-medium text-slate-700">${escapeHtml(order.fechaSolicitud)}${order.fechaCruza ? ` · ${escapeHtml(order.fechaCruza)}` : ""}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between border-t border-slate-100">
+                  <span class="text-[11px] text-slate-400 truncate max-w-[180px]">
+                    ${escapeHtml(order.observaciones || "Sin observaciones")}
+                  </span>
+                  <button
+                    type="button"
+                    data-detail-id="${escapeHtml(order.id)}"
+                    class="btn-open-detail px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 hover:bg-teal-700 text-teal-800 hover:text-white transition"
+                  >
+                    Detalle
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      document.querySelectorAll(".btn-open-detail").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const orderId = btn.getAttribute("data-detail-id");
+          openDetailModal(orderId);
+        });
+      });
+    }
+
+    function renderSyncHeader() {
+      const badge = document.getElementById("dataSourceBadge");
+      const dot = document.getElementById("connectionDot");
+
+      if (state.connectionState === "connected" && !state.isUsingSampleData) {
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span>${escapeHtml(state.sourceLabel)}`;
+        dot.className = "w-2 h-2 rounded-full bg-emerald-600";
+      } else if (state.connectionState === "error") {
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900 border border-amber-300";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600"></span>${escapeHtml(state.sourceLabel)}`;
+        dot.className = "w-2 h-2 rounded-full bg-amber-600";
+      } else {
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span>${escapeHtml(state.sourceLabel)}`;
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+      }
+
+      document.getElementById("connectionStatusText").textContent = state.sourceLabel;
+
+      const hintEl = document.getElementById("activeJsonPathHint");
+      if (hintEl) {
+        hintEl.textContent = state.remoteUrl || DEFAULT_JSON_ENDPOINT;
+      }
+
+      const formattedTime = state.lastUpdated
+        ? state.lastUpdated.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
+          " · " +
+          state.lastUpdated.toLocaleDateString("es-CL")
+        : "—";
+      document.getElementById("lastUpdatedLabel").textContent = formattedTime;
+
+      const autoLabel = document.getElementById("autoSyncStatusLabel");
+      const countdownEl = document.getElementById("countdownLabel");
+      if (state.autoSyncSeconds > 0) {
+        autoLabel.textContent = `Cada ${state.autoSyncSeconds}s`;
+        countdownEl.textContent = `(próxima en ${state.secondsRemaining}s)`;
+      } else {
+        autoLabel.textContent = "Desactivada";
+        countdownEl.textContent = "";
+      }
+
+      const ignoredBadge = document.getElementById("ignoredRowsBadge");
+      ignoredBadge.textContent =
+        state.ignoredCount > 0
+          ? `${state.ignoredCount} registro(s) omitido(s) por estado distinto a los 4 monitoreados`
+          : "";
+    }
+
+    function renderAll() {
+      populateFacetFilters();
+      renderKPIs();
+      renderFilterChips();
+      renderOrdersList();
+      renderSyncHeader();
+    }
+
+    // =========================================================================
+    // NOTIFICACIONES TOAST Y AVISO DE CAMBIOS (SIN ALERT)
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+
+      const styles = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        info: "bg-slate-900 text-white border-slate-700"
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition transform duration-200 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" class="text-white/70 hover:text-white text-xs font-bold" aria-label="Cerrar notificación">✕</button>
+      `;
+
+      const closeBtn = toast.querySelector("button");
+      closeBtn.addEventListener("click", () => toast.remove());
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4200);
+    }
+
+    function showChangeBanner(message) {
+      const banner = document.getElementById("changeBanner");
+      const textEl = document.getElementById("changeBannerText");
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function hideChangeBanner() {
+      document.getElementById("changeBanner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN, CARGA DE ARCHIVOS Y AUTO-ACTUALIZACIÓN
+    // =========================================================================
+
+    function buildCacheBustedUrl(url) {
+      const separator = url.includes("?") ? "&" : "?";
+      return `${url}${separator}t=${Date.now()}`;
+    }
+
+    function applyOrdersDataset(validOrders, ignoredCount, sourceLabel, options = {}) {
+      const {
+        isSample = false,
+        connectionState = isSample ? "demo" : "connected",
+        detectChanges = false
+      } = options;
+
+      const prevOrders = state.orders;
+      const prevSignature = state.lastDatasetSignature;
+      const nextSignature = computeDatasetSignature(validOrders);
+
+      const hasChanged =
+        detectChanges &&
+        !state.isUsingSampleData &&
+        prevSignature !== "" &&
+        prevSignature !== nextSignature;
+
+      let diffMessage = "";
+      if (hasChanged) {
+        const prevCodes = new Set(prevOrders.map((o) => o.codigo));
+        const newOrders = validOrders.filter((o) => !prevCodes.has(o.codigo));
+        if (newOrders.length > 0) {
+          const sampleCodes = newOrders.slice(0, 3).map((o) => o.codigo).join(", ");
+          diffMessage = `Se detectaron ${newOrders.length} pedido(s) nuevo(s) (${sampleCodes}) y actualización en pedidos.json.`;
+        } else {
+          diffMessage = `Se detectaron cambios de estado o datos (${validOrders.length} pedidos activos).`;
+        }
+      }
+
+      state.orders = validOrders;
+      state.ignoredCount = ignoredCount;
+      state.sourceLabel = sourceLabel;
+      state.isUsingSampleData = isSample;
+      state.connectionState = connectionState;
+      state.lastDatasetSignature = nextSignature;
+      state.lastUpdated = new Date();
+
+      renderAll();
+
+      if (hasChanged && diffMessage) {
+        showChangeBanner(diffMessage);
+        showToast(diffMessage, "success");
+      }
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      document.getElementById("selectedFileName").textContent = `Archivo: ${file.name}`;
+
+      try {
+        const lowerName = file.name.toLowerCase();
+        if (lowerName.endsWith(".json")) {
+          const textContent = await file.text();
+          const parsedJson = JSON.parse(textContent);
+          const rows = extractRowsFromPayload(parsedJson);
+          const { validOrders, ignoredCount } = processRawRows(rows, file.name, false);
+          applyOrdersDataset(validOrders, ignoredCount, `JSON local: ${file.name}`, {
+            isSample: false,
+            connectionState: "connected",
+            detectChanges: false
+          });
+          showToast(`Cargados ${validOrders.length} pedidos activos desde ${file.name}.`, "success");
+          return;
+        }
+
+        const { rawRows, sheetName, matchedPedidosTab } = await parseSpreadsheetFile(file);
+        const { validOrders, ignoredCount } = processRawRows(rawRows, file.name, false);
+
+        const tabNote = matchedPedidosTab
+          ? `pestaña "pedidos"`
+          : `pestaña "${sheetName}" (no se encontró "pedidos")`;
+
+        applyOrdersDataset(
+          validOrders,
+          ignoredCount,
+          `Archivo: ${file.name} (${tabNote})`,
+          { isSample: false, connectionState: "connected", detectChanges: false }
+        );
+
+        showToast(
+          `Cargados ${validOrders.length} pedidos activos desde ${tabNote}.`,
+          "success"
+        );
+      } catch (err) {
+        console.error("Error al leer planilla/JSON:", err);
+        showToast(`No se pudo leer el archivo: ${err.message}`, "error");
+      }
+    }
+
+    function handlePastedTextImport() {
+      const text = document.getElementById("pasteDataTextarea").value.trim();
+      try {
+        let rawRows = [];
+        if (text.startsWith("[") || text.startsWith("{")) {
+          const parsed = JSON.parse(text);
+          rawRows = extractRowsFromPayload(parsed);
+        } else {
+          rawRows = parseDelimitedText(text);
+        }
+
+        const { validOrders, ignoredCount } = processRawRows(rawRows, "Pegado manual", false);
+        applyOrdersDataset(validOrders, ignoredCount, "Datos pegados (JSON/CSV)", {
+          isSample: false,
+          connectionState: "connected",
+          detectChanges: false
+        });
+        showToast(`Importados ${validOrders.length} pedidos activos desde texto pegado.`, "success");
+      } catch (err) {
+        console.error("Error al parsear texto pegado:", err);
+        showToast(`Error al procesar texto: ${err.message}`, "error");
+      }
+    }
+
+    async function fetchRemoteSource(url, { silentOnInitialFailure = false, isPolling = false } = {}) {
+      const cleanUrl = (url || "").trim() || DEFAULT_JSON_ENDPOINT;
+      state.remoteUrl = cleanUrl;
+      savePreference(STORAGE_KEYS.jsonUrl, cleanUrl);
+      document.getElementById("remoteUrlInput").value = cleanUrl;
+
+      const syncIcon = document.getElementById("syncIcon");
+      syncIcon.classList.add("animate-spin");
+
+      try {
+        const bustedUrl = buildCacheBustedUrl(cleanUrl);
+        const response = await fetch(bustedUrl, {
+          cache: "no-store",
+          headers: {
+            "Pragma": "no-cache",
+            "Cache-Control": "no-cache"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} al consultar ${cleanUrl}`);
+        }
+
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        const rawText = await response.text();
+
+        let rows = [];
+        const looksLikeJson =
+          contentType.includes("application/json") ||
+          cleanUrl.toLowerCase().includes(".json") ||
+          rawText.trim().startsWith("[") ||
+          rawText.trim().startsWith("{");
+
+        if (looksLikeJson) {
+          const parsedJson = JSON.parse(rawText);
+          rows = extractRowsFromPayload(parsedJson);
+        } else {
+          rows = parseDelimitedText(rawText);
+        }
+
+        const { validOrders, ignoredCount } = processRawRows(rows, "Power Automate JSON", false);
+        applyOrdersDataset(validOrders, ignoredCount, "Power Automate (pedidos.json)", {
+          isSample: false,
+          connectionState: "connected",
+          detectChanges: isPolling || !state.isUsingSampleData
+        });
+
+        if (!isPolling) {
+          showToast(`Sincronizado ${cleanUrl}: ${validOrders.length} pedidos activos.`, "success");
+        }
+      } catch (err) {
+        console.warn("Sincronización JSON pendiente o no disponible:", err.message);
+
+        if (silentOnInitialFailure && state.isUsingSampleData) {
+          state.connectionState = "demo";
+          state.sourceLabel = "Datos de demostración (pedidos.json no encontrado)";
+          state.lastUpdated = new Date();
+          renderSyncHeader();
+        } else if (!isPolling) {
+          if (state.isUsingSampleData) {
+            state.connectionState = "error";
+            state.sourceLabel = "Sin conexión a pedidos.json (mostrando demostración)";
+            state.lastUpdated = new Date();
+            renderSyncHeader();
+          }
+          showToast(
+            `No se pudo leer ${cleanUrl}: ${err.message}. Puedes usar respaldo manual o revisar la URL.`,
+            "error"
+          );
+        }
+      } finally {
+        syncIcon.classList.remove("animate-spin");
+      }
+    }
+
+    function triggerManualSync() {
+      const syncIcon = document.getElementById("syncIcon");
+      syncIcon.classList.add("animate-spin");
+      setTimeout(() => {
+        syncIcon.classList.remove("animate-spin");
+      }, 450);
+
+      const urlVal = document.getElementById("remoteUrlInput").value.trim() || state.remoteUrl || DEFAULT_JSON_ENDPOINT;
+      fetchRemoteSource(urlVal, { silentOnInitialFailure: false, isPolling: false });
+    }
+
+    function configureAutoSync(seconds) {
+      if (state.autoSyncTimerId) {
+        clearInterval(state.autoSyncTimerId);
+        state.autoSyncTimerId = null;
+      }
+      if (state.countdownTimerId) {
+        clearInterval(state.countdownTimerId);
+        state.countdownTimerId = null;
+      }
+
+      const parsedSec = Number(seconds) || 0;
+      state.autoSyncSeconds = parsedSec;
+      savePreference(STORAGE_KEYS.pollInterval, parsedSec);
+
+      const selectEl = document.getElementById("autoSyncIntervalSelect");
+      if (selectEl && String(selectEl.value) !== String(parsedSec)) {
+        selectEl.value = String(parsedSec);
+      }
+
+      if (state.autoSyncSeconds > 0) {
+        state.secondsRemaining = state.autoSyncSeconds;
+
+        state.countdownTimerId = setInterval(() => {
+          state.secondsRemaining = Math.max(0, state.secondsRemaining - 1);
+          renderSyncHeader();
+        }, 1000);
+
+        state.autoSyncTimerId = setInterval(() => {
+          state.secondsRemaining = state.autoSyncSeconds;
+          const urlVal = state.remoteUrl || DEFAULT_JSON_ENDPOINT;
+          fetchRemoteSource(urlVal, { silentOnInitialFailure: true, isPolling: true });
+        }, state.autoSyncSeconds * 1000);
+      } else {
+        state.secondsRemaining = 0;
+      }
+
+      renderSyncHeader();
+    }
+
+    // =========================================================================
+    // MODALES (DETALLE, SIMULAR/AGREGAR PEDIDO, GUÍA SHAREPOINT)
+    // =========================================================================
+
+    function openDetailModal(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+
+      document.getElementById("detailCodeBadge").textContent = order.codigo;
+      document.getElementById("detailModalTitle").textContent = `${order.investigador} — ${order.especie} · ${order.cepa}`;
+
+      const extraEntries = Object.entries(order.extraFields || {});
+      const extraBlock =
+        extraEntries.length > 0
+          ? `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Columnas adicionales de planilla</span>
+              <dl class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                ${extraEntries
+                  .map(
+                    ([k, v]) => `
+                  <div>
+                    <dt class="text-slate-400">${escapeHtml(k)}</dt>
+                    <dd class="font-medium text-slate-800">${escapeHtml(v)}</dd>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </dl>
+            </div>
+          `
+          : "";
+
+      const body = document.getElementById("detailModalBody");
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeClasses(order.estado)}">
+            ${escapeHtml(order.estado)}
+          </span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+            ${order.isSample ? "Registro de demostración" : "Registro en vivo / cargado"}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Proyecto</span>
+            <p class="font-medium text-slate-800 mt-0.5">${escapeHtml(order.proyecto)}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Sala</span>
+            <p class="font-medium text-slate-800 mt-0.5">${escapeHtml(order.sala)}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Cantidad y sexo</span>
+            <p class="font-medium text-slate-800 mt-0.5">${order.cantidad} animales · ${escapeHtml(order.sexo)}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Fecha solicitud${order.fechaCruza ? " / Cruza" : ""}</span>
+            <p class="font-medium text-slate-800 mt-0.5">${escapeHtml(order.fechaSolicitud)}${order.fechaCruza ? ` · Cruza: ${escapeHtml(order.fechaCruza)}` : ""}</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Observaciones</span>
+          <p class="text-slate-700 mt-1 whitespace-pre-line">${escapeHtml(order.observaciones || "Sin observaciones registradas.")}</p>
+        </div>
+
+        ${extraBlock}
+      `;
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openAddOrderModal() {
+      const nextNum = state.orders.length + 1;
+      document.getElementById("inputCodigo").value = `PED-2026-${String(nextNum).padStart(3, "0")}`;
+      document.getElementById("inputFecha").value = new Date().toISOString().slice(0, 10);
+
+      const modal = document.getElementById("addOrderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAddOrderModal() {
+      const modal = document.getElementById("addOrderModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openGuideModal() {
+      const modal = document.getElementById("guideModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById("guideModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // COPIAR ENLACE DE SHAREPOINT (COMPATIBLE CON IFRAME)
+    // =========================================================================
+    function copySharePointLink() {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = SHAREPOINT_URL;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        const ok = document.execCommand("copy");
+        if (ok) {
+          showToast("Enlace de la planilla SharePoint copiado al portapapeles.", "success");
+        } else {
+          showToast("No se pudo copiar automáticamente el enlace.", "error");
+        }
+      } catch (err) {
+        showToast("Error al copiar enlace al portapapeles.", "error");
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN Y EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("btnDismissChangeBanner").addEventListener("click", hideChangeBanner);
+
+      document.getElementById("btnCopySharePointUrl").addEventListener("click", copySharePointLink);
+
+      document.getElementById("btnSyncNow").addEventListener("click", triggerManualSync);
+
+      const sourcePanel = document.getElementById("sourcePanel");
+      document.getElementById("btnToggleSourcePanel").addEventListener("click", () => {
+        sourcePanel.classList.toggle("hidden");
+      });
+      document.getElementById("btnCloseSourcePanel").addEventListener("click", () => {
+        sourcePanel.classList.add("hidden");
+      });
+      document.getElementById("btnLoadSampleData").addEventListener("click", () => {
+        applyOrdersDataset(
+          SAMPLE_ORDERS.map((o) => ({ ...o })),
+          0,
+          "Datos de demostración",
+          { isSample: true, connectionState: "demo", detectChanges: false }
+        );
+        showToast("Se restauraron los pedidos de demostración.", "info");
+      });
+
+      document.getElementById("btnResetDefaultJsonPath").addEventListener("click", () => {
+        document.getElementById("remoteUrlInput").value = DEFAULT_JSON_ENDPOINT;
+        fetchRemoteSource(DEFAULT_JSON_ENDPOINT, { silentOnInitialFailure: false, isPolling: false });
+      });
+
+      document.getElementById("fileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          handleFileUpload(file);
+        }
+      });
+
+      document.getElementById("btnImportPastedData").addEventListener("click", handlePastedTextImport);
+      document.getElementById("btnClearPaste").addEventListener("click", () => {
+        document.getElementById("pasteDataTextarea").value = "";
+      });
+
+      document.getElementById("btnFetchRemoteUrl").addEventListener("click", () => {
+        const urlVal = document.getElementById("remoteUrlInput").value;
+        fetchRemoteSource(urlVal, { silentOnInitialFailure: false, isPolling: false });
+      });
+
+      document.getElementById("autoSyncIntervalSelect").addEventListener("change", (e) => {
+        configureAutoSync(e.target.value);
+      });
+
+      document.querySelectorAll(".kpi-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const status = card.getAttribute("data-filter-status");
+          state.selectedStatus = status;
+          renderKPIs();
+          renderFilterChips();
+          renderOrdersList();
+        });
+      });
+
+      document.querySelectorAll(".status-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const status = chip.getAttribute("data-chip-status");
+          state.selectedStatus = status;
+          renderKPIs();
+          renderFilterChips();
+          renderOrdersList();
+        });
+      });
+
+      document.getElementById("speciesFilterSelect").addEventListener("change", (e) => {
+        state.selectedSpecies = e.target.value;
+        renderFilterChips();
+        renderOrdersList();
+      });
+
+      document.getElementById("roomFilterSelect").addEventListener("change", (e) => {
+        state.selectedRoom = e.target.value;
+        renderFilterChips();
+        renderOrdersList();
+      });
+
+      document.querySelectorAll(".sort-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-sort-key");
+          if (state.sortKey === key) {
+            state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = key;
+            state.sortDirection = "asc";
+          }
+          renderOrdersList();
+        });
+      });
+
+      const resetAllFilters = () => {
+        state.selectedStatus = "ALL";
+        state.selectedSpecies = "ALL";
+        state.selectedRoom = "ALL";
+        state.searchQuery = "";
+        state.sortKey = null;
+        state.sortDirection = "asc";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("speciesFilterSelect").value = "ALL";
+        document.getElementById("roomFilterSelect").value = "ALL";
+        renderKPIs();
+        renderFilterChips();
+        renderOrdersList();
+      };
+      document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
+      document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderFilterChips();
+        renderOrdersList();
+      });
+
+      document.getElementById("btnViewTable").addEventListener("click", () => {
+        state.viewMode = "table";
+        savePreference(STORAGE_KEYS.viewMode, "table");
+        renderOrdersList();
+      });
+      document.getElementById("btnViewCards").addEventListener("click", () => {
+        state.viewMode = "cards";
+        savePreference(STORAGE_KEYS.viewMode, "cards");
+        renderOrdersList();
+      });
+
+      document.getElementById("btnCloseDetailModal").addEventListener("click", closeDetailModal);
+      document.getElementById("btnCloseDetailFooter").addEventListener("click", closeDetailModal);
+      document.getElementById("detailModal").addEventListener("click", (e) => {
+        if (e.target.id === "detailModal") closeDetailModal();
+      });
+
+      document.getElementById("btnOpenAddModal").addEventListener("click", openAddOrderModal);
+      document.getElementById("btnCloseAddModal").addEventListener("click", closeAddOrderModal);
+      document.getElementById("btnCancelAddOrder").addEventListener("click", closeAddOrderModal);
+      document.getElementById("addOrderModal").addEventListener("click", (e) => {
+        if (e.target.id === "addOrderModal") closeAddOrderModal();
+      });
+
+      document.getElementById("addOrderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const estado = normalizeOrderStatus(document.getElementById("inputEstado").value);
+        if (!estado || !ALLOWED_STATUSES.includes(estado)) {
+          showToast("El estado debe ser uno de los 4 estados permitidos.", "error");
+          return;
+        }
+
+        const cepaVal = document.getElementById("inputCepa").value.trim() || "C57BL/6J";
+        const especieVal = document.getElementById("inputEspecie").value.trim() || inferSpeciesFromStrain(cepaVal);
+
+        const newOrder = {
+          id: `local-${Date.now()}`,
+          codigo: document.getElementById("inputCodigo").value.trim() || `PED-${Date.now()}`,
+          investigador: document.getElementById("inputInvestigador").value.trim() || "Investigador",
+          proyecto: document.getElementById("inputProyecto").value.trim() || "—",
+          especie: especieVal,
+          cepa: cepaVal,
+          cantidad: Math.max(1, parseInt(document.getElementById("inputCantidad").value, 10) || 1),
+          sexo: document.getElementById("inputSexo").value.trim() || "—",
+          sala: document.getElementById("inputSala").value.trim() || "Por asignar",
+          estado,
+          fechaSolicitud: document.getElementById("inputFecha").value || new Date().toISOString().slice(0, 10),
+          fechaCruza: document.getElementById("inputFechaCruza").value || "",
+          observaciones: document.getElementById("inputObservaciones").value.trim(),
+          extraFields: {},
+          isSample: false
+        };
+
+        state.orders = [newOrder, ...state.orders];
+        state.isUsingSampleData = false;
+        state.connectionState = "connected";
+        state.sourceLabel = "Datos locales / editados";
+        state.lastDatasetSignature = computeDatasetSignature(state.orders);
+        state.lastUpdated = new Date();
+
+        closeAddOrderModal();
+        document.getElementById("addOrderForm").reset();
+        renderAll();
+        showToast(`Pedido ${newOrder.codigo} agregado con estado ${newOrder.estado}.`, "success");
+      });
+
+      document.getElementById("btnOpenGuideModal").addEventListener("click", openGuideModal);
+      document.getElementById("btnCloseGuideModal").addEventListener("click", closeGuideModal);
+      document.getElementById("btnCloseGuideFooter").addEventListener("click", closeGuideModal);
+      document.getElementById("guideModal").addEventListener("click", (e) => {
+        if (e.target.id === "guideModal") closeGuideModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeAddOrderModal();
+          closeGuideModal();
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("remoteUrlInput").value = state.remoteUrl;
+      bindEvents();
+      renderAll();
+      configureAutoSync(state.autoSyncSeconds);
+      fetchRemoteSource(state.remoteUrl, { silentOnInitialFailure: true, isPolling: false });
+    });
+  </script>
+</body>
+</html>
