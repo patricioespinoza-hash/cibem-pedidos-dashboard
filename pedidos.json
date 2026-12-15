@@ -1,7 +1,7 @@
 [
   {
     "@odata.etag": "",
-    "ItemInternalId": "9d6d6cc7-dd57-4b71-9e74-09777d564c2c",
+    "ItemInternalId": "d6a2ba71-054b-4fa1-882d-836a23eec25f",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "796",
     "NE": "1390",
@@ -20,11 +20,12 @@
     "Hora de Emisión ": "46297.6736792824",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": "1390 Nota de entrega Juan Andrés Orellana Roca 01122026"
+    "Nombre Nota de entrega": "1390 Nota de entrega Juan Andrés Orellana Roca 01122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "d770c65c-f3d5-4e0e-8049-235a281f0a9e",
+    "ItemInternalId": "edb64fed-d20a-421c-9c48-67a5d4ab218a",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "800",
     "NE": "1394",
@@ -43,11 +44,12 @@
     "Hora de Emisión ": "46301.7116400463",
     "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 03-12-2026 COT 800",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el jueves, 3 de diciembre de 2026. La solicitud comprende 14 hembra(s)  Ratón C57BL6/J - 7 semanas de edad, correspondiente a la cotización 800 y a la nota de entrega 1394. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1394 Nota de entrega Juan Andrés Orellana Roca 03122026"
+    "Nombre Nota de entrega": "1394 Nota de entrega Juan Andrés Orellana Roca 03122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "a32d8b6d-7cfa-45f7-8c23-0ca63d619b32",
+    "ItemInternalId": "07c74828-cacc-4b33-9424-9a8a9d62992f",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "800",
     "NE": "1394",
@@ -66,11 +68,12 @@
     "Hora de Emisión ": "46301.7116400463",
     "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 03-12-2026 COT 800",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el jueves, 3 de diciembre de 2026. La solicitud comprende 14 macho(s)  Ratón C57BL6/J - 7 semanas de edad, correspondiente a la cotización 800 y a la nota de entrega 1394. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1394 Nota de entrega Juan Andrés Orellana Roca 03122026"
+    "Nombre Nota de entrega": "1394 Nota de entrega Juan Andrés Orellana Roca 03122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "12611654-6997-46ef-820b-a3381c29e198",
+    "ItemInternalId": "2527a587-16d7-41e1-a764-2f8412f153a3",
     "Solicitante": "176- Felipe Fleiderman",
     "COT": "809",
     "NE": "1369",
@@ -89,11 +92,12 @@
     "Hora de Emisión ": "46317.734878125",
     "Comentario SM": "RESERVA RATA Felipe Fleiderman RETIRA 07-12-2026 COT 809",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Felipe Fleiderman, con fecha de retiro programada para el lunes, 07 de diciembre de 2026. La solicitud comprende 21 macho(s)  Rata Sprague Dawley - 12 semanas de edad, correspondiente a la cotización 809 y a la nota de entrega 1369. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1369 Nota de entrega Felipe Fleiderman 24112026"
+    "Nombre Nota de entrega": "1369 Nota de entrega Felipe Fleiderman 24112026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "a3054d4b-6a98-43db-8ef8-6e1765576de4",
+    "ItemInternalId": "582d23c2-ddc6-47f8-9bfc-16b51e8973a5",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1328",
@@ -112,11 +116,12 @@
     "Hora de Emisión ": "46294.7569813657",
     "Comentario SM": "RESERVA RATA Victor Baeza RETIRA 10-12-2026 COT 796",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Victor Baeza, con fecha de retiro programada para el jueves, 10 de diciembre de 2026. La solicitud comprende 1 macho(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 796 y a la nota de entrega 1328. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "acd93810-b949-49b6-ac7a-81a70c5bcf99",
+    "ItemInternalId": "c93f485a-49b1-4d9a-82e2-549d524a6260",
     "Solicitante": "28 - Claudio Esteban Pérez Leighton/Claudio Esteban Pérez Leighton - Fondecyt regular 1240616 (CEC-CAA: 230609001)",
     "COT": "843",
     "NE": "1496",
@@ -135,11 +140,12 @@
     "Hora de Emisión ": "46365.7459850694",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "af404346-de05-49ff-9e64-0dddcdc65b08",
+    "ItemInternalId": "1f0ef2d9-6cd7-46c6-bcef-97e56dd8e02b",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "804",
     "NE": "1344",
@@ -158,11 +164,12 @@
     "Hora de Emisión ": "46308.6677334491",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "25b18895-1128-4766-9416-8e1c52c8f0cf",
+    "ItemInternalId": "0ad5b462-556a-4a24-95d0-0cd937670708",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "804",
     "NE": "1479",
@@ -181,11 +188,12 @@
     "Hora de Emisión ": "46352.5528314815",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f841be9c-bf7c-4906-8a65-fd2acec72adf",
+    "ItemInternalId": "864ef1f0-5f4a-4896-b064-a02186816296",
     "Solicitante": "21 - Christian Ross/Christian Ross - Toxicología",
     "COT": "820",
     "NE": "1426",
@@ -204,11 +212,12 @@
     "Hora de Emisión ": "46329.7257459491",
     "Comentario SM": "RESERVA RATA Christian Ross RETIRA 14-12-2026 COT 820",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Christian Ross, con fecha de retiro programada para el lunes, 14 de diciembre de 2026. La solicitud comprende 20 hembra(s)  Rata Sprague Dawley - 4 semanas de edad, correspondiente a la cotización 820 y a la nota de entrega 1426. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f2c13ad1-aa30-44c1-8a24-8df810f01e71",
+    "ItemInternalId": "77c8d310-b7ac-4291-ab1a-de9d78cf0dc0",
     "Solicitante": "21 - Christian Ross/Christian Ross - Toxicología",
     "COT": "820",
     "NE": "1426",
@@ -227,11 +236,12 @@
     "Hora de Emisión ": "46329.7260059028",
     "Comentario SM": "RESERVA RATA Christian Ross RETIRA 14-12-2026 COT 820",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Christian Ross, con fecha de retiro programada para el lunes, 14 de diciembre de 2026. La solicitud comprende 20 macho(s)  Rata Sprague Dawley - 4 semanas de edad, correspondiente a la cotización 820 y a la nota de entrega 1426. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "099b2e3c-cae1-41b2-b43f-611f9c583fc7",
+    "ItemInternalId": "a57edb69-014f-4d18-81a9-b51dca065c6c",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1471",
@@ -250,11 +260,12 @@
     "Hora de Emisión ": "46350.5346328704",
     "Comentario SM": "RESERVA RATA Luis Paiva  RETIRA 14-12-2026 COT 837",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Luis Paiva , con fecha de retiro programada para el lunes, 14 de diciembre de 2026. La solicitud comprende 4 hembra(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 837 y a la nota de entrega 1471. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "8cb11204-3ce9-489b-a107-483a1db5687b",
+    "ItemInternalId": "407d73fc-b087-4254-b9a9-71c96c382e8a",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1329",
@@ -273,11 +284,12 @@
     "Hora de Emisión ": "46294.7569813657",
     "Comentario SM": "RESERVA RATA Victor Baeza RETIRA 15-12-2026 COT 796",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Victor Baeza, con fecha de retiro programada para el martes, 15 de diciembre de 2026. La solicitud comprende 1 macho(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 796 y a la nota de entrega 1329. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1329 Nota de entrega Rolando Rebolledo Acevedo 15122026"
+    "Nombre Nota de entrega": "1329 Nota de entrega Rolando Rebolledo Acevedo 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f12fa6ed-d95f-4cfe-90da-6ffc359c3384",
+    "ItemInternalId": "25712dc2-6f5c-49c1-b583-ab7b39ec5d80",
     "Solicitante": "102 - Loni Berkowitz/Loni Berkowitz",
     "COT": "844",
     "NE": "1497",
@@ -296,11 +308,12 @@
     "Hora de Emisión ": "46366.6792704861",
     "Comentario SM": "RESERVA RATON Glenda Cofre RETIRA 15-12-2026 COT 844",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Glenda Cofre, con fecha de retiro programada para el martes, 15 de diciembre de 2026. La solicitud comprende 4 (s)  Raton descarte vivo de cualquier linaje, edad, sexo y peso, disponible para venta en la fecha y hora que CIBEM determine., correspondiente a la cotización 844 y a la nota de entrega 1497. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1497 Nota de entrega Loni Berkowitz 15122026"
+    "Nombre Nota de entrega": "1497 Nota de entrega Loni Berkowitz 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "75634130-2f46-4337-b15d-01a9fe612300",
+    "ItemInternalId": "47453274-21eb-4c98-9b20-52566a4f2d1f",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "845",
     "NE": "1498",
@@ -319,11 +332,12 @@
     "Hora de Emisión ": "46366.7171393519",
     "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 15-12-2026 COT 845",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el martes, 15 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1498. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1498 Nota de entrega Juan Andrés Orellana Roca 15122026"
+    "Nombre Nota de entrega": "1498 Nota de entrega Juan Andrés Orellana Roca 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "eb71eef8-bb6c-4511-823c-b63172f48c42",
+    "ItemInternalId": "66a674d7-6583-43d1-b020-8f24b1f7cb7a",
     "Solicitante": "149 - Felipe Court Goldsmith/Camila Duran - Fondecyt 1231432",
     "COT": "799",
     "NE": "1465",
@@ -342,11 +356,12 @@
     "Hora de Emisión ": "46346.6085666667",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "8e44d8dd-0bbe-4703-82fd-5142a8b5cfaf",
+    "ItemInternalId": "6fc25b46-ea6b-4aa0-8b18-1a8abb391e36",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "845",
     "NE": "1499",
@@ -365,11 +380,12 @@
     "Hora de Emisión ": "46366.7173560185",
     "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 16-12-2026 COT 845",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1499. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1499 Nota de entrega Juan Andrés Orellana Roca 15122026"
+    "Nombre Nota de entrega": "1499 Nota de entrega Juan Andrés Orellana Roca 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "77fbad9c-9855-4613-a4de-d1d8bad5ceb2",
+    "ItemInternalId": "03b399e5-f4fa-43e7-8482-6a28e3698d86",
     "Solicitante": "190- Federico Batiz ",
     "COT": "850",
     "NE": "1502",
@@ -388,11 +404,12 @@
     "Hora de Emisión ": "46367.6877325231",
     "Comentario SM": "RESERVA RATA Soledad Sandoval RETIRA 16-12-2026 COT 850",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Soledad Sandoval, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 10 hembra(s)  Rata Sprague Dawley - 8 semanas de edad, correspondiente a la cotización 850 y a la nota de entrega 1502. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1502 Nota de entrega Federico Batiz  15122026"
+    "Nombre Nota de entrega": "1502 Nota de entrega Federico Batiz  15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "ef217a28-bff3-4641-b0e5-514ed974f9d2",
+    "ItemInternalId": "04500199-9d4e-45bb-aa1c-f9a798f20048",
     "Solicitante": "190- Federico Batiz ",
     "COT": "850",
     "NE": "1503",
@@ -411,11 +428,12 @@
     "Hora de Emisión ": "46367.6879003472",
     "Comentario SM": "RESERVA RATA Soledad Sandoval RETIRA 16-12-2026 COT 850",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Soledad Sandoval, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 4 macho(s)  Rata Sprague Dawley - 8 semanas de edad, correspondiente a la cotización 850 y a la nota de entrega 1503. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1503 Nota de entrega Federico Batiz  15122026"
+    "Nombre Nota de entrega": "1503 Nota de entrega Federico Batiz  15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "6ab7e5a3-c010-4f09-9a5c-513413be1817",
+    "ItemInternalId": "107a32ef-d800-4fe0-992c-1e1dd000c710",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1330",
@@ -434,11 +452,12 @@
     "Hora de Emisión ": "46294.7569813657",
     "Comentario SM": "RESERVA RATA Victor Baeza RETIRA 17-12-2026 COT 796",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Victor Baeza, con fecha de retiro programada para el jueves, 17 de diciembre de 2026. La solicitud comprende 1 macho(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 796 y a la nota de entrega 1330. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1330 Nota de entrega Rolando Rebolledo Acevedo 15122026"
+    "Nombre Nota de entrega": "1330 Nota de entrega Rolando Rebolledo Acevedo 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "60b464fd-3679-4cbc-a9bd-88349608b679",
+    "ItemInternalId": "3460e87a-1b40-42df-8e16-02bcd5d8fb7e",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "845",
     "NE": "1500",
@@ -457,11 +476,12 @@
     "Hora de Emisión ": "46366.71754375",
     "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 17-12-2026 COT 845",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el jueves, 17 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1500. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1500 Nota de entrega Juan Andrés Orellana Roca 15122026"
+    "Nombre Nota de entrega": "1500 Nota de entrega Juan Andrés Orellana Roca 15122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "d7df1682-4352-4c67-b863-dd2126e833be",
+    "ItemInternalId": "290be043-d44c-4073-a666-eba2a63f7974",
     "Solicitante": "149 - Felipe Court Goldsmith/Camila Duran - Fondecyt 1231432",
     "COT": "847",
     "NE": "1501",
@@ -480,11 +500,12 @@
     "Hora de Emisión ": "46367.5364137731",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f4145a62-880a-45f7-9cd7-aca7e5627b5f",
+    "ItemInternalId": "c4e0a896-b13d-46ac-85ac-2a5bb593d194",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1462",
@@ -503,11 +524,12 @@
     "Hora de Emisión ": "46346.4630559028",
     "Comentario SM": "RESERVA RATÓN Ariel Lara Vásquez RETIRA 21-12-2026 COT 835",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Ariel Lara Vásquez, con fecha de retiro programada para el lunes, 21 de diciembre de 2026. La solicitud comprende 12 macho(s)  Ratón C57BL6/J - 10 semanas de edad, correspondiente a la cotización 835 y a la nota de entrega 1462. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "730e9e54-f939-4595-95ea-23f0398ee726",
+    "ItemInternalId": "ac228ea9-cfec-4d59-a384-4e7632e46d02",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1484",
@@ -526,11 +548,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "RESERVA Juan Andrés Orellana Roca RETIRA lunes, 21 de diciembre de 2026 COT 841",
     "Req SM (redactado)": "Estimados, Se reservan los siguientes animales para venta al Dr(a). Juan Andrés Orellana Roca que retira el dia lunes, 21 de diciembre de 2026. Este pedido corresponde a la cotización 841 y a la nota de entrega 1488. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1488 Nota de entrega Juan Andrés Orellana Roca 21122026"
+    "Nombre Nota de entrega": "1488 Nota de entrega Juan Andrés Orellana Roca 21122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "dbd29c4f-9088-4522-8928-979bfdfe6103",
+    "ItemInternalId": "01865ede-28c9-431f-919e-db9163fc6419",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "841",
     "NE": "1488",
@@ -549,11 +572,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "RESERVA Juan Andrés Orellana Roca RETIRA lunes, 21 de diciembre de 2026 COT 841",
     "Req SM (redactado)": "Estimados, Se reservan los siguientes animales para venta al Dr(a). Juan Andrés Orellana Roca que retira el dia lunes, 21 de diciembre de 2026. Este pedido corresponde a la cotización 841 y a la nota de entrega 1489. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1489 Nota de entrega Juan Andrés Orellana Roca 21122026"
+    "Nombre Nota de entrega": "1489 Nota de entrega Juan Andrés Orellana Roca 21122026",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "3a7d9c55-d575-41b4-b2d2-044f078e1a7a",
+    "ItemInternalId": "32e69bd7-5466-486c-96ff-fb7739364c22",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "841",
     "NE": "1489",
@@ -572,11 +596,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "706a7136-9889-41f6-84a3-10e2da24048c",
+    "ItemInternalId": "757f2d1c-cb03-4112-91cf-6185eb283c4c",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1476",
@@ -595,11 +620,12 @@
     "Hora de Emisión ": "46351.7694865741",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "9f7dcc7c-48e6-4b2b-9731-c8d7cc761030",
+    "ItemInternalId": "33069dfc-dbae-4a40-98e9-12f7e70ea02b",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1477",
@@ -618,11 +644,12 @@
     "Hora de Emisión ": "46351.7697145833",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "7457aa63-f936-41f3-b8a5-f3db0f26998c",
+    "ItemInternalId": "42b27ae3-19d6-4785-9170-7c49c0e47611",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1463",
@@ -641,11 +668,12 @@
     "Hora de Emisión ": "46346.4632444444",
     "Comentario SM": "RESERVA RATÓN Ariel Lara Vásquez RETIRA 28-12-2026 COT 835",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Ariel Lara Vásquez, con fecha de retiro programada para el lunes, 28 de diciembre de 2026. La solicitud comprende 12 hembra(s)  Ratón C57BL6/J - 10 semanas de edad, correspondiente a la cotización 835 y a la nota de entrega 1463. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f4befbae-85c9-4034-ab4a-8da4df89e8d8",
+    "ItemInternalId": "716aed7e-2a1c-49e8-adbf-c1fa02d8be6f",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1464",
@@ -664,11 +692,12 @@
     "Hora de Emisión ": "46346.5977091435",
     "Comentario SM": "RESERVA RATA Ariel Lara Vásquez RETIRA 04-01-2027 COT 835",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Ariel Lara Vásquez, con fecha de retiro programada para el lunes, 04 de enero de 2027. La solicitud comprende 4 macho(s)  Rata Sprague Dawley - 10 semanas de edad, correspondiente a la cotización 835 y a la nota de entrega 1464. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "5e44139a-6388-46aa-9b05-3cae23d3640f",
+    "ItemInternalId": "9629459a-37bc-449e-9730-c4edbf392071",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1472",
@@ -687,11 +716,12 @@
     "Hora de Emisión ": "46350.5351553241",
     "Comentario SM": "RESERVA RATA Luis Paiva  RETIRA 04-01-2027 COT 837",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Luis Paiva , con fecha de retiro programada para el lunes, 04 de enero de 2027. La solicitud comprende 4 hembra(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 837 y a la nota de entrega 1472. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "ae1b4145-ed27-4752-ada7-f46bc9f1f85f",
+    "ItemInternalId": "dc8fa740-bb81-46ea-9449-a1d4e95590c5",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1490",
@@ -710,11 +740,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "cc9c8b8f-b59b-40a5-b04b-2619955441af",
+    "ItemInternalId": "53420c5c-be77-4bf4-9ba9-243250236cb8",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "852",
     "NE": "1331",
@@ -733,11 +764,12 @@
     "Hora de Emisión ": "46294.7569813657",
     "Comentario SM": "RESERVA RATA Victor Baeza RETIRA 05-01-2027 COT 796",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Victor Baeza, con fecha de retiro programada para el martes, 5 de enero de 2027. La solicitud comprende 1 macho(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 796 y a la nota de entrega 1331. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "d0bae54e-d64a-446d-8596-bb68bf9ddbcf",
+    "ItemInternalId": "69bce043-b4d6-4111-a494-dc4d8a53108d",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1483",
@@ -756,11 +788,12 @@
     "Hora de Emisión ": "46351.7697145833",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "98578082-65be-4d35-9f8f-30636bd74176",
+    "ItemInternalId": "01154215-4a12-4899-8277-5883ff75072b",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1504",
@@ -779,11 +812,12 @@
     "Hora de Emisión ": "46370.6312799768",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "a6934fcc-99f3-4757-90a0-a8398027e1f4",
+    "ItemInternalId": "b18aa832-6293-4ed3-8d78-a88523745c6a",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "852",
     "NE": "1332",
@@ -802,11 +836,12 @@
     "Hora de Emisión ": "46294.7569813657",
     "Comentario SM": "RESERVA RATA Victor Baeza RETIRA 07-01-2027 COT 796",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Victor Baeza, con fecha de retiro programada para el jueves, 7 de enero de 2027. La solicitud comprende 1 macho(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 796 y a la nota de entrega 1332. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "bae318f9-9db3-4e82-9e9a-0a6c3ca7daf4",
+    "ItemInternalId": "9b618343-9353-42d7-9628-7204f35db868",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1473",
@@ -825,11 +860,12 @@
     "Hora de Emisión ": "46350.5353354167",
     "Comentario SM": "RESERVA RATA Luis Paiva  RETIRA 11-01-2027 COT 837",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Luis Paiva , con fecha de retiro programada para el lunes, 11 de enero de 2027. La solicitud comprende 4 hembra(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 837 y a la nota de entrega 1473. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "34b5c5e2-3b58-4a67-975b-3d436b952266",
+    "ItemInternalId": "c53a56da-42d6-4c45-aee0-016cad5461e2",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1491",
@@ -848,11 +884,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "e5fc552e-e0ee-49d0-9fc4-c56a3d7f0dcb",
+    "ItemInternalId": "06d1fe44-8f4b-450e-bc63-3ea3a2c406d6",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1505",
@@ -871,11 +908,12 @@
     "Hora de Emisión ": "46370.6313777778",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "c1317664-36d0-46a7-bb11-eff3a32480da",
+    "ItemInternalId": "93555c65-a36b-4968-b6ec-6ad292352c13",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1474",
@@ -894,11 +932,12 @@
     "Hora de Emisión ": "46350.5354800926",
     "Comentario SM": "RESERVA RATA Luis Paiva  RETIRA 18-01-2027 COT 837",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Luis Paiva , con fecha de retiro programada para el lunes, 18 de enero de 2027. La solicitud comprende 4 hembra(s)  Rata Sprague Dawley - 6 semanas de edad, correspondiente a la cotización 837 y a la nota de entrega 1474. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "faed0ff0-2cab-4765-be09-c1089a99b0c4",
+    "ItemInternalId": "506d5543-8b9c-4642-9243-05e1390ffbe0",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1492",
@@ -917,11 +956,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "aea758db-483e-48c2-b46c-2008168d5d68",
+    "ItemInternalId": "e7028b64-f916-4362-aa2a-cb7ebd5b9fe4",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1506",
@@ -940,11 +980,12 @@
     "Hora de Emisión ": "46370.631478125",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "fcbf4e53-de94-40a9-a30d-0cbe7e20c92c",
+    "ItemInternalId": "cabe7bfb-565a-4f9d-a114-f056572fd945",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1493",
@@ -963,11 +1004,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "72d4145a-2490-4014-b361-7fab0362a94a",
+    "ItemInternalId": "920a8aa0-2e1f-48ed-a7e8-5e387e3e1e45",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1494",
@@ -986,11 +1028,12 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "8a493dfd-274a-4f16-9206-072b7bedeedc",
+    "ItemInternalId": "45df76b8-fc60-4fef-9a53-2463a4c7bb4c",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1495",
@@ -1009,6 +1052,7 @@
     "Hora de Emisión ": "",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": ""
+    "Nombre Nota de entrega": "",
+    "Cuenta Presupuestaria": ""
   }
 ]
