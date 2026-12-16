@@ -1,7 +1,7 @@
 [
   {
     "@odata.etag": "",
-    "ItemInternalId": "6b95b8f7-4a47-45ae-a258-6410b9068611",
+    "ItemInternalId": "8727aa50-a04b-482a-b6e2-3348a2e84a0c",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "796",
     "NE": "1390",
@@ -25,7 +25,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "4c5d3788-f452-4a4b-8f44-46b924e3777d",
+    "ItemInternalId": "394610ab-5946-48cc-85cb-a2544b33dbfa",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "800",
     "NE": "1394",
@@ -49,7 +49,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "9fa5e79c-a158-4cdc-b391-fddbeb558bfb",
+    "ItemInternalId": "6d73f3e9-e1d2-4590-94d0-2726c89ad485",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "800",
     "NE": "1394",
@@ -73,7 +73,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "d77914ca-e212-4f4e-8b55-cc9a82f77d68",
+    "ItemInternalId": "b2e41394-79ac-4408-bcc5-546c22da50a4",
     "Solicitante": "176- Felipe Fleiderman",
     "COT": "809",
     "NE": "1369",
@@ -97,7 +97,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "55e6cc29-80d7-4590-8540-a32b81533ad3",
+    "ItemInternalId": "0a50a7ef-cc05-4ed5-a1fb-6c617c8dd93a",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1328",
@@ -121,7 +121,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "c203d64c-ae23-488f-b2ae-8f57c54f7b54",
+    "ItemInternalId": "ef707af8-4616-432c-9604-76291e2aa8cb",
     "Solicitante": "28 - Claudio Esteban Pérez Leighton/Claudio Esteban Pérez Leighton - Fondecyt regular 1240616 (CEC-CAA: 230609001)",
     "COT": "843",
     "NE": "1496",
@@ -145,7 +145,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "09e45370-a03e-4847-929f-0a78159f7182",
+    "ItemInternalId": "4b0d419c-f4e4-43c4-9dac-7c79ce9badac",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "804",
     "NE": "1344",
@@ -169,7 +169,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "54a85fd1-56f3-46d4-8f64-20f27aa0df40",
+    "ItemInternalId": "fd340a36-70af-4a3d-a8c2-526bc8ac840d",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "804",
     "NE": "1479",
@@ -193,7 +193,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "283332bf-eb66-48c0-be06-ce00b4ebf420",
+    "ItemInternalId": "afb87e30-42b5-4e12-b73e-48fabf4f59fb",
     "Solicitante": "21 - Christian Ross/Christian Ross - Toxicología",
     "COT": "820",
     "NE": "1426",
@@ -217,7 +217,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "e97460a2-8cc2-43db-b3fb-9ba6cfcd9e64",
+    "ItemInternalId": "5a4a93a5-eb36-4a83-9db4-0ad0a84fcc76",
     "Solicitante": "21 - Christian Ross/Christian Ross - Toxicología",
     "COT": "820",
     "NE": "1426",
@@ -241,7 +241,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "7cb6c2f1-25ad-4097-967b-cc9778d43dff",
+    "ItemInternalId": "f856bbb4-438c-4fdc-bd6b-072730107dd9",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1471",
@@ -265,7 +265,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "5d1a2d3e-81cf-465a-b4c8-c661dde9d4d4",
+    "ItemInternalId": "1e3f6556-27b8-4536-9212-1a20e7e6f928",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1329",
@@ -289,7 +289,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "f2a94070-ca45-4a6f-a1e5-883fc62962a3",
+    "ItemInternalId": "315f3afc-5260-49ca-a960-1e41106a0dd9",
     "Solicitante": "102 - Loni Berkowitz/Loni Berkowitz",
     "COT": "844",
     "NE": "1497",
@@ -313,31 +313,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "30e951a5-81fe-431f-9ca6-7d95f3563d43",
-    "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
-    "COT": "845",
-    "NE": "1498",
-    "ESPECIFICACION": "Ratón C57BL6/J - 11 semanas de edad",
-    "SEXO": "Macho",
-    "CANTIDAD": "1",
-    "EDAD/ESTADIO": "",
-    "PESO": "",
-    "FECHA_RETIRO": "2026-12-15T00:00:00.000Z",
-    "FECHA_CRUZA": "",
-    "ESTADO": "RESERVADO",
-    "VALOR_COTIZADO": "",
-    "OBSERVACION": "ENTREGA MARTES 15 DICIEMBRE",
-    "N° Requerimiento": "",
-    "Fecha Emisión ": "46366.7171393519",
-    "Hora de Emisión ": "46366.7171393519",
-    "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 15-12-2026 COT 845",
-    "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el martes, 15 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1498. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1498 Nota de entrega Juan Andrés Orellana Roca 15122026",
-    "Cuenta Presupuestaria": ""
-  },
-  {
-    "@odata.etag": "",
-    "ItemInternalId": "437427ac-f4e9-4600-b3ac-023dd1b1f82f",
+    "ItemInternalId": "7715346a-1d81-4d1a-b2d4-6e05889a3d16",
     "Solicitante": "149 - Felipe Court Goldsmith/Camila Duran - Fondecyt 1231432",
     "COT": "799",
     "NE": "1465",
@@ -356,36 +332,12 @@
     "Hora de Emisión ": "46346.6085666667",
     "Comentario SM": "",
     "Req SM (redactado)": "",
-    "Nombre Nota de entrega": "",
+    "Nombre Nota de entrega": "1465 Nota de entrega Felipe Court Goldsmith 16122026",
     "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "b631496e-4792-4395-b737-5109dd1501d0",
-    "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
-    "COT": "845",
-    "NE": "1499",
-    "ESPECIFICACION": "Ratón C57BL6/J - 11 semanas de edad",
-    "SEXO": "Macho",
-    "CANTIDAD": "1",
-    "EDAD/ESTADIO": "",
-    "PESO": "",
-    "FECHA_RETIRO": "2026-12-16T00:00:00.000Z",
-    "FECHA_CRUZA": "",
-    "ESTADO": "RESERVADO",
-    "VALOR_COTIZADO": "",
-    "OBSERVACION": "ENTREGA MIERCOLES 16 DICIEMBRE",
-    "N° Requerimiento": "",
-    "Fecha Emisión ": "46366.7173560185",
-    "Hora de Emisión ": "46366.7173560185",
-    "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 16-12-2026 COT 845",
-    "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1499. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1499 Nota de entrega Juan Andrés Orellana Roca 15122026",
-    "Cuenta Presupuestaria": ""
-  },
-  {
-    "@odata.etag": "",
-    "ItemInternalId": "6ca0c713-dbc2-4b64-8a7b-4e3ad6d89998",
+    "ItemInternalId": "34b2f3f1-a34b-4080-8e00-49ee2a72f3d1",
     "Solicitante": "190- Federico Batiz ",
     "COT": "850",
     "NE": "1502",
@@ -404,15 +356,15 @@
     "Hora de Emisión ": "46367.6877325231",
     "Comentario SM": "RESERVA RATA Soledad Sandoval RETIRA 16-12-2026 COT 850",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Soledad Sandoval, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 10 hembra(s)  Rata Sprague Dawley - 8 semanas de edad, correspondiente a la cotización 850 y a la nota de entrega 1502. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1502 Nota de entrega Federico Batiz  15122026",
+    "Nombre Nota de entrega": "1502 Nota de entrega Federico Batiz  16122026",
     "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "524a5c1a-167f-4dd9-9d77-901ba2398fcd",
+    "ItemInternalId": "533e50c1-10d9-41b5-8d72-f41615b8f655",
     "Solicitante": "190- Federico Batiz ",
     "COT": "850",
-    "NE": "1503",
+    "NE": "1502",
     "ESPECIFICACION": "Rata Sprague Dawley - 8 semanas de edad",
     "SEXO": "Macho",
     "CANTIDAD": "4",
@@ -428,12 +380,12 @@
     "Hora de Emisión ": "46367.6879003472",
     "Comentario SM": "RESERVA RATA Soledad Sandoval RETIRA 16-12-2026 COT 850",
     "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Soledad Sandoval, con fecha de retiro programada para el miércoles, 16 de diciembre de 2026. La solicitud comprende 4 macho(s)  Rata Sprague Dawley - 8 semanas de edad, correspondiente a la cotización 850 y a la nota de entrega 1503. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1503 Nota de entrega Federico Batiz  15122026",
+    "Nombre Nota de entrega": "1503 Nota de entrega Federico Batiz  16122026",
     "Cuenta Presupuestaria": ""
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "7bd4c989-ec1b-4766-9a3c-486668d040bb",
+    "ItemInternalId": "ae2bbb84-5729-4f97-8f2a-509e417c998b",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "851",
     "NE": "1330",
@@ -457,31 +409,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "3857cba4-6055-4c96-8e4e-f152e47f19eb",
-    "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
-    "COT": "845",
-    "NE": "1500",
-    "ESPECIFICACION": "Ratón C57BL6/J - 11 semanas de edad",
-    "SEXO": "Macho",
-    "CANTIDAD": "1",
-    "EDAD/ESTADIO": "",
-    "PESO": "",
-    "FECHA_RETIRO": "2026-12-17T00:00:00.000Z",
-    "FECHA_CRUZA": "",
-    "ESTADO": "RESERVADO",
-    "VALOR_COTIZADO": "",
-    "OBSERVACION": "ENTREGA JUEVES 17 DICIEMBRE",
-    "N° Requerimiento": "",
-    "Fecha Emisión ": "46366.71754375",
-    "Hora de Emisión ": "46366.71754375",
-    "Comentario SM": "RESERVA RATÓN Juan Tichauer RETIRA 17-12-2026 COT 845",
-    "Req SM (redactado)": "Estimados: Se han reservado los siguientes animales para su venta al Dr(a). Juan Tichauer, con fecha de retiro programada para el jueves, 17 de diciembre de 2026. La solicitud comprende 1 macho(s)  Ratón C57BL6/J - 11 semanas de edad, correspondiente a la cotización 845 y a la nota de entrega 1500. Saludos cordiales, Patricio Espinoza C.",
-    "Nombre Nota de entrega": "1500 Nota de entrega Juan Andrés Orellana Roca 15122026",
-    "Cuenta Presupuestaria": ""
-  },
-  {
-    "@odata.etag": "",
-    "ItemInternalId": "b0aeed50-f365-494a-a5f5-d7c506f754aa",
+    "ItemInternalId": "814070ef-73c9-478a-a2af-dfb76e17c4c7",
     "Solicitante": "149 - Felipe Court Goldsmith/Camila Duran - Fondecyt 1231432",
     "COT": "847",
     "NE": "1501",
@@ -505,7 +433,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "4cec4eda-5470-4385-9248-3a3e4ef77f29",
+    "ItemInternalId": "1573da04-735b-4532-a19f-fa13b58630a2",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1462",
@@ -529,7 +457,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "e50d457a-dec0-4744-b489-f3d957fa2bc2",
+    "ItemInternalId": "faf9f08d-bb02-462f-82dc-7025eecf9258",
     "Solicitante": "court",
     "COT": "839",
     "NE": "1484",
@@ -553,7 +481,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "71842030-6463-4a48-89a7-079dea5cb2fc",
+    "ItemInternalId": "847e4e61-9550-48bf-af30-eb242cb6d05e",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "841",
     "NE": "1488",
@@ -577,7 +505,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "9fd08bce-1250-4b83-aff4-a11e3a9e12f9",
+    "ItemInternalId": "a6e74a2f-150b-42e9-a014-f3c20613239c",
     "Solicitante": "51 - Juan Andrés Orellana Roca/Juan Andrés Orellana Roca - FONDECYT 1250847",
     "COT": "841",
     "NE": "1489",
@@ -601,7 +529,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "c34d8e0b-7223-4a0d-8802-73aefe9dc105",
+    "ItemInternalId": "530e3906-7862-4a62-8e7f-691d41bee783",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1476",
@@ -625,7 +553,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "120880c3-ca8d-485e-971c-cdd97a64cc08",
+    "ItemInternalId": "2c8df850-db32-47c9-a47d-de981be09677",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1477",
@@ -649,7 +577,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "006c86b3-7a1a-4fda-940a-b7b0862d0ae9",
+    "ItemInternalId": "1e03e30e-70da-420e-8dd0-7c88c9147841",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1463",
@@ -673,7 +601,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "da19fde8-8ce8-43d3-9ebc-ed151ee938dd",
+    "ItemInternalId": "679b445f-9d34-4e4f-a577-615ce9add1df",
     "Solicitante": "90 - Ariel Lara Vásquez/Ariel Lara Vásquez - NEURAL DYNAMICS OF HIPPOCAMPAL–PREFRONTAL CIRCUITS UNDERLYING SOCIAL RECOGNITION MEMORY DURING SPATIAL NAVIGATION",
     "COT": "835",
     "NE": "1464",
@@ -697,7 +625,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "af43e659-161c-4599-b58f-6ba96b6d73b6",
+    "ItemInternalId": "ecc981f6-2c1b-4365-8ed4-41058fd0a569",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1472",
@@ -721,7 +649,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "c4d312a0-1eef-43c2-ac88-31b4acc1928e",
+    "ItemInternalId": "7c1bac81-a0d4-4395-9070-4b98a5959dad",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1490",
@@ -745,7 +673,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "41ad7412-3296-47c9-b687-0f0a0972f2b2",
+    "ItemInternalId": "b6013e02-09f7-45bb-86ab-9fc40bd701db",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "852",
     "NE": "1331",
@@ -769,7 +697,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "b3be01bb-8203-4d66-9bf6-7f4149b6ae0d",
+    "ItemInternalId": "a25b495d-4ebd-4d3b-9b39-e189eb0fc16e",
     "Solicitante": "20 - Christian Enrique González Billault/Christian Enrique González Billault - Fondecyt 1220414",
     "COT": "839",
     "NE": "1483",
@@ -793,7 +721,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "604aab71-ee1e-419b-9c72-3469352c0159",
+    "ItemInternalId": "e0cad5cb-cfe7-4eb8-a668-d5399fba820f",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1504",
@@ -817,7 +745,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "6aa165f1-76cf-465b-87e8-12a7d974ad05",
+    "ItemInternalId": "55e74c81-46e7-4da0-be5d-6ac49af25c54",
     "Solicitante": "170 - Rolando Rebolledo Acevedo/Victor Baeza",
     "COT": "852",
     "NE": "1332",
@@ -841,7 +769,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "656ff43f-5108-4983-9625-35803e3f8c81",
+    "ItemInternalId": "13abd0c0-dd91-4e8d-a15a-70484dd55af6",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1473",
@@ -865,7 +793,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "e7d36b37-1181-4ecc-83b6-f83c1101cb1a",
+    "ItemInternalId": "5301f1f6-4c6b-454c-85a9-33833fc75eee",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1491",
@@ -889,7 +817,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "98a6d1eb-6a5e-4781-a819-9729996fe654",
+    "ItemInternalId": "67ada647-3639-4cfd-9cbf-0abd88f94e05",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1505",
@@ -913,7 +841,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "35d886f0-1aeb-4f31-8edb-d7ba211bf36a",
+    "ItemInternalId": "dfc64314-e110-481e-aa04-6c2cd2348ce2",
     "Solicitante": "183- Luis Paiva ",
     "COT": "837",
     "NE": "1474",
@@ -937,7 +865,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "e7bddbee-fab1-42e8-b674-327b1dbec711",
+    "ItemInternalId": "ef42ed37-b195-4902-a497-28b27731c351",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1492",
@@ -961,7 +889,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "de42228e-44f5-411e-b984-18b16db06c10",
+    "ItemInternalId": "34bae6e8-881d-4755-8b1b-877bf5fbacdc",
     "Solicitante": "167 - Natalia Sanchez Otayza/Natalia Sanchez Otayza ",
     "COT": "846",
     "NE": "1506",
@@ -985,7 +913,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "49652106-e6ca-4c99-b909-73ed684c1d87",
+    "ItemInternalId": "0376fb9e-2951-42d9-a858-3cd60889ec63",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1493",
@@ -1009,7 +937,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "b3a05d90-28de-4983-a77a-902e4bd8edbb",
+    "ItemInternalId": "c936006b-c803-4e38-9a6f-484f77a85ebd",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1494",
@@ -1033,7 +961,7 @@
   },
   {
     "@odata.etag": "",
-    "ItemInternalId": "9acf8ffb-0611-4ee9-8c27-6ce2016b13df",
+    "ItemInternalId": "a3cf93e8-1b45-4701-95b9-e786390e12b3",
     "Solicitante": "182- Hugo Verdejo ",
     "COT": "842",
     "NE": "1495",
