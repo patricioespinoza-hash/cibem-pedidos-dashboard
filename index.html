@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIBEMSeguimiento de Pedidos de Animales de Laboratorio</title>
+  <title>CIBEM · Seguimiento de Pedidos de Animales de Laboratorio</title>
 
   <!-- Fuente Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2961,10 +2961,11 @@
 
       let diffMessage = "";
       if (hasChanged) {
-        const prevCodes = new Set(prevOrders.map((o) => o.codigo));
-        const newOrders = validOrders.filter((o) => !prevCodes.has(o.codigo));
+        const buildOrderKey = (o) => `${o.neNumero || ""}|${o.codigo || ""}|${o.investigador || ""}`;
+        const prevKeys = new Set(prevOrders.map(buildOrderKey));
+        const newOrders = validOrders.filter((o) => !prevKeys.has(buildOrderKey(o)));
         if (newOrders.length > 0) {
-          const sampleCodes = newOrders.slice(0, 3).map((o) => o.codigo).join(", ");
+          const sampleCodes = newOrders.slice(0, 3).map((o) => o.neNumero || o.codigo).join(", ");
           diffMessage = `Se detectaron ${newOrders.length} pedido(s) nuevo(s) (${sampleCodes}) desde GitHub.`;
         } else {
           diffMessage = `Pedidos actualizados desde GitHub (${validOrders.length} pedidos activos).`;
@@ -3081,10 +3082,13 @@
     // =========================================================================
     // MODALES (DETALLE DE PEDIDO Y ACCESO ADMINISTRADOR)
     // =========================================================================
+    let lastFocusedBeforeModal = null;
 
     function openDetailModal(orderId) {
       const order = state.orders.find((o) => o.id === orderId);
       if (!order) return;
+
+      lastFocusedBeforeModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
       document.getElementById("detailModalTitle").textContent = order.investigador || "Investigador no especificado";
       document.getElementById("detailNeSubtitle").textContent = order.neNumero || order.codigo;
@@ -3248,6 +3252,17 @@
       const modal = document.getElementById("detailModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      setTimeout(() => document.getElementById("btnCloseDetailModal")?.focus(), 40);
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (lastFocusedBeforeModal && lastFocusedBeforeModal.isConnected) {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
     }
 
     function closeDetailModal() {
