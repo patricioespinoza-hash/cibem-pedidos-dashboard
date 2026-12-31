@@ -1163,155 +1163,69 @@
     }
 
     /**
-     * Detecta si la especie del pedido corresponde a Ratón (Mus musculus / cepas murinas comunes)
-     * para aplicar el Efecto Whitten (-3 días) en los controles de gestación.
+     * Convierte un número serial de fecha de Excel (base 1899-12-30 en UTC)
+     * a componentes UTC { year, month, day, hh, min, sec }.
      */
-    function isMouseSpecies(contextText) {
-      const text = normalizeText(contextText).toLowerCase();
-      if (!text) return false;
-      // Si explícitamente indica Rata/Rattus y no Ratón, no aplicar efecto Whitten de ratón
-      const mentionsRat = /\brata\b|\bratas\b|\brattus\b|\bsprague\b|\bwistar\b/.test(text);
-      const mentionsMouse =
-        /\braton\b|\bratones\b|\bmus\b|\bc57\b|\bbalb\b|\bnod\b|\brag1\b|\bthy1\b|\bcd1\b|\bicr\b|\bswiss\b/.test(text);
-      if (mentionsMouse) return true;
-      if (mentionsRat) return false;
-      return false;
-    }
+    function excelSerialToParts(serialNumber) {
+      const serial = Number(serialNumber);
+      if (!Number.isFinite(serial) || serial < 1 || serial > 2958465) return null;
 
-    /**
-     * Extrae la especie ("RATON" o "RATA") desde la especificación y campos del pedido.
-     * Retorna "RATON", "RATA" o "".
-     */
-    function detectOrderSpecies(order) {
-      if (!order || typeof order !== "object") return "";
-      const text = normalizeText(
-        [
-          order.especificacion,
-          order.edadEstadio,
-          order.peso,
-          order.observaciones,
-          order.softmouse?.comentarioSm,
-          order.softmouse?.reqSmRedactado
-        ].join(" ")
-      ).toLowerCase();
+      // Ajuste del bug bisiesto de Excel (1900 no fue bisiesto; días >= 60 restan 1)
+      const adjustedSerial = serial >= 60 ? serial - 1 : serial;
+      const wholeDays = Math.floor(adjustedSerial);
+      const fracDay = adjustedSerial - wholeDays;
+      const totalSeconds = Math.round(fracDay * 86400);
 
-      if (!text) return "";
+      const baseMs = Date.UTC(1899, 11, 31) + wholeDays * 86400000;
+      const dt = new Date(baseMs);
+      if (Number.isNaN(dt.getTime())) return null;
 
-      const mentionsRat = /\brata\b|\bratas\b|\brattus\b|\bsprague\b|\bwistar\b/.test(text);
-      const mentionsMouse =
-        /\braton\b|\bratones\b|\bmus\b|\bc57\b|\bbalb\b|\bnod\b|\brag1\b|\bthy1\b|\bcd1\b|\bicr\b|\bswiss\b/.test(text);
-
-      if (mentionsMouse && !mentionsRat) return "RATON";
-      if (mentionsRat && !mentionsMouse) return "RATA";
-      if (mentionsMouse && mentionsRat) {
-        return text.indexOf("raton") <= text.indexOf("rata") ? "RATON" : "RATA";
-      }
-      return "";
-    }
-
-    /**
-     * Calcula automáticamente:
-     * - Efecto Whitten: evento único en el día -3 desde fechaCruza cuando es Ratón
-     * - Días de control de gestación: 10, 11 y 12 desde fechaCruza
-     * - Días de control de nacimiento: 21, 22 y 23 desde fechaCruza en preñeces programadas
-     * (NO calcula término de estadio/gestación).
-     */
-    function computeDerivedOrderDates({
-      estado,
-      especificacion,
-      edadEstadio,
-      observaciones,
-      comentarioSm,
-      reqSmRedactado,
-      cruzaIso,
-      retiroIso
-    }) {
-      const combinedContext = normalizeText(
-        [especificacion, edadEstadio, observaciones, comentarioSm, reqSmRedactado].join(" ")
-      );
-      const lowerContext = combinedContext.toLowerCase();
-
-      const isPrenezProgramada =
-        estado === "PROGRAMAR CRUZA" || lowerContext.includes("prenez programada");
-
-      const isCruzaOrPrenez =
-        isPrenezProgramada ||
-        estado === "CRUZA REALIZADA" ||
-        lowerContext.includes("prenez") ||
-        lowerContext.includes("gestacion") ||
-        lowerContext.includes("cruza");
-
-      const applyWhittenEffect = isMouseSpecies(combinedContext);
-
-      const gestationControlDays = [10, 11, 12];
-      const birthControlDays = [21, 22, 23];
-
-      const gestationControls = [];
-      const birthControls = [];
-      let whittenControl = null;
-
-      if (cruzaIso && isCruzaOrPrenez) {
-        if (applyWhittenEffect) {
-          const whittenIso = addDaysToIsoDate(cruzaIso, -3);
-          if (whittenIso) {
-            whittenControl = {
-              dayOffset: -3,
-              isoDate: whittenIso,
-              formattedDate: isoToDDMMYYYY(whittenIso),
-              label: "Efecto Whitten (día -3)"
-            };
-          }
-        }
-
-        gestationControlDays.forEach((dayNum) => {
-          const ctrlIso = addDaysToIsoDate(cruzaIso, dayNum);
-          if (ctrlIso) {
-            gestationControls.push({
-              dayNumber: dayNum,
-              isoDate: ctrlIso,
-              formattedDate: isoToDDMMYYYY(ctrlIso),
-              label: `Control gest. día ${dayNum}`
-            });
-          }
-        });
-      }
-
-      if (cruzaIso && isPrenezProgramada) {
-        birthControlDays.forEach((dayNum) => {
-          const birthIso = addDaysToIsoDate(cruzaIso, dayNum);
-          if (birthIso) {
-            birthControls.push({
-              dayNumber: dayNum,
-              isoDate: birthIso,
-              formattedDate: isoToDDMMYYYY(birthIso),
-              label: `Control nacimiento día ${dayNum}`
-            });
-          }
-        });
-      }
-
-      let daysCruzaToRetiro = null;
-      if (cruzaIso && retiroIso) {
-        daysCruzaToRetiro = diffDaysIso(cruzaIso, retiroIso);
-      }
+      const hh = Math.floor(totalSeconds / 3600) % 24;
+      const min = Math.floor((totalSeconds % 3600) / 60);
+      const sec = totalSeconds % 60;
 
       return {
-        isPrenezProgramada,
-        isCruzaOrPrenez,
-        applyWhittenEffect,
-        whittenControl,
-        gestationControls,
-        birthControls,
-        daysCruzaToRetiro
+        year: dt.getUTCFullYear(),
+        month: dt.getUTCMonth() + 1,
+        day: dt.getUTCDate(),
+        hh,
+        min,
+        sec
       };
     }
 
+    const SPANISH_MONTHS_MAP = {
+      enero: 1,
+      febrero: 2,
+      marzo: 3,
+      abril: 4,
+      mayo: 5,
+      junio: 6,
+      julio: 7,
+      agosto: 8,
+      septiembre: 9,
+      setiembre: 9,
+      octubre: 10,
+      noviembre: 11,
+      diciembre: 12
+    };
+
     /**
-     * Formatea cualquier fecha válida estrictamente como "dd-mm-yyyy".
+     * Formatea cualquier fecha válida (ISO, dd-mm-yyyy, serial Excel o texto en español)
+     * estrictamente como "dd-mm-yyyy".
      */
     function formatDateToDDMMYYYY(rawValue) {
       if (rawValue === null || rawValue === undefined) {
         return { formatted: "-", isoSort: "" };
+      }
+
+      if (typeof rawValue === "number") {
+        const parts = excelSerialToParts(rawValue);
+        if (!parts) return { formatted: "-", isoSort: "" };
+        const dd = String(parts.day).padStart(2, "0");
+        const mm = String(parts.month).padStart(2, "0");
+        const yyyy = String(parts.year).padStart(4, "0");
+        return { formatted: `${dd}-${mm}-${yyyy}`, isoSort: `${yyyy}-${mm}-${dd}` };
       }
 
       const str = String(rawValue).trim();
@@ -1319,11 +1233,31 @@
         return { formatted: "-", isoSort: "" };
       }
 
+      // Serial numérico de Excel en string (ej. "46372" o "46346.6085666667")
+      if (/^\d+(?:\.\d+)?$/.test(str)) {
+        const parts = excelSerialToParts(Number(str));
+        if (parts) {
+          const dd = String(parts.day).padStart(2, "0");
+          const mm = String(parts.month).padStart(2, "0");
+          const yyyy = String(parts.year).padStart(4, "0");
+          return { formatted: `${dd}-${mm}-${yyyy}`, isoSort: `${yyyy}-${mm}-${dd}` };
+        }
+      }
+
       let year = null;
       let month = null;
       let day = null;
 
-      const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s].*)?$/);
+      // Fecha en español tipo "martes, 16 de febrero de 2027" o "16 de febrero de 2027"
+      const normEs = normalizeText(str).toLowerCase();
+      const esMatch = normEs.match(/(?:[a-z]+,\s*)?(\d{1,2})\s+(?:de\s+)?([a-z]+)\s+(?:de\s+)?(\d{4})/);
+      if (esMatch && Object.prototype.hasOwnProperty.call(SPANISH_MONTHS_MAP, esMatch[2])) {
+        day = Number(esMatch[1]);
+        month = SPANISH_MONTHS_MAP[esMatch[2]];
+        year = Number(esMatch[3]);
+      }
+
+      const isoMatch = !year && str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s].*)?$/);
       if (isoMatch) {
         year = Number(isoMatch[1]);
         month = Number(isoMatch[2]);
@@ -1372,7 +1306,7 @@
     }
 
     /**
-     * Formatea hora a formato 24 horas ("HH:MM" o "HH:MM:SS").
+     * Formatea hora a formato 24 horas ("HH:MM" o "HH:MM:SS"), soportando serial Excel.
      */
     function formatTimeTo24H(rawValue, fallbackDateString = "") {
       const candidate =
@@ -1382,6 +1316,14 @@
 
       const extractFromText = (txt) => {
         if (!txt || txt === "-" || txt === "—") return null;
+
+        if (/^\d+(?:\.\d+)?$/.test(txt)) {
+          const serialNum = Number(txt);
+          if (serialNum >= 1) {
+            const parts = excelSerialToParts(serialNum);
+            if (parts) return { hh: parts.hh, min: parts.min, sec: parts.sec };
+          }
+        }
 
         const isoTimeMatch = txt.match(/^\d{4}[-/]\d{1,2}[-/]\d{1,2}[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/i);
         if (isoTimeMatch) {
@@ -1562,6 +1504,110 @@
       return withoutPrefix || cleaned;
     }
 
+    /**
+     * Detecta la especie del pedido ("RATON", "RATA" o "OTRA") a partir de
+     * especificación, edad/estadio, observaciones o campos de Softmouse.
+     */
+    function detectOrderSpecies(order) {
+      const combined = normalizeText(
+        [
+          order?.especificacion || "",
+          order?.edadEstadio || "",
+          order?.observaciones || "",
+          order?.softmouse?.reqSmRedactado || "",
+          order?.softmouse?.comentarioSm || ""
+        ].join(" ")
+      ).toLowerCase();
+
+      if (/\brata\b|\bratas\b|\bsprague\b|\bwistar\b|\blong[\s-]?evans\b|\bfischer\b/.test(combined)) {
+        return "RATA";
+      }
+      if (/\braton\b|\bratones\b|\bc57\b|\bbalb\b|\bnod\b|\brag1\b|\bthy1\b|\bmus\b/.test(combined)) {
+        return "RATON";
+      }
+      return "OTRA";
+    }
+
+    /**
+     * Calcula fechas biológicas derivadas para el calendario y el modal de detalle:
+     * - Efecto Whitten (-3 días desde cruza) cuando aplica a Ratón.
+     * - Controles de gestación (días 10, 11 y 12 desde cruza).
+     * - Controles de nacimiento (días 21, 22 y 23 desde cruza) en preñez programada.
+     */
+    function computeDerivedOrderDates({
+      estado = "",
+      especificacion = "",
+      edadEstadio = "",
+      observaciones = "",
+      comentarioSm = "",
+      reqSmRedactado = "",
+      cruzaIso = "",
+      retiroIso = ""
+    } = {}) {
+      const species = detectOrderSpecies({
+        especificacion,
+        edadEstadio,
+        observaciones,
+        softmouse: { comentarioSm, reqSmRedactado }
+      });
+
+      const hasCruza = Boolean(cruzaIso && /^\d{4}-\d{2}-\d{2}$/.test(cruzaIso));
+      const isProgrammedPregnancy =
+        estado === "PROGRAMAR CRUZA" ||
+        normalizeText(especificacion).toLowerCase().includes("prenez programada");
+
+      let whittenControl = null;
+      if (hasCruza && species === "RATON") {
+        const whittenIso = addDaysToIsoDate(cruzaIso, -3);
+        if (whittenIso) {
+          whittenControl = {
+            isoDate: whittenIso,
+            formattedDate: isoToDDMMYYYY(whittenIso),
+            label: "Efecto Whitten (-3d)"
+          };
+        }
+      }
+
+      const gestationControls = hasCruza
+        ? [10, 11, 12]
+            .map((dayNumber) => {
+              const isoDate = addDaysToIsoDate(cruzaIso, dayNumber);
+              if (!isoDate) return null;
+              return {
+                dayNumber,
+                isoDate,
+                formattedDate: isoToDDMMYYYY(isoDate),
+                label: `Control gestación día ${dayNumber}`
+              };
+            })
+            .filter(Boolean)
+        : [];
+
+      const birthControls =
+        hasCruza && isProgrammedPregnancy
+          ? [21, 22, 23]
+              .map((dayNumber) => {
+                const isoDate = addDaysToIsoDate(cruzaIso, dayNumber);
+                if (!isoDate) return null;
+                return {
+                  dayNumber,
+                  isoDate,
+                  formattedDate: isoToDDMMYYYY(isoDate),
+                  label: `Control nacimiento día ${dayNumber}`
+                };
+              })
+              .filter(Boolean)
+          : [];
+
+      return {
+        species,
+        whittenControl,
+        gestationControls,
+        birthControls,
+        retiroIso: retiroIso || ""
+      };
+    }
+
     function processRawRows(rawRows, isFallbackSample = false) {
       if (!Array.isArray(rawRows) || rawRows.length === 0) {
         return { validOrders: [], ignoredCount: 0, totalReceived: 0 };
@@ -1595,6 +1641,7 @@
           "codigo",
           "código",
           "id",
+          "iteminternalid",
           "n_pedido",
           "nro_pedido",
           "folio",
@@ -1806,7 +1853,7 @@
         });
 
         validOrders.push({
-          id: `gh-${codigo}-${index}`,
+          id: `gh-${neNormalized}-${index}`,
           codigo,
           investigador,
           neNumero: neNormalized,
